@@ -1,7 +1,7 @@
 ### 📌 Navegación
 
 * [[Home]]
-* [[Actas de reuniones]]
+* [[📝 Actas de reuniones]]
   * [[Acta 01]]
 * [[Autoevaluación y Experiencia]]
 * [[Decisiones]]
