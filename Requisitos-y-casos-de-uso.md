@@ -6,19 +6,19 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 
 ## Actores del Sistema
 
-### Actores Humanos (Aplicación Cliente)
+### Actores Humanos 
 * **Usuario del Sistema (Abstracto):** Actor base del que heredan todos los perfiles. Agrupa la autenticación centralizada (SSO), logout y gestión básica de perfil.
 * **Paciente:** Usuario asistencial que consulta y gestiona sus citas, revisa su histórico de pruebas, recibe avisos y comunica incidencias.
 * **Médico:** Facultativo clínico que prescribe pruebas diagnósticas y de seguimiento, consulta agendas de realización, emite informes y visualiza imágenes médicas. Hereda las funcionalidades personales del Paciente.
 * **Personal Administrativo / Admisión:** Gestiona el censo de pacientes, asigna y reprograma citas, administra las agendas diarias de facultativos y gestiona listas de espera.
 * **Administrador del Sistema:** Responsable de la configuración de parámetros globales, catálogo de tipos de prueba, gestión de roles/permisos (RBAC), auditoría e infraestructura.
 
-### Actores Sistema / Temporizadores (Aplicación Servidora)
+### Actores Sistema / Temporizadores 
 * **Aplicación Cliente:** Cliente web, móvil o de escritorio que consume los servicios de la API del servidor.
 * **SSO Corporativo:** Proveedor de identidad federada del hospital/SESCAM para validación de credenciales.
 * **Historia Clínica Electrónica (HCE):** Sistema externo para consulta y sincronización de antecedentes y datos clínicos.
 * **RIS / PACS:** Repositorio central de imagen médica y datos radiológicos mediante el estándar DICOM.
-* **Temporizador Asistencial:** Servicio en segundo plano para la generación automática de necesidades de citación asociadas a pruebas de seguimiento periódico.
+* **Temporizador:** Servicio en segundo plano para la generación automática de necesidades de citación asociadas a pruebas de seguimiento periódico.
 
 > *Nota: Los requisitos identificados con asterisco (`*`) corresponden a extensiones de mejora asistencial propuestas sobre la lista base del enunciado.*
 
