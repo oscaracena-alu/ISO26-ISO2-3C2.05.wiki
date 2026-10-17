@@ -1,6 +1,6 @@
 ### 📌 Navegación
 
-* [[Inicio]]
+* [[Home]]
 * [[Actas de reuniones]]
   * [[Acta 01]]
 * [[Autoevaluación y Experiencia]]
