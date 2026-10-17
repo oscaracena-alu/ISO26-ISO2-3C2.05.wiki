@@ -16,7 +16,7 @@ A continuación se muestra el listado cronológico de las reuniones realizadas. 
 
 ## 📋 Plantilla de Acta
 
-Utiliza esta estructura estándar para crear cualquier acta nueva. Puedes copiar el bloque de código de abajo para asegurar la consistencia del formato:
+Utiliza esta estructura estándar para crear cualquier acta nueva. Puedes copiar el bloque de código de abajo para asegurar la consistencia del formato. Si alguna sección es irrelevante en una reunión específica, se puede descartar. 
 
 ```markdown
 # Acta de Reunión - [Nº de Acta]
@@ -25,13 +25,19 @@ Utiliza esta estructura estándar para crear cualquier acta nueva. Puedes copiar
 * **Fecha:** [DD/MM/AAAA]
 * **Hora:** [00:00] - [00:00]
 * **Lugar / Medio:** [Presencial / Teams / Discord / Meet]
-* **Facilitador:** [Nombre del moderador]
-* **Redactor:** [Nombre de quien escribe el acta]
+* **Coordinador:** Gabriel Martín García-Aranda
+* **Secretario:** Rodrigo Juanes Díaz-Carralero
 
 ### 👥 Asistentes
-* [Nombre Completo]
-* [Nombre Completo]
-* *Ausentes:* [Nombre de quien no pudo asistir]
+* Gabriel Martín García-Aranda
+* Rodrigo Juanes Díaz-Carralero
+* Óscar Aceña Herrera
+* Miguel Ángel León Mata
+* Pedro Molero Arenas
+* Javier Prieto Jaime
+* Rubén León Castellanos
+
+* *Ausentes:* [Nombre de quien no pudo asistir, si asistimos todos, borra esta línea]
 
 ### 🎯 Objetivos de la Sesión
 1. [Objetivo principal 1]
