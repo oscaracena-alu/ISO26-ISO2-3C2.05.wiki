@@ -8,3 +8,8 @@
 * [[Equipo y roles]]
 * [[Planificación]]
 * [[Requisitos y casos de uso]]
+  * [[Módulo Común (Todos los usuarios)]|RF-comun]]
+  * [[Módulo Paciente|RF-paciente]]
+  * [[Módulo Médico|RF-medico]]
+  * [[Módulo Personal Administrativo|RF-admision]]
+  * [[Módulo Administrador del Sistema|RF-admin]]
