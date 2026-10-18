@@ -20,4 +20,4 @@
 | **RF-COM-05** | Recuperar / Restablecer credenciales | **CU-COM-05** | Restablecer credenciales | Usuario | Servidor, SSO Corporativo | Permite solicitar el restablecimiento o desbloqueo de contraseña mediante enlace de verificación al correo corporativo/personal registrado. |
 | **RF-COM-06** | Acceder al registro de consentimientos / Privacidad | **CU-COM-06** | Consultar y gestionar consentimientos y privacidad | Usuario | Servidor, HCE | Permite consultar los términos legales (RGPD) y gestionar la aceptación/revocación de consentimientos informados asociados al uso del sistema y sus pruebas. |
 
-![Diagrama CU Común](img/cu-comunes.svg)
+![Diagrama CU Común](img/cu-comunes.png)
