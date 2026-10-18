@@ -26,6 +26,6 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 
 ## 🛠️ Cómo colaborar en esta Wiki
 
-1. **Mantén los enlaces vivos:** Si creas una página nueva, acuérdate de enlazarla en el [[_Sidebar]] (menú lateral) o en la sección correspondiente.
+1. **Mantén los enlaces vivos:** Si creas una página nueva, acuérdate de enlazarla en el `Sidebar` (menú lateral) o en la sección correspondiente.
 2. **Usa las plantillas:** Para mantener la consistencia (como en las actas), utiliza siempre los formatos predefinidos.
 3. **Sé claro y conciso:** Redacta pensando en que cualquier miembro del equipo pueda entender el estado del proyecto en pocos minutos.
