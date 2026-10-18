@@ -2,8 +2,6 @@
 
 En esta sección se detallan los actores identificados, el catálogo de requisitos funcionales y no funcionales, las restricciones del proyecto y el modelado de casos de uso correspondiente a la fase de Inicio (Iteración 0).
 
----
-
 ## Actores del Sistema
 
 ### Actores Humanos 
