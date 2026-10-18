@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1019px" preserveAspectRatio="none" style="width:911px;height:1019px;" version="1.1" viewBox="0 0 911 1019" width="911px" zoomAndPan="magnify"><defs/><g><!--MD5=[82a3ad6163f796dcdae1f8d4bb4ae9d5]
+cluster Sistema Integral de Radiodiagnóstico (Módulo Común)--><rect fill="#FFFFFF" height="567" style="stroke: #000000; stroke-width: 1.5;" width="441" x="105" y="441"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="425" x="113" y="455.9951">Sistema Integral de Radiodiagnóstico (Módulo Común)</text><ellipse cx="325.7012" cy="503.2402" fill="#FEFECE" rx="121.7012" ry="26.7402" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="285.2012" y="493.7214">CU-COM-01</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="214" x="218.7012" y="510.0183">Autenticación / Inicio de sesión</text><ellipse cx="325.3361" cy="589.0672" fill="#FEFECE" rx="110.8361" ry="24.5672" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="284.8361" y="581.8757">CU-COM-02</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="175" x="237.8361" y="598.1726">Cierre de sesión (Logout)</text><ellipse cx="325.5468" cy="678.0094" fill="#FEFECE" rx="133.0468" ry="29.0094" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="285.0468" y="666.3609">CU-COM-03</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="247" x="202.0468" y="682.6578">Consultar y gestionar perfil personal</text><ellipse cx="325.5071" cy="769.9014" fill="#FEFECE" rx="127.5071" ry="27.9014" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="285.0071" y="759.1511">CU-COM-04</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="232" x="209.5071" y="775.448">Configurar canal de notificaciones</text><ellipse cx="325.7348" cy="863.247" fill="#FEFECE" rx="139.2348" ry="30.247" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="285.2348" y="851.5985">CU-COM-05</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="260" x="195.7348" y="867.8954">Recuperar / Restablecer credenciales</text><ellipse cx="325.3682" cy="959.8736" fill="#FEFECE" rx="147.3682" ry="31.8736" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="284.8682" y="948.2252">CU-COM-06</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="277" x="186.8682" y="964.5221">Acceder a registro de privacidad y RGPD</text><!--MD5=[778fdad4168e1c9e2d13c8a5e427c42e]
+entity usr--><ellipse cx="32" cy="505.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M32,513.5 L32,540.5 M19,521.5 L45,521.5 M32,540.5 L19,555.5 M32,540.5 L45,555.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="52" x="6" y="570.9951">Usuario</text><!--MD5=[22fd7b04de92b0c807b4608d9079abc5]
+entity pac--><ellipse cx="325.5" cy="17.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M325.5,25.5 L325.5,52.5 M312.5,33.5 L338.5,33.5 M325.5,52.5 L312.5,67.5 M325.5,52.5 L338.5,67.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="60" x="295.5" y="82.9951">Paciente</text><!--MD5=[f79f8def173107d11e11dd6caa148cfb]
+entity med--><ellipse cx="325.5" cy="130.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M325.5,138.5 L325.5,165.5 M312.5,146.5 L338.5,146.5 M325.5,165.5 L312.5,180.5 M325.5,165.5 L338.5,180.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="50" x="300.5" y="195.9951">Médico</text><!--MD5=[9877f6724d1a276f2a95363da75a191d]
+entity adm--><ellipse cx="325.5" cy="243.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M325.5,251.5 L325.5,278.5 M312.5,259.5 L338.5,259.5 M325.5,278.5 L312.5,293.5 M325.5,278.5 L338.5,293.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="63" x="294" y="308.9951">Admisión</text><!--MD5=[ef2f3d6815c792d082a7c132eb1ade2f]
+entity sys--><ellipse cx="325.5" cy="356.5" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M325.5,364.5 L325.5,391.5 M312.5,372.5 L338.5,372.5 M325.5,391.5 L312.5,406.5 M325.5,391.5 L338.5,406.5 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="95" x="278" y="421.9951">Administrador</text><!--MD5=[882e8716c512773496183ec79f00f08b]
+entity sso--><ellipse cx="803" cy="624.2969" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M803,632.2969 L803,659.2969 M790,640.2969 L816,640.2969 M803,659.2969 L790,674.2969 M803,659.2969 L816,674.2969 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="192" x="707" y="689.792">SSO / Directorio Corporativo</text><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="767" y="611.4951">«Sistema»</text><!--MD5=[645e75a6eabf51d40b42b2ed19730560]
+reverse link usr to pac--><path d="M33.86,475.7 C36.65,370.34 48.31,156.51 97,103 C148.33,46.59 246.51,42.77 295.38,44.77 " fill="none" id="usr&lt;-pac" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="40.86,476.01,33.41,495.85,26.86,475.69,40.86,476.01" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b9873e391da8735a76180b6302385598]
+reverse link usr to med--><path d="M37.4,475.64 C44.68,393.87 62.04,252.51 97,216 C151.43,159.15 253.56,156.25 300.17,158.22 " fill="none" id="usr&lt;-med" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="44.36,476.44,35.7,495.78,30.41,475.26,44.36,476.44" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[00499514c04f210b7350352dd9882420]
+reverse link usr to adm--><path d="M36.08,475.69 C41.68,429.42 56.81,366.85 97,329 C151.63,277.55 245.68,271.17 293.96,271.62 " fill="none" id="usr&lt;-adm" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="43.04,476.43,34.12,495.65,29.11,475.07,43.04,476.43" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[e3082da64014010dc74299bf1ee11562]
+reverse link usr to sys--><path d="M71.57,482.07 C79.29,473.87 87.87,466.11 97,460 C152.93,422.6 229.18,402.9 277.63,393.48 " fill="none" id="usr&lt;-sys" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="76.6,486.95,58.24,497.54,65.99,477.82,76.6,486.95" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[bcfbd8109ed994dcb6c9de4cd324ce90]
+link usr to CU_COM_01--><path d="M58.11,532.24 C92.16,528.51 155.19,521.59 211.39,515.42 " fill="none" id="usr-&gt;CU_COM_01" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="216.46,514.86,207.079,511.8606,211.4895,515.4028,207.9474,519.8133,216.46,514.86" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c7368594f68d16f2eb1950c2d95937ca]
+link usr to CU_COM_02--><path d="M58.23,539.75 C70.01,541.96 84.22,544.62 97,547 C142.34,555.44 192.78,564.76 234.62,572.47 " fill="none" id="usr-&gt;CU_COM_02" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="239.68,573.4,231.5478,567.8441,234.7618,572.4993,230.1067,575.7133,239.68,573.4" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0fd27804839e81373037292e14d143a9]
+link usr to CU_COM_03--><path d="M50.07,574.17 C60.75,594.16 76.41,617.11 97,631 C125.29,650.07 159.72,661.67 193.15,668.66 " fill="none" id="usr-&gt;CU_COM_03" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="198.07,669.65,190.0516,663.9311,193.171,668.6502,188.4519,671.7696,198.07,669.65" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[cc19d6b66b5ac19ffc482f47c41a98e4]
+link usr to CU_COM_04--><path d="M35.12,574.17 C39.66,617.4 53.71,685.88 97,724 C123.52,747.35 158.56,760.1 193.18,766.77 " fill="none" id="usr-&gt;CU_COM_04" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="198.28,767.71,190.1478,762.1541,193.3618,766.8093,188.7067,770.0233,198.28,767.71" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a3f0cd7c9c03f04d552ef08e572ec4fb]
+link usr to CU_COM_05--><path d="M36.77,574.07 C44.23,642.91 63.13,781.7 97,815 C120.02,837.63 150.85,850.81 182.38,858.23 " fill="none" id="usr-&gt;CU_COM_05" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="187.44,859.37,179.5421,853.4859,182.5628,858.2687,177.78,861.2894,187.44,859.37" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[031236c18ce95104e6cb7fd134dfce83]
+link usr to CU_COM_06--><path d="M34.3,574.12 C37.99,660.21 51.42,862.21 97,910 C117.78,931.78 145.71,945.13 174.88,953.1 " fill="none" id="usr-&gt;CU_COM_06" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="179.95,954.43,172.2652,948.2701,175.1148,953.1568,170.2281,956.0064,179.95,954.43" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8c7cfe9c065f50e4019361920e62d651]
+link CU_COM_01 to sso--><path d="M425.74,518 C465.96,525.16 512.6,534.85 554,547 C603.79,561.61 657.44,582.37 702.07,601.11 " fill="none" id="CU_COM_01-&gt;sso" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="706.91,603.15,700.1675,595.9709,702.3018,601.2097,697.0631,603.344,706.91,603.15" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="593" y="548.0669">«valida»</text><!--MD5=[993143056203e229f5052c731d7da0b9]
+link CU_COM_05 to sso--><path d="M444.04,847.25 C480.21,840.03 519.56,829.68 554,815 C623.69,785.28 694.23,734.8 742.16,696.73 " fill="none" id="CU_COM_05-&gt;sso" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="746.15,693.55,736.6212,696.0403,742.2429,696.67,741.6131,702.2917,746.15,693.55" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="113" x="563" y="743.0669">«solicita reseteo»</text><!--MD5=[9621b3fed1bd258245031aa06c6f2912]
+@startuml cu-comunes
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome false
+skinparam shadowing false
+
+actor "Usuario" as usr
+actor "Paciente" as pac
+actor "Médico" as med
+actor "Admisión" as adm
+actor "Administrador" as sys
+
+pac -up-|> usr
+med -up-|> usr
+adm -up-|> usr
+sys -up-|> usr
+
+actor "SSO / Directorio Corporativo" as sso << Sistema >>
+
+rectangle "Sistema Integral de Radiodiagnóstico (Módulo Común)" {
+    usecase "CU-COM-01\nAutenticación / Inicio de sesión" as CU_COM_01
+    usecase "CU-COM-02\nCierre de sesión (Logout)" as CU_COM_02
+    usecase "CU-COM-03\nConsultar y gestionar perfil personal" as CU_COM_03
+    usecase "CU-COM-04\nConfigurar canal de notificaciones" as CU_COM_04
+    usecase "CU-COM-05\nRecuperar / Restablecer credenciales" as CU_COM_05
+    usecase "CU-COM-06\nAcceder a registro de privacidad y RGPD" as CU_COM_06
+}
+
+usr - -> CU_COM_01
+usr - -> CU_COM_02
+usr - -> CU_COM_03
+usr - -> CU_COM_04
+usr - -> CU_COM_05
+usr - -> CU_COM_06
+
+CU_COM_01 - -> sso : <<valida>>
+CU_COM_05 - -> sso : <<solicita reseteo>>
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-deb13u1-Debian
+Operating System: Linux
+Default Encoding: UTF-8
+Language: es
+Country: ES
+--></g></svg>
