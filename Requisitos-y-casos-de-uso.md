@@ -41,7 +41,7 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 
 En esta sección se detallan los requisitos funcionales y su correspondencia con los casos de uso. Emplazamos la información en páginas independientes para facilitar su visualización.
 
-* [[Módulo Común (Todos los usuarios)]|RF-comun]] — Casos de uso base, autenticación y sesión.
+* [[Módulo Común (todos los usuarios)]|RF-comun]] — Casos de uso base, autenticación y sesión.
 * [[Módulo Paciente|RF-paciente]] — Gestión de citas, consultas de historial e incidencias.
 * [[Módulo Médico|RF-medico]] — Prescripciones, agendas diagnósticas e informes clínicos.
 * [[Módulo Personal Administrativo|RF-admision]] — Admisión, censo y gestión de huecos.
