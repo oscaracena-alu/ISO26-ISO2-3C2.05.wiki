@@ -11,7 +11,7 @@
 
 ## Matriz de Trazabilidad: Requisitos Funcionales a Casos de Uso
 
-| ID RF | Requisito Funcional | ID CU | Caso de Uso | Actor Principal | Actores Secundarios / Externos | Descripción del Caso de Uso |
+| ID RF &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Requisito Funcional | ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Caso de Uso | Actor Principal | Actores Secundarios / Externos | Descripción del Caso de Uso |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | **RF-COM-01** | Autenticación / Inicio de sesión | **CU-COM-01** | Iniciar sesión | Usuario | Servidor, SSO Corporativo | Permite validar las credenciales del usuario de forma segura contra el servicio centralizado y obtener el token de acceso/rol correspondiente. |
 | **RF-COM-02** | Cierre de sesión (Logout) | **CU-COM-02** | Cerrar sesión | Usuario | Servidor, SSO Corporativo | Invalida el token y finaliza de forma segura la sesión activa en el cliente y el servidor. |
@@ -20,3 +20,4 @@
 | **RF-COM-05** | Recuperar / Restablecer credenciales | **CU-COM-05** | Restablecer credenciales | Usuario | Servidor, SSO Corporativo | Permite solicitar el restablecimiento o desbloqueo de contraseña mediante enlace de verificación al correo corporativo/personal registrado. |
 | **RF-COM-06** | Acceder al registro de consentimientos / Privacidad | **CU-COM-06** | Consultar y gestionar consentimientos y privacidad | Usuario | Servidor, HCE | Permite consultar los términos legales (RGPD) y gestionar la aceptación/revocación de consentimientos informados asociados al uso del sistema y sus pruebas. |
 
+![Diagrama CU Común](img/cu-comunes.svg)
