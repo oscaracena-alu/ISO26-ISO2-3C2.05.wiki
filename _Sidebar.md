@@ -13,5 +13,4 @@
   * [[Módulo Médico|RF-medico]]
   * [[Módulo Personal Administrativo|RF-admision]]
   * [[Módulo Administrador del Sistema|RF-admin]]
-
 * [[Guía de Implementación de CDU]]
