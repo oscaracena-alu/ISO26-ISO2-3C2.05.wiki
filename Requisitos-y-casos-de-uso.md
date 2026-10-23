@@ -60,4 +60,66 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 | RNF-07 | Seguridad | Control de acceso basado en roles (RBAC) | Los privilegios de acceso y acción estarán estrictamente segmentados según el rol (Paciente, Médico, Personal Administrativo, Administrador). |
 | RNF-08 | Mantenibilidad | Modularidad y bajo acoplamiento | El sistema debe mantener una arquitectura modular orientada a contratos, con alta cohesión y dependencias mínimas entre componentes. |
 
+# Dependencias entre Casos de Uso y Línea Base de la Arquitectura
+
+## 1. Línea Base de la Arquitectura (Fase de Elaboración)
+
+En el PUD, la **Línea Base de la Arquitectura** (*Architectural Baseline*) se alcanza al finalizar la fase de **Elaboración**. Su propósito es mitigar los riesgos técnicos más críticos, fijar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
+
+Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y **deben desarrollarse en primer lugar**:
+
+| ID CU | Nombre del Caso de Uso | Componente / Riesgo que Mitiga | Justificación Técnica en la Arquitectura |
+| :--- | :--- | :--- | :--- |
+| **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Sesiones | Es la precondición transversal de seguridad; valida el patrón de autenticación (tokens/JWT) y control de acceso RBAC. |
+| **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | Define la persistencia del paciente y el adaptador de sincronización con el censo del hospital (HIS). |
+| **CU-MED-01** | Solicitar/prescribir prueba diagnóstica | Entidad Central *Prescripción* | Modela la entidad central del negocio clínico y la comunicación inicial con el servicio de Historia Clínica (HCE). |
+| **CU-ADM-04** | Asignar cita diagnóstica | Entidad Central *Cita* y Agendas | Resuelve la concurrencia de reservas, el bloqueo de recursos hospitalarios y el enlace entre Paciente y Prescripción. |
+| **CU-MED-07** | Consultar informes e imágenes de pacientes | Adaptador PACS / Visor DICOM | Mitiga el mayor riesgo de integración técnica: consumo del protocolo DICOM/WADO y renderizado de imágenes médicas pesadas. |
+| **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | Establece el modelo de seguridad granular para diferenciar permisos entre Médicos, Administrativos y Pacientes. |
+
+---
+
+## 2. Matriz de Dependencias Directas 
+
+La siguiente tabla recoge las dependencias funcionales entre casos de uso. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado requerido en el sistema.
+
+| Caso de Uso Sucesor (Dependiente) | Depende de (Antecedente Obligatorio) | Condición / Estado de Dominio Requerido |
+| :--- | :--- | :--- |
+| **Todos los Casos de Uso** (excepto Login) | **CU-COM-01** (Autenticación) | El usuario debe poseer una sesión válida y un token activo con su rol verificado. |
+| **CU-MED-01** (Prescribir prueba) | **CU-ADM-01** / **CU-ADM-10** (Alta o Búsqueda de Paciente) | El paciente debe existir y estar activo en el censo para poder asociarle una orden clínica. |
+| **CU-ADM-04** (Asignar cita) | **CU-MED-01** (Prescribir prueba) | Debe existir previamente una solicitud médica registrada en estado "Pendiente de Cita". |
+| **CU-ADM-04** (Asignar cita) | **CU-SYS-08** / **CU-SYS-09** (Salas y Equipos) | Los recursos físicos (sala de rayos, TAC, resonancia) deben estar registrados y operativos. |
+| **CU-PAC-01** (Consultar citas) | **CU-ADM-04** (Asignar cita) | Deben existir citas agendadas asociadas al identificador del paciente consultor. |
+| **CU-PAC-02** (Gestionar/Modificar cita) | **CU-ADM-04** (Asignar cita) | Solo se pueden reprogramar o cancelar citas que estén previamente en estado "Programada". |
+| **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica. |
+| **CU-MED-06** (Redactar informe) | **CU-MED-05** (Registrar ejecución en sala) | La prueba diagnóstica debe haber sido realizada físicamente antes de poder emitir el dictamen. |
+| **CU-MED-07** (Imágenes DICOM) | **CU-MED-05** (Registrar ejecución en sala) | El estudio debe haber concluido en sala y transferido los ficheros DICOM al PACS. |
+| **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de firma digital. |
+| **CU-PAC-04** (Consultar historial/informes) | **CU-MED-11** (Firmar informe) | Los pacientes solo pueden acceder a resultados e informes que cuenten con firma y validación médica. |
+| **CU-PAC-06** (Encuesta de satisfacción) | **CU-MED-05** (Registrar realización) | La encuesta de calidad solo se activa una vez completada la atención del paciente en el servicio. |
+| **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar prescripciones que aún no hayan sido consumidas por una cita asignada. |
+| **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere una reserva preexistente activa sobre la agenda hospitalaria. |
+
+---
+
+## 3. Secuenciación por Fases del Proceso Unificado (PUD)
+
+La secuenciación temporal de las iteraciones se divide en dos grandes etapas:
+
+### 3.1. Fase de Elaboración: Consolidación Arquitectónica
+*Objetivo:* Implementar un núcleo vertical ejecutable que comunique cliente, servidor, base de datos y sistemas externos prioritarios.
+
+1. **Iteración 1 (Seguridad Base):** `CU-COM-01` (Autenticación) y `CU-SYS-03` (Roles y Permisos).
+2. **Iteración 2 (Entidad Clínica Central):** `CU-ADM-01` (Alta de Paciente) y `CU-ADM-10` (Búsqueda de Pacientes).
+3. **Iteración 3 (Flujo Asistencial Núcleo):** `CU-MED-01` (Prescripción Médica) y `CU-ADM-04` (Asignación de Cita).
+4. **Iteración 4 (Integración Técnica Crítica):** `CU-MED-07` (Conector PACS y Visualización DICOM).
+
+### 3.2. Fase de Construcción: Completitud Funcional
+*Objetivo:* Desarrollar los casos de uso restantes sobre los componentes ya estabilizados, añadiendo servicios secundarios y de gestión avanzada.
+
+1. **Gestión de Citas del Paciente:** `CU-PAC-01` (Consultar citas), `CU-PAC-02` (Gestionar cita), `CU-ADM-05` (Reprogramar) y `CU-ADM-06` (Cancelar).
+2. **Cierre del Circuito Radiológico:** `CU-MED-05` (Ejecución en sala), `CU-MED-06` (Redactar informe), `CU-MED-11` (Firmar informe) y `CU-PAC-04` (Consulta por el paciente).
+3. **Soporte y Calidad:** `CU-PAC-05` (Incidencias), `CU-PAC-06` (Encuestas) y `CU-PAC-03` (Notificaciones/Recordatorios).
+4. **Administración y Auditoría:** `CU-SYS-01` (Configuración), `CU-SYS-04` (Auditoría de actividad) y `CU-SYS-07` (Estadísticas globales).
+
 
