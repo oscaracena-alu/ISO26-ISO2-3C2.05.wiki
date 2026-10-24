@@ -31,9 +31,9 @@
   * Se estimaron las horas de trabajo necesarias por disciplina (Requisitos, Análisis, Diseño, Implementación y Pruebas) para estos 6 CUs, registrando un total inicial para la fase.
 
 ### 🤝 Acuerdos y Decisiones
-[DEC-01] **Definición de arquitectura base:** Se acuerda emplear un Servidor Web/API REST en Java con base de datos centralizada y un Cliente de escritorio en Java Swing.
-[DEC-02] **Mantenimiento de autenticación local:** Se opta por la validación de usuario y contraseña sobre base de datos.
-[DEC-03] **Uso de IA:** Se acuerda utilizar la IA para agilizar la generación de código, focalizando el trabajo del equipo en las decisiones de diseño y el proceso PUD.
+* [DEC-01] **Definición de arquitectura base:** Se acuerda emplear un Servidor Web/API REST en Java con base de datos centralizada y un Cliente de escritorio en Java Swing.
+* [DEC-02] **Mantenimiento de autenticación local:** Se opta por la validación de usuario y contraseña sobre base de datos.
+* [DEC-03] **Uso de IA:** Se acuerda utilizar la IA para agilizar la generación de código, focalizando el trabajo del equipo en las decisiones de diseño y el proceso PUD.
 
 ### 🚀 Tareas y Plan de Acción
 
@@ -44,5 +44,5 @@
 | Crear y redactar los Issues/Sub-issues del CU "Gestionar roles y permisos" | Pedro Molero, Rubén León y Javier Prieto | 13/11 | ⏳ Pendiente |
 
 ### 📅 Próxima Reunión
-**Fecha propuesta:** Por confirmar
-**Objetivos preliminares:** Revisar el progreso de los *Issues* creados, validar las decisiones tomadas con la profesora y avanzar en la planificación global de los Casos de Uso restantes antes de la entrega del 13/11.
+* **Fecha propuesta:** Por confirmar
+* **Objetivos preliminares:** Revisar el progreso de los *Issues* creados, validar las decisiones tomadas con la profesora y avanzar en la planificación global de los Casos de Uso restantes antes de la entrega del 13/11.
