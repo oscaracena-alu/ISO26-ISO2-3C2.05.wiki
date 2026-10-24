@@ -1,4 +1,4 @@
-# Acta de Reunión - 2
+# Acta de Reunión - 02 - Planificación y Estimación de la Fase de Elaboración
 
 ### 📅 Información General
 * **Fecha:** 23/10/2026
