@@ -3,6 +3,7 @@
 * [[Inicio|Home]]
 * [[Actas de reuniones]]
   * [[Acta 01]]
+  * [[Acta 02]]
 * [[Autoevaluación y Experiencia]]
 * [[Decisiones]]
 * [[Equipo y roles]]
