@@ -61,7 +61,7 @@ Permite a cualquier usuario con credenciales activas identificarse en la platafo
 * **5a. Cuenta bloqueada o inactiva:**
   * Si la cuenta ha superado el número máximo de intentos fallidos o figura dada de baja:
     1. El servidor responde con código HTTP 403 (Forbidden) indicando la situación administrativa.
-    2. El cliente muestra un aviso de bloqueo y facilita el enlace a la función de recuperación de credenciales (CU-COM-05) o contacto con soporte.
+    2. El cliente muestra un aviso de bloqueo y facilita el enlace a la función de recuperación de credenciales ([[CU-COM-05]]) o contacto con soporte.
     
 ---
 
