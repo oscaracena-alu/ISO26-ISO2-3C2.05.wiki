@@ -22,7 +22,7 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 
 ### **Restricciones**
 
-| ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Restricción impuesta | Descripción / Justificación metodológica |
+| ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Restricción impuesta | Descripción / Justificación metodológica |
 | :---- | :---- | :---- |
 | RES-01 | Arquitectura Cliente/Servidor desacoplada | Separación estricta entre la aplicación servidora (backend) y las aplicaciones cliente, comunicadas mediante una interfaz o contrato API. |
 | RES-02 | Patrón MVC independiente | Aplicación obligatoria del patrón Modelo-Vista-Controlador de forma separada tanto en el servidor como en cada cliente. |
@@ -68,7 +68,7 @@ En el PUD, la **Línea Base de la Arquitectura** (*Architectural Baseline*) se a
 
 Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y **deben desarrollarse en primer lugar**:
 
-| ID CU | Nombre del Caso de Uso | Componente / Riesgo que Mitiga | Justificación Técnica en la Arquitectura |
+| ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nombre del Caso de Uso | Componente / Riesgo que Mitiga | Justificación Técnica en la Arquitectura |
 | :--- | :--- | :--- | :--- |
 | **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Sesiones | Es la precondición transversal de seguridad; valida el patrón de autenticación (tokens/JWT) y control de acceso RBAC. |
 | **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | Define la persistencia del paciente y el adaptador de sincronización con el censo del hospital (HIS). |
