@@ -31,9 +31,9 @@
   * Se estimaron las horas de trabajo necesarias por disciplina (Requisitos, Análisis, Diseño, Implementación y Pruebas) para estos 6 CUs, registrando un total inicial para la fase.
 
 ### 🤝 Acuerdos y Decisiones
-* [DEC-01] **Definición de arquitectura base:** Se acuerda emplear un Servidor Web/API REST en Java con base de datos centralizada y un Cliente de escritorio en Java Swing.
-* [DEC-02] **Mantenimiento de autenticación local:** Se opta por la validación de usuario y contraseña sobre base de datos.
-* [DEC-03] **Uso de IA:** Se acuerda utilizar la IA para agilizar la generación de código, focalizando el trabajo del equipo en las decisiones de diseño y el proceso PUD.
+* [DEC-04] **Definición de arquitectura base:** Se acuerda emplear un Servidor Web/API REST en Java con base de datos centralizada y un Cliente de escritorio en Java Swing.
+* [DEC-05] **Mantenimiento de autenticación local:** Se opta por la validación de usuario y contraseña sobre base de datos.
+* [DEC-06] **Uso de IA:** Se acuerda utilizar la IA para agilizar la generación de código, focalizando el trabajo del equipo en las decisiones de diseño y el proceso PUD.
 
 ### 🚀 Tareas y Plan de Acción
 
