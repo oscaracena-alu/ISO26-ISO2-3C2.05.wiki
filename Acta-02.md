@@ -22,11 +22,11 @@
 
 ### 💬 Temas Tratados y Discusión
 * **Punto 1: Guía de metodología PUD por Caso de Uso**
-  * Se presentó un documento desarrollado por uno de los miembros del equipo con las pautas paso a paso para abordar los CU a lo largo de las distintas disciplinas del PUD. Se acuerda pasarlo a la wiki del proyecto..
+  * Se presentó un documento desarrollado por uno de los miembros del equipo con las pautas paso a paso para abordar los CU a lo largo de las distintas disciplinas del PUD. Se acuerda pasarlo a la wiki del proyecto.
 * **Punto 2: Decisiones técnicas y alcance del sistema**
   * Se discutió la viabilidad de desarrollar aplicaciones móviles nativas y autenticación. Para acotar riesgos y adaptarse al tiempo del curso, se opta por un cliente ligero en Java Swing y un servidor REST en Java, además de autenticación local.
 * **Punto 3: Delimitación de la Línea Base de la Arquitectura**
-  * Se identificaron los 6 Cas sos de Uso críticos requeridos para la Fase de Elaboración, que son: Autenticación, Alta de paciente, Gestionar Roles y Permisos, Solicitar prueba diagnóstica, Asignar cita y Consultar informes e imágenes.
+  * Se identificaron los 6 Cassos de Uso críticos requeridos para la Fase de Elaboración, que son: Autenticación, Alta de paciente, Gestionar Roles y Permisos, Solicitar prueba diagnóstica, Asignar cita y Consultar informes e imágenes.
 * **Punto 4: Estimación horaria y planificación inicial**
   * Se estimaron las horas de trabajo necesarias por disciplina (Requisitos, Análisis, Diseño, Implementación y Pruebas) para estos 6 CUs, registrando un total inicial para la fase.
 
