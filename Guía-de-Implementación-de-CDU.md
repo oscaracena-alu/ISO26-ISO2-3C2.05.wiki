@@ -58,7 +58,8 @@ ISO26-ISO2-3C2.05/
 ├── docs/
 │   ├── diagramas/                           <-- Fuentes PlantUML (.puml) y modelos (.vp / .xml)
 ├── servidor/                                <-- Módulo Maven: Backend, MVC, APIs y persistencia
-└── cliente/                                 <-- Módulo Maven: Frontend móvil (MVC)
+├── cliente-web/                             <-- Módulo Maven: Frontend web (HTML5/CSS3/JS)
+└── cliente-movil/                           <-- Módulo Maven: Frontend móvil (MVC)
 
 ISO26-ISO2-3C2.05.wiki/
 ├── img/                                     <-- Diagramas exportados (.png)
@@ -82,8 +83,9 @@ El trabajo no se inicia directamente en el código; debe respetarse la cadena de
           │
           ▼
 [Issue Padre: CUxx (Plantilla RADIT)]
-   ├── Sub-issue #A: Servidor ─────> Rama: feature/CUxx-servidor ────> PR #X «Closes #A»
-   └── Sub-issue #B: Cliente ──────> Rama: feature/CUxx-cliente ─────> PR #Y «Closes #B»
+   ├── Sub-issue #A: Servidor ─────────> Rama: feature/CUxx-servidor ──────────> PR #X «Closes #A»
+   ├── Sub-issue #B: Cliente Web ──────> Rama: feature/CUxx-cliente-web ───────> PR #Y «Closes #B»
+   └── Sub-issue #C: Cliente Movil ────> Rama: feature/CUxx-cliente-movil ─────> PR #Z «Closes #C»
           │
           ▼
 [Actualización de Wiki (docs/wiki/) y cierre del Issue Padre]
@@ -94,7 +96,8 @@ El trabajo no se inicia directamente en el código; debe respetarse la cadena de
 3. **Sub-issues por aplicación:** Se desglosa en tareas técnicas (ej. CUxx-servidor, CUxx-cliente) asignadas a sus respectivos desarrolladores.  
 4. **Ramas Feature:** Se crean desde develop con el patrón:  
    * `feature/CUxx-servidor`  
-   * `feature/CUxx-cliente` (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositivas 3 y 9).  
+   * `feature/CUxx-cliente-movil`
+   * `feature/CUxx-cliente-web` (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositivas 3 y 9).  
 5. **Pull Requests (PR):** Se solicita fusión hacia develop. Requiere **al menos 1 aprobación** de otro compañero. **Nadie puede aprobar su propio PR** (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositivas 4 y 6). Incluye en la descripción `Closes #SubIssueID`.  
 6. **Cierre e Imputación:** El issue padre se cierra cuando concluyen sus sub-issues, actualizando las horas y enlazando los resultados en la Wiki (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositivas 8 y 9).
 
@@ -162,12 +165,13 @@ Para cada Caso de Uso (ej. CU-COM-01), el equipo completará ordenadamente las s
 
 * **Objetivo:** Transformar el diseño en código fuente compilable y ejecutable.  
 * **Actividades:**  
-  1. Trabajar en ramas separadas por aplicación (`feature/CUxx-servidor`, `feature/CUxx-cliente`).  
+  1. Trabajar en ramas separadas por aplicación (`feature/CUxx-servidor`, `feature/CUxx-cliente-web`, `feature/CUxx-cliente-movil`).  
   2. Implementar los controladores, servicios, modelos y vistas correspondientes siguiendo el patrón MVC en cada módulo (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 3).  
   3. Integrar la comunicación con los endpoints diseñados (se permite simular respuestas si el backend aún no está disponible).  
 * **Artefactos a generar y ubicación:**  
   * **Código Servidor:** En `servidor/src/main/java/…` (o recursos web en `servidor/src/main/resources/...`)  
-  * **Código Cliente:** En `cliente/src/main/java/...` 
+  * **Código Cliente Móvil:** En `cliente-movil/src/main/java/...` 
+  * **Código Cliente Web:** En `cliente-web/src/main/java/...` 
 
 ---
 
@@ -241,12 +245,13 @@ Durante la fase de Análisis se emplea el patrón propuesto por Ivar Jacobson pa
 
 ### 3. Arquitectura MVC en Cliente y Servidor (Diseño e Implementación)
 
-En el arranque del proyecto se establece que cada aplicación del repositorio multimódulo Maven (`servidor/`, `cliente/`) debe estructurarse siguiendo el patrón **MVC (Modelo - Vista - Controlador)** de forma independiente (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 3):
+En el arranque del proyecto se establece que cada aplicación del repositorio multimódulo Maven (`servidor/`, `cliente-movil/`) debe estructurarse siguiendo el patrón **MVC (Modelo - Vista - Controlador)** de forma independiente (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 3):
 
 ```
 ISO26-ISO2-Grupo/
 ├── servidor/       <-- MVC Backend (API REST + Servicios + Repositorios/Entidades)
-└── cliente/        <-- MVC Frontend Móvil
+├── cliente-web/    <-- MVC Frontend Web
+└── cliente-movil/  <-- MVC Frontend Móvil
 ```
 
 #### Diferenciación clave entre BCE y MVC
@@ -260,7 +265,7 @@ ISO26-ISO2-Grupo/
   * **Controlador (`Controller`):** Clases REST (endpoints) que reciben peticiones HTTP, validan la entrada y despachan a la lógica de negocio.  
   * **Modelo (`Model`):** Lógica de negocio (servicios `@Service`), entidades de persistencia ORM (`@Entity`) y repositorios de datos (`@Repository`).  
   * **Vista (`View`):** La representación de salida en formato JSON que devuelve la API REST hacia los clientes.  
-* **En el Módulo Cliente (`cliente/`):**  
+* **En el Módulo Cliente (`cliente-movil/`):**  
   * **Vista (`View`):** Interfaces gráficas, plantillas o componentes visuales con los que interactúa el usuario final.  
   * **Controlador (`Controller`):** Captura eventos de usuario en pantalla y gestiona las llamadas HTTP asíncronas hacia el servidor.  
   * **Modelo (`Model`):** Clases cliente que mantienen el estado de los datos en memoria local o gestionan la sesión activa.
@@ -294,7 +299,7 @@ La **Definition of Done (DoD)** es el conjunto de criterios formales que debe cu
 2. **Diseño de Interfaz Acordado:**  
    * Contratos REST y DTOs especificados en el issue padre antes o durante el desarrollo.  
 3. **Flujo de Ramas y Git Flow:**  
-   * Trabajo realizado en ramas específicas por módulo: `feature/CUxx-servidor`, `feature/CUxx-cliente` (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 3).  
+   * Trabajo realizado en ramas específicas por módulo: `feature/CUxx-servidor`, `feature/CUxx-cliente-movil`, `feature/CUxx-cliente-web` (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 3).  
    * Ningún commit directo en `develop` ni en `main`.  
 4. **Revisión por Pares (Pull Requests):**  
    * Pull Request fusionado a `develop` requiriendo **al menos 1 aprobación** de un compañero (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositivas 3 y 4).  
