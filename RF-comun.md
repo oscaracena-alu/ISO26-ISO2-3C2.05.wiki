@@ -13,7 +13,7 @@
 
 | ID RF &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Requisito Funcional | ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Caso de Uso | Actor Principal | Actores Secundarios / Externos | Descripción del Caso de Uso |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **RF-COM-01** | Autenticación / Inicio de sesión | **CU-COM-01** | Iniciar sesión | Usuario | Servidor, SSO Corporativo | Permite validar las credenciales del usuario de forma segura contra el servicio centralizado y obtener el token de acceso/rol correspondiente. |
+| **RF-COM-01** | Autenticación / Inicio de sesión | [[CU-COM-01]] | Iniciar sesión | Usuario | Servidor, SSO Corporativo | Permite validar las credenciales del usuario de forma segura contra el servicio centralizado y obtener el token de acceso/rol correspondiente. |
 | **RF-COM-02** | Cierre de sesión (Logout) | **CU-COM-02** | Cerrar sesión | Usuario | Servidor, SSO Corporativo | Invalida el token y finaliza de forma segura la sesión activa en el cliente y el servidor. |
 | **RF-COM-03** | Consultar y gestionar perfil personal | **CU-COM-03** | Gestionar perfil personal | Usuario | Servidor | Permite al usuario consultar y actualizar sus datos básicos de contacto (teléfono, correo electrónico y preferencias de idioma/formato). |
 | **RF-COM-04** | Configurar canal de notificaciones | **CU-COM-04** | Configurar canal de notificaciones | Usuario | Servidor | Permite seleccionar y guardar las vías prioritarias para la recepción de alertas asistenciales (correo, SMS o notificaciones push). |
