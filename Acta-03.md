@@ -30,7 +30,7 @@
   * La profesora nos propuso que crearamos un Excel en el que fueramos apuntando el tiempo que le dedicabamos a cada tarea para llevar un seguimiento de si la estimación que se ha hecho es correcta o habría que ajustarla y que lo enlazaramos a la Wiki del proyecto.
 
 ### 🤝 Acuerdos y Decisiones
-* [DEC-07] **Subcaracterísticas de calidad:** Se acuerda usar la estética de interfaces en cuanto a la usabilidad, la utilización de recursos en cuanto a eficiencia y rendimiento, la autenticidad y si lo vemos viable la confidencialidad en cuanto a la seguridad.
+* [DEC-07] **Subcaracterísticas de calidad:** Se acuerda usar la estética de interfaces en cuanto a la usabilidad, la utilización de recursos en cuanto a eficiencia y rendimiento, la autenticidad y la confidencialidad en cuanto a la seguridad.
 * [DEC-08] **Implementación de un único cliente multiplataforma:** Se opta por desarrollar un único cliente que será accesible mediante la web para ajustarnos a los tiempos y los recursos de los que disponemos.
 
 ### 📅 Próxima Reunión
