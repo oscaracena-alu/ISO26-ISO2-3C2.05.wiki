@@ -31,7 +31,7 @@
 
 ### 🤝 Acuerdos y Decisiones
 * [DEC-07] **Subcaracterísticas de calidad:** Se acuerda usar la estética de interfaces en cuanto a la usabilidad, la utilización de recursos en cuanto a eficiencia y rendimiento, la autenticidad y la confidencialidad en cuanto a la seguridad.
-* [DEC-08] **Implementación de un único cliente móvil:** Se opta por desarrollar un único cliente móvil que será accesible mediante la web para ajustarnos a los tiempos y los recursos de los que disponemos.
+* [DEC-08] **Cliente móvil accesible desde la web:** Se opta por desarrollar un único cliente móvil que será accesible mediante la web para ajustarnos a los tiempos y los recursos de los que disponemos.
 
 ### 📅 Próxima Reunión
 * **Fecha propuesta:** Por confirmar
