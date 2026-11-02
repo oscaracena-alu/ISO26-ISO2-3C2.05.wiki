@@ -62,7 +62,7 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 
 # Dependencias entre Casos de Uso y Línea Base de la Arquitectura
 
-## 1. Casos de Uso - Línea Base de la Arquitectura (Fase de Elaboración)
+## Casos de Uso - Línea Base de la Arquitectura (Fase de Elaboración)
 
 Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y se desarrollarán secuencialmente durante la fase de Elaboración. Su propósito es mitigar los riesgos técnicos más críticos, estabilizar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
 
@@ -80,7 +80,7 @@ Los siguientes casos de uso constituyen obligatoriamente la línea base del sist
 
 ---
 
-## 2. Matriz de Dependencias Directas
+## Matriz de Dependencias Directas
 
 La siguiente tabla recoge las dependencias funcionales y paramétricas entre los casos de uso del sistema. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado o la configuración requerida en el dominio.
 
