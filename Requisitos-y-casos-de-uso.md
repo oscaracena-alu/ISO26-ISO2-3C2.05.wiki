@@ -82,27 +82,29 @@ Los siguientes casos de uso constituyen obligatoriamente la línea base del sist
 
 ## Matriz de Dependencias Directas
 
-La siguiente tabla recoge las dependencias funcionales y paramétricas entre los casos de uso del sistema. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado o la configuración requerida en el dominio.
+La siguiente tabla recoge las dependencias funcionales, paramétricas y de ciclo de vida entre los casos de uso del sistema. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado o la configuración requerida en el dominio.
 
 | Caso de Uso Sucesor (Dependiente) | Depende de (Antecedente Obligatorio) | Condición / Estado de Dominio Requerido |
 | :--- | :--- | :--- |
-| **Todos los Casos de Uso** (excepto Login) | **CU-COM-01** (Autenticación) | El usuario debe poseer una sesión válida y un token activo con su rol verificado (RBAC). |
+| **Todos los Casos de Uso** (salvo Login y Recuperación) | **CU-COM-01** (Autenticación e Inicio de Sesión) | El usuario debe poseer una sesión válida y un token activo con su rol verificado (RBAC). No aplica a CU-COM-05 (Recuperar credenciales) ni a tareas batch del Temporizador. |
+| **CU-COM-01** (Autenticación e Inicio de Sesión) | **CU-SYS-03** (Gestionar roles y permisos) | Los roles y permisos (RBAC) deben estar definidos en el sistema para inyectar los claims y autorizaciones adecuados en los tokens de acceso. |
 | **CU-MED-01** (Prescribir prueba) | **CU-ADM-10** (Buscar y consultar pacientes) | El médico debe haber localizado e identificado previamente al paciente en el censo para abrir su ficha clínica. |
 | **CU-MED-01** (Prescribir prueba) | **CU-SYS-02** (Gestionar catálogo de pruebas) | La modalidad diagnóstica solicitada (TAC, RM, Rx) debe estar previamente dada de alta y configurada en el catálogo global. |
+| **CU-MED-02** (Prescribir seguimiento periódico) | **CU-ADM-10** (Buscar y consultar pacientes) | Requiere la localización previa del paciente en el censo para programar la recurrencia asistencial. |
+| **CU-MED-02** (Prescribir seguimiento periódico) | **CU-SYS-02** (Gestionar catálogo de pruebas) | Requiere que el tipo de prueba diagnóstica periódica esté dado de alta en el catálogo. |
+| **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar o editar clínicamente aquellas prescripciones que aún no hayan sido consumidas por una cita asignada. |
 | **CU-ADM-04** (Asignar cita) | **CU-MED-01** (Prescribir prueba) | Debe existir previamente una solicitud médica registrada en estado "Pendiente de Cita". |
 | **CU-ADM-04** (Asignar cita) | **CU-SYS-02** (Gestionar catálogo de pruebas) | Requiere los parámetros del catálogo para conocer la duración estimada de la prueba y los requisitos de preparación. |
-| **CU-ADM-04** (Asignar cita) | **CU-SYS-08** / **CU-SYS-09** (Salas y Equipos) | Los recursos físicos y escáneres médicos deben estar registrados, configurados y operativos en la agenda diaria. |
-| **CU-PAC-01** (Consultar citas) | **CU-ADM-04** (Asignar cita) | Deben existir citas agendadas asociadas formalmente al identificador del paciente consultor. |
-| **CU-PAC-02** (Gestionar/Modificar cita desde App) | **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | La solicitud de cambio del paciente debe invocar las transacciones lógicas del motor de admisión para liberar e interoperar con los huecos del HIS. |
+| **CU-ADM-04** (Asignar cita) | *Datos maestros precargados* (Salas y Equipos) | Requiere recursos físicos/escáneres disponibles en BD (en Elaboración vía seeding/datos iniciales; la gestión administrativa CU-SYS-08/09 se desarrolla en Construcción). |
+| **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere obligatoriamente la existencia de una reserva activa previa sobre la agenda hospitalaria. |
+| **CU-PAC-02** (Gestionar cita desde App) | **CU-ADM-04** (Asignar cita) | El paciente solo puede confirmar asistencia o solicitar reprogramación/cancelación sobre citas previamente asignadas a su historial. |
 | **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica e inicio del procedimiento. |
-| **CU-MED-07** (Imágenes DICOM) | **CU-MED-05** (Registrar ejecución en sala) | El estudio técnico debe haber concluido en sala y transferido los ficheros pesados DICOM para su indexación en el PACS. |
-| **CU-MED-06** (Redactar informe) | **CU-MED-07** (Consultar imágenes DICOM) | El facultativo radiólogo requiere la visualización y análisis de las imágenes en el visor PACS antes de poder emitir el dictamen clínico. |
-| **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de firma digital inmutable mediante PKI. |
+| **CU-MED-06** (Redactar informe) | **CU-MED-05** (Registrar ejecución en sala) | El facultativo radiólogo requiere que la prueba haya sido completada técnicamente y las imágenes estén disponibles en el PACS para emitir el dictamen clínico. |
+| **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de validación mediante firma digital inmutable (PKI). |
 | **CU-PAC-04** (Consultar historial/informes) | **CU-MED-11** (Firmar informe) | Los pacientes solo pueden acceder a resultados e informes que cuenten con la validación y firma médica definitiva. |
 | **CU-PAC-06** (Encuesta de satisfacción) | **CU-MED-05** (Registrar realización) | El cuestionario de calidad del servicio solo se activa en la aplicación una vez completada la atención física del paciente en la sala. |
-| **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar o editar clínicamente aquellas prescripciones que aún no hayan sido consumidas por una cita asignada. |
-| **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere obligatoriamente la existencia de una reserva activa previa sobre la agenda hospitalaria. |
 | **CU-PAC-07** (Consultar pruebas de seguimiento) | **CU-MED-02** (Prescribir seguimiento periódico) | El paciente solo visualizará planes de revisión en su portal si el médico ha registrado previamente una pauta recurrente activa. |
+| **CU-ADM-08** (Gestionar listas de espera) | **CU-MED-01** (Prescribir prueba) | Requiere la existencia de solicitudes médicas pendientes de citación para su priorización y asignación a huecos liberados. |
 | **CU-ADM-08** (Gestionar listas de espera) | **CU-SYS-01** (Configurar parámetros del sistema) | La priorización y reasignación de huecos requiere la parametrización previa de las reglas de negocio y criticidad asistencial. |
 
 ### 📊 Diagramas Visuales de Dependencias

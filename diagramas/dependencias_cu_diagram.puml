@@ -1,0 +1,124 @@
+@startuml
+skinparam handwritten false
+skinparam packageStyle rect
+skinparam defaultFontName Arial
+skinparam shadowing false
+
+' Estilos generales
+skinparam usecase {
+    BackgroundColor #EBF3F9
+    BorderColor #2B6CB0
+    ArrowColor #4A5568
+    ActorBorderColor #2D3748
+}
+
+title Diagrama de Dependencias de Casos de Uso (Fase de Elaboración / Línea Base)
+
+' Actores Principales del Núcleo
+actor "Administrador" as Admin
+actor "Personal Administrativo" as Admision
+actor "Médico" as Med
+actor "Paciente" as Pac
+
+package "Módulo Común & Seguridad" {
+    usecase "CU-COM-01\nIniciar sesión" as CU_Login
+}
+
+package "Módulo Administrador" {
+    usecase "CU-SYS-03\nGestionar roles y permisos" as CU_Roles
+    usecase "CU-SYS-02\nGestionar catálogo de pruebas" as CU_Cat
+    usecase "CU-SYS-01\nConfigurar parámetros" as CU_Param
+    usecase "CU-SYS-08 / 09\nSalas y Equipos\n(Datos Maestros / Construcción)" as CU_Recursos
+}
+
+package "Módulo Admisión" {
+    usecase "CU-ADM-01\nDar de alta a paciente" as CU_Alta
+    usecase "CU-ADM-10\nBuscar paciente" as CU_Buscar
+    usecase "CU-ADM-04\nAsignar cita diagnóstica" as CU_Cita
+    usecase "CU-ADM-05 / 06\nReprogramar/Cancelar cita" as CU_ModCita
+    usecase "CU-ADM-08\nGestionar listas de espera" as CU_Espera
+}
+
+package "Módulo Médico" {
+    usecase "CU-MED-01\nSolicitar prueba diagnóstica" as CU_Prescribir
+    usecase "CU-MED-02\nPrescribir seguimiento" as CU_Seg
+    usecase "CU-MED-05\nRegistrar ejecución en sala" as CU_Ejecutar
+    usecase "CU-MED-07\nConsultar imágenes DICOM" as CU_DICOM
+    usecase "CU-MED-06\nRedactar informe" as CU_Informe
+    usecase "CU-MED-11\nFirmar informe médico" as CU_Firma
+    usecase "CU-MED-09\nModificar prescripción" as CU_ModPresc
+}
+
+package "Módulo Paciente" {
+    usecase "CU-PAC-01\nConsultar citas" as CU_ConsCitas
+    usecase "CU-PAC-02\nGestionar cita desde App" as CU_PacCita
+    usecase "CU-PAC-04\nConsultar historial" as CU_Historial
+    usecase "CU-PAC-06\nEncuesta satisfacción" as CU_Encuesta
+    usecase "CU-PAC-07\nConsultar seguimientos" as CU_Seguimiento
+}
+
+' Asociaciones de Actores
+Admin --> CU_Roles
+Admin --> CU_Cat
+Admin --> CU_Param
+Admin --> CU_Recursos
+
+Admision --> CU_Alta
+Admision --> CU_Buscar
+Admision --> CU_Cita
+Admision --> CU_ModCita
+Admision --> CU_Espera
+
+Med --> CU_Prescribir
+Med --> CU_Seg
+Med --> CU_Ejecutar
+Med --> CU_DICOM
+Med --> CU_Informe
+Med --> CU_Firma
+Med --> CU_ModPresc
+
+Pac --> CU_ConsCitas
+Pac --> CU_PacCita
+Pac --> CU_Historial
+Pac --> CU_Encuesta
+Pac --> CU_Seguimiento
+
+' Relaciones de Dependencia Transversal (Login & RBAC)
+note "Todos los demás CU requieren autenticación\n(salvo recuperación de credenciales y tareas batch)." as N_Login
+CU_Login .. N_Login
+CU_Login ..> CU_Roles : <<define perfiles RBAC>>
+
+note bottom of CU_Recursos
+  En Elaboración se emplean recursos precargados (seeding).
+  La gestión administrativa de salas/equipos se desarrolla en Construcción.
+end note
+
+' Relaciones de Dependencia del Flujo de Trabajo (Inclusion / Secuencia)
+CU_Buscar ..> CU_Alta : <<antecedente opcional>>
+CU_Prescribir ..> CU_Buscar : <<requires>>
+CU_Prescribir ..> CU_Cat : <<requires>>
+
+CU_Seg ..> CU_Buscar : <<requires>>
+CU_Seg ..> CU_Cat : <<requires>>
+CU_Seguimiento ..> CU_Seg : <<requires>>
+
+CU_Cita ..> CU_Prescribir : <<requires>>
+CU_Cita ..> CU_Cat : <<requires>>
+CU_Cita ..> CU_Recursos : <<requires (seeding en Elaboración)>>
+
+CU_ConsCitas ..> CU_Cita : <<consulta>>
+CU_ModCita ..> CU_Cita : <<requires>>
+CU_PacCita ..> CU_Cita : <<requires cita activa>>
+
+CU_Ejecutar ..> CU_Cita : <<requires>>
+CU_DICOM ..> CU_Ejecutar : <<accede a estudio>>
+CU_Informe ..> CU_Ejecutar : <<requires>>
+CU_Firma ..> CU_Informe : <<requires>>
+
+CU_Historial ..> CU_Firma : <<requires>>
+CU_Encuesta ..> CU_Ejecutar : <<requires>>
+CU_ModPresc ..> CU_Prescribir : <<requires>>
+CU_Espera ..> CU_Prescribir : <<requires>>
+CU_Espera ..> CU_Param : <<requires>>
+
+@enduml

@@ -1,0 +1,114 @@
+@startuml
+skinparam handwritten false
+skinparam direction top to bottom
+skinparam defaultFontName Arial
+skinparam shadowing false
+
+' Estilos de los bloques por niveles
+skinparam rectangle {
+    BackgroundColor<<L0>> #F7FAFC
+    BorderColor<<L0>> #E2E8F0
+    
+    BackgroundColor<<L1>> #EDF2F7
+    BorderColor<<L1>> #CBD5E0
+    
+    BackgroundColor<<L2>> #EBF8FF
+    BorderColor<<L2>> #BEE3F8
+    
+    BackgroundColor<<L3>> #EBF4FF
+    BorderColor<<L3>> #C3DAFE
+    
+    BackgroundColor<<L4>> #FEFCBF
+    BorderColor<<L4>> #FAF089
+    
+    BackgroundColor<<L5>> #FEEBC8
+    BorderColor<<L5>> #FBD38D
+}
+
+skinparam arrow {
+    Color #718096
+    Thickness 1
+}
+
+title Árbol de Dependencias Simplificado por Niveles
+
+rectangle "Nivel 0: Cimiento Transversal" <<L0>> {
+    rectangle "CU-COM-01\nAutenticación / Login" as L0_Login
+}
+
+rectangle "Nivel 1: Configuración y Datos Maestros" <<L1>> {
+    rectangle "CU-SYS-03\nRoles y Permisos (RBAC)" as L1_Roles
+    rectangle "CU-SYS-02\nCatálogo de Pruebas" as L1_Cat
+    rectangle "CU-SYS-01\nParámetros Globales" as L1_Param
+    rectangle "CU-SYS-08 / 09\nSalas y Equipos\n(Datos Maestros)" as L1_Recursos
+}
+
+rectangle "Nivel 2: Censo de Pacientes" <<L2>> {
+    rectangle "CU-ADM-01\nAlta de Paciente" as L2_Alta
+    rectangle "CU-ADM-10\nBuscar Paciente" as L2_Buscar
+}
+
+rectangle "Nivel 3: Núcleo de Negocio Clínico" <<L3>> {
+    rectangle "CU-MED-01\nPrescribir Prueba" as L3_Presc
+    rectangle "CU-MED-02\nPrescribir Seguimientos" as L3_Seg
+    rectangle "CU-MED-09\nModificar Prescripción" as L3_ModPresc
+}
+
+rectangle "Nivel 4: Gestión de Agendas y Citas" <<L4>> {
+    rectangle "CU-ADM-04\nAsignar Cita" as L4_Cita
+    rectangle "CU-PAC-01\nConsultar Citas (App)" as L4_ConsCitas
+    rectangle "CU-ADM-05 / 06\nReprogramar/Cancelar" as L4_ModCita
+    rectangle "CU-PAC-02\nGestionar Cita (App)" as L4_PacCita
+    rectangle "CU-ADM-08\nListas de Espera" as L4_Espera
+}
+
+rectangle "Nivel 5: Ejecución y Resultados" <<L5>> {
+    rectangle "CU-MED-05\nRegistrar Realización" as L5_Ejecutar
+    rectangle "CU-MED-07\nVisor Imágenes DICOM" as L5_DICOM
+    rectangle "CU-MED-06\nRedactar Informe" as L5_Informe
+    rectangle "CU-MED-11\nFirmar Informe" as L5_Firma
+    rectangle "CU-PAC-04\nConsultar Historial (App)" as L5_Historial
+    rectangle "CU-PAC-06\nEncuesta Satisfacción" as L5_Encuesta
+    rectangle "CU-PAC-07\nConsultar Seguimiento (App)" as L5_Seguimiento
+}
+
+' Enlaces de Dependencia Transversal (Nivel 0 a Nivel 1)
+L0_Login --> L1_Roles
+L0_Login --> L1_Cat
+L0_Login --> L1_Param
+L0_Login --> L1_Recursos
+
+' Enlaces Nivel 1 a Nivel 2
+L1_Roles --> L2_Alta
+
+' Enlaces de la Jerarquía de Dependencias Directas
+L2_Alta --> L2_Buscar
+
+L2_Buscar --> L3_Presc
+L1_Cat --> L3_Presc
+
+L2_Buscar --> L3_Seg
+L1_Cat --> L3_Seg
+L3_Seg --> L5_Seguimiento
+
+L3_Presc --> L3_ModPresc
+
+L3_Presc --> L4_Cita
+L1_Cat --> L4_Cita
+L1_Recursos --> L4_Cita
+
+L3_Presc --> L4_Espera
+L1_Param --> L4_Espera
+
+L4_Cita --> L4_ConsCitas
+L4_Cita --> L4_ModCita
+L4_Cita --> L4_PacCita
+
+L4_Cita --> L5_Ejecutar
+L5_Ejecutar --> L5_DICOM
+L5_Ejecutar --> L5_Informe
+L5_Ejecutar --> L5_Encuesta
+L5_Informe --> L5_Firma
+L5_Firma --> L5_Historial
+
+@enduml
