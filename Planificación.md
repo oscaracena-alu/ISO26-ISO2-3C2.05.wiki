@@ -8,7 +8,7 @@ En esta página se define la planificación formal del proyecto siguiendo la met
 
 La planificación se rige estrictamente por los principios acordados en el proyecto:
 
-1. **Regla de mapeo 1:1:1 ([RES-08](Requisitos-y-casos-de-uso.md#restricciones)):**
+1. **Regla de mapeo 1:1:1 ([RES-08](Requisitos y casos de uso#restricciones)):**
    $$1\text{ Requisito Funcional (RF)} \equiv 1\text{ Caso de Uso (CU)} \equiv 1\text{ Iteración}$$
    Cada Caso de Uso del sistema se aborda de forma íntegra en su propia iteración independiente.
 2. **Estructura del Equipo ([Equipo y roles](Equipo-y-roles.md)):**
