@@ -37,11 +37,11 @@
 
 ### 🚀 Tareas y Plan de Acción
 
-| Tarea / Acción | Responsable | Fecha Límite | Estado |
-| :--- | :--- | :--- | :--- |
-| Crear y redactar los Issues/Sub-issues del CU-COM-01 "Autenticación e inicio de sesión" | Rodrigo Juanes y Óscar Aceña | 13/11 | ⏳ Pendiente |
-| Crear y redactar los Issues/Sub-issues del CU-ADM-01 "Dar de alta a un paciente" | Miguel Ángel León y Gabriel Martín | 13/11 | ⏳ Pendiente |
-| Crear y redactar los Issues/Sub-issues del CU-SYS-03 "Gestionar roles y permisos" | Pedro Molero, Rubén León y Javier Prieto | 13/11 | ⏳ Pendiente |
+| Tarea / Acción | Sub-Equipo |
+| :--- | :--- |
+| Crear y redactar los Issues/Sub-issues del CU-COM-01 "Autenticación e inicio de sesión" | Rodrigo Juanes y Óscar Aceña |
+| Crear y redactar los Issues/Sub-issues del CU-ADM-01 "Dar de alta a un paciente" | Miguel Ángel León y Gabriel Martín |
+| Crear y redactar los Issues/Sub-issues del CU-SYS-03 "Gestionar roles y permisos" | Pedro Molero, Rubén León y Javier Prieto |
 
 ### 📅 Próxima Reunión
 * **Fecha propuesta:** Por confirmar
