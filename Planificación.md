@@ -8,17 +8,17 @@ En esta página se define la planificación formal del proyecto siguiendo la met
 
 La planificación se rige estrictamente por los principios acordados en el proyecto:
 
-1. **Regla de mapeo 1:1:1 ([RES-08](Requisitos y casos de uso#restricciones)):**
+1. **Regla de mapeo 1:1:1 ([[RES-08|Requisitos y casos de uso#restricciones]]):**
    $$1\text{ Requisito Funcional (RF)} \equiv 1\text{ Caso de Uso (CU)} \equiv 1\text{ Iteración}$$
    Cada Caso de Uso del sistema se aborda de forma íntegra en su propia iteración independiente.
-2. **Estructura del Equipo ([Equipo y roles](Equipo-y-roles.md)):**
+2. **Estructura del Equipo ([[Equipo y roles]]):**
    El equipo está integrado por **7 personas** distribuidas en **3 sub-equipos de trabajo simultáneo**:
    * **Sub-equipo 1 (2 personas):** Rodrigo Juanes Díaz-Carralero y Óscar Aceña Herrera.
    * **Sub-equipo 2 (2 personas):** Miguel Ángel León Mata y Gabriel Martín García-Aranda.
    * **Sub-equipo 3 (3 personas):** Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime.
 3. **Ejecución en Rondas de Trabajo en Paralelo:**
    Los 45 Casos de Uso se distribuyen en **15 rondas de desarrollo en paralelo**. En cada ronda, los 3 sub-equipos avanzan de forma concurrente sobre 3 iteraciones (3 CU distintos), respetando estrictamente la matriz de dependencias topológicas de dominio.
-4. **Fases del Proceso Unificado de Desarrollo ([RES-07](Requisitos-y-casos-de-uso.md#restricciones)):**
+4. **Fases del Proceso Unificado de Desarrollo ([[RES-07|Requisitos y casos de uso#restricciones]]):**
    * **Fase de Inicio (Iteración 0):** Delimitación del alcance, captura de requisitos, arquitectura inicial y wiki (coste fijo 1.000 €).
    * **Fase de Elaboración (Iteraciones 01 a 09 — Rondas 1 a 3):** Construcción de la **Línea Base de la Arquitectura**, mitigando los riesgos tecnológicos críticos (seguridad/SSO, modelo central de persistencia, concurrencia en citas y visor DICOM/PACS).
    * **Fase de Construcción (Iteraciones 10 a 45 — Rondas 4 a 15):** Desarrollo incremental del resto de la funcionalidad clínica, portal de paciente, herramientas administrativas y extensiones.
