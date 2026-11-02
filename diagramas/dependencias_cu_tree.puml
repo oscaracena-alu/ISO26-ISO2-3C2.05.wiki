@@ -40,7 +40,6 @@ rectangle "Nivel 1: Configuración y Datos Maestros" <<L1>> {
     rectangle "CU-SYS-03\nRoles y Permisos (RBAC)" as L1_Roles
     rectangle "CU-SYS-02\nCatálogo de Pruebas" as L1_Cat
     rectangle "CU-SYS-01\nParámetros Globales" as L1_Param
-    rectangle "CU-SYS-08 / 09\nSalas y Equipos\n(Datos Maestros)" as L1_Recursos
 }
 
 rectangle "Nivel 2: Censo de Pacientes" <<L2>> {
@@ -72,14 +71,11 @@ rectangle "Nivel 5: Ejecución y Resultados" <<L5>> {
     rectangle "CU-PAC-07\nConsultar Seguimiento (App)" as L5_Seguimiento
 }
 
-' Enlaces de Dependencia Transversal (Nivel 0 a Nivel 1)
+' Enlaces de Dependencia Transversal (Nivel 0 a Nivel 1 y Nivel 2)
 L0_Login --> L1_Roles
 L0_Login --> L1_Cat
 L0_Login --> L1_Param
-L0_Login --> L1_Recursos
-
-' Enlaces Nivel 1 a Nivel 2
-L1_Roles --> L2_Alta
+L0_Login --> L2_Alta
 
 ' Enlaces de la Jerarquía de Dependencias Directas
 L2_Alta --> L2_Buscar
@@ -95,7 +91,6 @@ L3_Presc --> L3_ModPresc
 
 L3_Presc --> L4_Cita
 L1_Cat --> L4_Cita
-L1_Recursos --> L4_Cita
 
 L3_Presc --> L4_Espera
 L1_Param --> L4_Espera

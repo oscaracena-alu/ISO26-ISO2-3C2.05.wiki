@@ -64,18 +64,19 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 
 ## Casos de Uso - Línea Base de la Arquitectura (Fase de Elaboración)
 
-Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y se desarrollarán secuencialmente durante la fase de Elaboración. Su propósito es mitigar los riesgos técnicos más críticos, estabilizar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
+Los siguientes **9 Casos de Uso** constituyen obligatoriamente la línea base del sistema y se desarrollan durante la fase de Elaboración (Iteraciones 01 a 09 — Rondas 1 a 3 de la [[Planificación]]). Su propósito es mitigar los riesgos técnicos más críticos, estabilizar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
 
 | ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nombre del Caso de Uso | Componente / Riesgo Crítico que Mitiga | Justificación Técnica en la Arquitectura y el Flujo |
 | :--- | :--- | :--- | :--- |
 | **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Gestión de Sesiones | **Precondición transversal.** Valida la integración con el SSO Corporativo y genera los tokens de seguridad y el contexto del usuario (RBAC) necesarios para el resto del sistema. |
-| **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | **Seguridad granular.** Define los privilegios en el backend para asegurar que un Paciente, Médico o Administrativo solo consuma los endpoints de la API que le corresponden. |
-| **CU-SYS-02** | Gestionar catálogo de tipos de prueba | Datos Maestros y Parametrización | **Bloqueo paramétrico.** Define la estructura de las modalidades (TAC, RM, Rx) y sus duraciones estándar. Sin este catálogo, el médico no tiene qué prescribir y admisión no puede calcular las agendas. |
 | **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | **Persistencia inicial.** Establece el modelo de datos del paciente local y valida el adaptador de sincronización con el censo del hospital. |
+| **CU-SYS-02** | Gestionar catálogo de tipos de prueba | Datos Maestros y Parametrización | **Bloqueo paramétrico.** Define la estructura de las modalidades (TAC, RM, Rx) y sus duraciones estándar. Sin este catálogo, el médico no tiene qué prescribir y admisión no puede calcular las agendas. |
+| **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | **Seguridad granular.** Define los privilegios en el backend para asegurar que un Paciente, Médico o Administrativo solo consuma los endpoints de la API que le corresponden. |
 | **CU-ADM-10** | Buscar y consultar pacientes | Interoperabilidad e Identificación | **Precondición de uso.** Es el punto de entrada indispensable para que el administrativo gestione citas o el médico abra la ficha clínica. Mitiga el riesgo de búsqueda y consulta en el HIS central. |
 | **CU-MED-01** | Solicitar/prescribir prueba diagnóstica | Entidad Central *Prescripción* y HCE | **Corazón del negocio.** Modela el objeto transaccional principal del sistema (la Orden Médica) y valida la integración y mensajería (HL7/FHIR) con la Historia Clínica Electrónica externa. |
 | **CU-ADM-04** | Asignar cita diagnóstica | Entidad Central *Cita* y Concurrencia | **Gestión de recursos.** Resuelve el algoritmo de reserva de huecos temporales, la concurrencia en la agenda de salas/equipos y vincula físicamente la *Prescripción* con el *Paciente*. |
-| **CU-MED-07** | Consultar informes e imágenes de pacientes | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo.** Valida el consumo del protocolo DICOM/WADO, la transferencia de archivos médicos pesados desde el PACS externo y su renderizado en el cliente web/escritorio. |
+| **CU-MED-05** | Registrar realización de prueba e incidencias | Ejecución Técnica e Incidencias en Sala | **Transición de estado y telemetría.** Valida el registro de la realización efectiva de la prueba citada, documenta incidencias operativas/técnicas y genera el identificador de estudio radiológico necesario para el PACS. |
+| **CU-MED-07** | Consultar informes e imágenes DICOM (PACS) | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo.** Valida el consumo del protocolo DICOM/WADO, la transferencia de archivos médicos pesados desde el PACS externo y su renderizado en el cliente web/escritorio. |
 
 
 ---
@@ -87,7 +88,6 @@ La siguiente tabla recoge las dependencias funcionales, paramétricas y de ciclo
 | Caso de Uso Sucesor (Dependiente) | Depende de (Antecedente Obligatorio) | Condición / Estado de Dominio Requerido |
 | :--- | :--- | :--- |
 | **Todos los Casos de Uso** (salvo Login y Recuperación) | **CU-COM-01** (Autenticación e Inicio de Sesión) | El usuario debe poseer una sesión válida y un token activo con su rol verificado (RBAC). No aplica a CU-COM-05 (Recuperar credenciales) ni a tareas batch del Temporizador. |
-| **CU-COM-01** (Autenticación e Inicio de Sesión) | **CU-SYS-03** (Gestionar roles y permisos) | Los roles y permisos (RBAC) deben estar definidos en el sistema para inyectar los claims y autorizaciones adecuados en los tokens de acceso. |
 | **CU-MED-01** (Prescribir prueba) | **CU-ADM-10** (Buscar y consultar pacientes) | El médico debe haber localizado e identificado previamente al paciente en el censo para abrir su ficha clínica. |
 | **CU-MED-01** (Prescribir prueba) | **CU-SYS-02** (Gestionar catálogo de pruebas) | La modalidad diagnóstica solicitada (TAC, RM, Rx) debe estar previamente dada de alta y configurada en el catálogo global. |
 | **CU-MED-02** (Prescribir seguimiento periódico) | **CU-ADM-10** (Buscar y consultar pacientes) | Requiere la localización previa del paciente en el censo para programar la recurrencia asistencial. |
@@ -95,7 +95,6 @@ La siguiente tabla recoge las dependencias funcionales, paramétricas y de ciclo
 | **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar o editar clínicamente aquellas prescripciones que aún no hayan sido consumidas por una cita asignada. |
 | **CU-ADM-04** (Asignar cita) | **CU-MED-01** (Prescribir prueba) | Debe existir previamente una solicitud médica registrada en estado "Pendiente de Cita". |
 | **CU-ADM-04** (Asignar cita) | **CU-SYS-02** (Gestionar catálogo de pruebas) | Requiere los parámetros del catálogo para conocer la duración estimada de la prueba y los requisitos de preparación. |
-| **CU-ADM-04** (Asignar cita) | *Datos maestros precargados* (Salas y Equipos) | Requiere recursos físicos/escáneres disponibles en BD (en Elaboración vía seeding/datos iniciales; la gestión administrativa CU-SYS-08/09 se desarrolla en Construcción). |
 | **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere obligatoriamente la existencia de una reserva activa previa sobre la agenda hospitalaria. |
 | **CU-PAC-02** (Gestionar cita desde App) | **CU-ADM-04** (Asignar cita) | El paciente solo puede confirmar asistencia o solicitar reprogramación/cancelación sobre citas previamente asignadas a su historial. |
 | **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica e inicio del procedimiento. |

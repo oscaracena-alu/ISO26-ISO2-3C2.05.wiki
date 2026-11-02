@@ -28,7 +28,7 @@ package "Módulo Administrador" {
     usecase "CU-SYS-03\nGestionar roles y permisos" as CU_Roles
     usecase "CU-SYS-02\nGestionar catálogo de pruebas" as CU_Cat
     usecase "CU-SYS-01\nConfigurar parámetros" as CU_Param
-    usecase "CU-SYS-08 / 09\nSalas y Equipos\n(Datos Maestros / Construcción)" as CU_Recursos
+    usecase "CU-SYS-08 / 09\nGestionar salas y equipos" as CU_Recursos
 }
 
 package "Módulo Admisión" {
@@ -86,12 +86,6 @@ Pac --> CU_Seguimiento
 ' Relaciones de Dependencia Transversal (Login & RBAC)
 note "Todos los demás CU requieren autenticación\n(salvo recuperación de credenciales y tareas batch)." as N_Login
 CU_Login .. N_Login
-CU_Login ..> CU_Roles : <<define perfiles RBAC>>
-
-note bottom of CU_Recursos
-  En Elaboración se emplean recursos precargados (seeding).
-  La gestión administrativa de salas/equipos se desarrolla en Construcción.
-end note
 
 ' Relaciones de Dependencia del Flujo de Trabajo (Inclusion / Secuencia)
 CU_Buscar ..> CU_Alta : <<antecedente opcional>>
@@ -104,7 +98,6 @@ CU_Seguimiento ..> CU_Seg : <<requires>>
 
 CU_Cita ..> CU_Prescribir : <<requires>>
 CU_Cita ..> CU_Cat : <<requires>>
-CU_Cita ..> CU_Recursos : <<requires (seeding en Elaboración)>>
 
 CU_ConsCitas ..> CU_Cita : <<consulta>>
 CU_ModCita ..> CU_Cita : <<requires>>
