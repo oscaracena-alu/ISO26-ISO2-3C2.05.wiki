@@ -113,7 +113,7 @@ Usa las pestañas desplegables a continuación para alternar entre las vistas de
 <summary><b>📐 1. Árbol de Dependencias Simplificado (Recomendado para Planificación)</b></summary>
 <br>
 
-![Árbol de Dependencias Simplificado](img/arbol-dependencias-simplificado.png)
+![Árbol de Dependencias Simplificado](img/dependencias_cu_tree.png)
 
 </details>
 
@@ -121,7 +121,7 @@ Usa las pestañas desplegables a continuación para alternar entre las vistas de
 <summary><b>🔍 2. Diagrama de Casos de Uso Completo (Vista Estándar UML)</b></summary>
 <br>
 
-![Diagrama de Casos de Uso Completo](img/diagrama-casos-uso-completo.png)
+![Diagrama de Casos de Uso Completo](img/dependencias_cu_diagram.png)
 
 </details>
 
