@@ -100,26 +100,4 @@ La siguiente tabla recoge las dependencias funcionales entre casos de uso. Un ca
 | **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar prescripciones que aún no hayan sido consumidas por una cita asignada. |
 | **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere una reserva preexistente activa sobre la agenda hospitalaria. |
 
----
-
-## 3. Secuenciación por Fases del Proceso Unificado (PUD)
-
-La secuenciación temporal de las iteraciones se divide en dos grandes etapas:
-
-### 3.1. Fase de Elaboración: Consolidación Arquitectónica
-*Objetivo:* Implementar un núcleo vertical ejecutable que comunique cliente, servidor, base de datos y sistemas externos prioritarios.
-
-1. **Iteración 1 (Seguridad Base):** `CU-COM-01` (Autenticación) y `CU-SYS-03` (Roles y Permisos).
-2. **Iteración 2 (Entidad Clínica Central):** `CU-ADM-01` (Alta de Paciente) y `CU-ADM-10` (Búsqueda de Pacientes).
-3. **Iteración 3 (Flujo Asistencial Núcleo):** `CU-MED-01` (Prescripción Médica) y `CU-ADM-04` (Asignación de Cita).
-4. **Iteración 4 (Integración Técnica Crítica):** `CU-MED-07` (Conector PACS y Visualización DICOM).
-
-### 3.2. Fase de Construcción: Completitud Funcional
-*Objetivo:* Desarrollar los casos de uso restantes sobre los componentes ya estabilizados, añadiendo servicios secundarios y de gestión avanzada.
-
-1. **Gestión de Citas del Paciente:** `CU-PAC-01` (Consultar citas), `CU-PAC-02` (Gestionar cita), `CU-ADM-05` (Reprogramar) y `CU-ADM-06` (Cancelar).
-2. **Cierre del Circuito Radiológico:** `CU-MED-05` (Ejecución en sala), `CU-MED-06` (Redactar informe), `CU-MED-11` (Firmar informe) y `CU-PAC-04` (Consulta por el paciente).
-3. **Soporte y Calidad:** `CU-PAC-05` (Incidencias), `CU-PAC-06` (Encuestas) y `CU-PAC-03` (Notificaciones/Recordatorios).
-4. **Administración y Auditoría:** `CU-SYS-01` (Configuración), `CU-SYS-04` (Auditoría de actividad) y `CU-SYS-07` (Estadísticas globales).
-
 
