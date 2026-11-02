@@ -62,42 +62,66 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 
 # Dependencias entre Casos de Uso y Línea Base de la Arquitectura
 
-## 1. Línea Base de la Arquitectura (Fase de Elaboración)
+## 1. Casos de Uso - Línea Base de la Arquitectura (Fase de Elaboración)
 
-En el PUD, la **Línea Base de la Arquitectura** (*Architectural Baseline*) se alcanza al finalizar la fase de **Elaboración**. Su propósito es mitigar los riesgos técnicos más críticos, fijar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
+Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y se desarrollarán secuencialmente durante la fase de Elaboración. Su propósito es mitigar los riesgos técnicos más críticos, estabilizar el modelo de dominio central y validar los mecanismos de integración externa mediante incrementos ejecutables.
 
-Los siguientes casos de uso constituyen obligatoriamente la línea base del sistema y **deben desarrollarse en primer lugar**:
-
-| ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nombre del Caso de Uso | Componente / Riesgo que Mitiga | Justificación Técnica en la Arquitectura |
+| ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nombre del Caso de Uso | Componente / Riesgo Crítico que Mitiga | Justificación Técnica en la Arquitectura y el Flujo |
 | :--- | :--- | :--- | :--- |
-| **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Sesiones | Es la precondición transversal de seguridad; valida el patrón de autenticación (tokens/JWT) y control de acceso RBAC. |
-| **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | Define la persistencia del paciente y el adaptador de sincronización con el censo del hospital (HIS). |
-| **CU-MED-01** | Solicitar/prescribir prueba diagnóstica | Entidad Central *Prescripción* | Modela la entidad central del negocio clínico y la comunicación inicial con el servicio de Historia Clínica (HCE). |
-| **CU-ADM-04** | Asignar cita diagnóstica | Entidad Central *Cita* y Agendas | Resuelve la concurrencia de reservas, el bloqueo de recursos hospitalarios y el enlace entre Paciente y Prescripción. |
-| **CU-MED-07** | Consultar informes e imágenes de pacientes | Adaptador PACS / Visor DICOM | Mitiga el mayor riesgo de integración técnica: consumo del protocolo DICOM/WADO y renderizado de imágenes médicas pesadas. |
-| **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | Establece el modelo de seguridad granular para diferenciar permisos entre Médicos, Administrativos y Pacientes. |
+| **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Gestión de Sesiones | **Precondición transversal.** Valida la integración con el SSO Corporativo y genera los tokens de seguridad y el contexto del usuario (RBAC) necesarios para el resto del sistema. |
+| **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | **Seguridad granular.** Define los privilegios en el backend para asegurar que un Paciente, Médico o Administrativo solo consuma los endpoints de la API que le corresponden. |
+| **CU-SYS-02** | Gestionar catálogo de tipos de prueba | Datos Maestros y Parametrización | **Bloqueo paramétrico.** Define la estructura de las modalidades (TAC, RM, Rx) y sus duraciones estándar. Sin este catálogo, el médico no tiene qué prescribir y admisión no puede calcular las agendas. |
+| **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | **Persistencia inicial.** Establece el modelo de datos del paciente local y valida el adaptador de sincronización con el censo del hospital. |
+| **CU-ADM-10** | Buscar y consultar pacientes | Interoperabilidad e Identificación | **Precondición de uso.** Es el punto de entrada indispensable para que el administrativo gestione citas o el médico abra la ficha clínica. Mitiga el riesgo de búsqueda y consulta en el HIS central. |
+| **CU-MED-01** | Solicitar/prescribir prueba diagnóstica | Entidad Central *Prescripción* y HCE | **Corazón del negocio.** Modela el objeto transaccional principal del sistema (la Orden Médica) y valida la integración y mensajería (HL7/FHIR) con la Historia Clínica Electrónica externa. |
+| **CU-ADM-04** | Asignar cita diagnóstica | Entidad Central *Cita* y Concurrencia | **Gestión de recursos.** Resuelve el algoritmo de reserva de huecos temporales, la concurrencia en la agenda de salas/equipos y vincula físicamente la *Prescripción* con el *Paciente*. |
+| **CU-MED-07** | Consultar informes e imágenes de pacientes | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo.** Valida el consumo del protocolo DICOM/WADO, la transferencia de archivos médicos pesados desde el PACS externo y su renderizado en el cliente web/escritorio. |
+
 
 ---
 
-## 2. Matriz de Dependencias Directas 
+## 2. Matriz de Dependencias Directas
 
-La siguiente tabla recoge las dependencias funcionales entre casos de uso. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado requerido en el sistema.
+La siguiente tabla recoge las dependencias funcionales y paramétricas entre los casos de uso del sistema. Un caso de uso sucesor no puede ejecutarse ni completarse satisfactoriamente si su caso antecedente no ha establecido previamente el estado o la configuración requerida en el dominio.
 
 | Caso de Uso Sucesor (Dependiente) | Depende de (Antecedente Obligatorio) | Condición / Estado de Dominio Requerido |
 | :--- | :--- | :--- |
-| **Todos los Casos de Uso** (excepto Login) | **CU-COM-01** (Autenticación) | El usuario debe poseer una sesión válida y un token activo con su rol verificado. |
-| **CU-MED-01** (Prescribir prueba) | **CU-ADM-01** / **CU-ADM-10** (Alta o Búsqueda de Paciente) | El paciente debe existir y estar activo en el censo para poder asociarle una orden clínica. |
+| **Todos los Casos de Uso** (excepto Login) | **CU-COM-01** (Autenticación) | El usuario debe poseer una sesión válida y un token activo con su rol verificado (RBAC). |
+| **CU-MED-01** (Prescribir prueba) | **CU-ADM-10** (Buscar y consultar pacientes) | El médico debe haber localizado e identificado previamente al paciente en el censo para abrir su ficha clínica. |
+| **CU-MED-01** (Prescribir prueba) | **CU-SYS-02** (Gestionar catálogo de pruebas) | La modalidad diagnóstica solicitada (TAC, RM, Rx) debe estar previamente dada de alta y configurada en el catálogo global. |
 | **CU-ADM-04** (Asignar cita) | **CU-MED-01** (Prescribir prueba) | Debe existir previamente una solicitud médica registrada en estado "Pendiente de Cita". |
-| **CU-ADM-04** (Asignar cita) | **CU-SYS-08** / **CU-SYS-09** (Salas y Equipos) | Los recursos físicos (sala de rayos, TAC, resonancia) deben estar registrados y operativos. |
-| **CU-PAC-01** (Consultar citas) | **CU-ADM-04** (Asignar cita) | Deben existir citas agendadas asociadas al identificador del paciente consultor. |
-| **CU-PAC-02** (Gestionar/Modificar cita) | **CU-ADM-04** (Asignar cita) | Solo se pueden reprogramar o cancelar citas que estén previamente en estado "Programada". |
-| **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica. |
-| **CU-MED-06** (Redactar informe) | **CU-MED-05** (Registrar ejecución en sala) | La prueba diagnóstica debe haber sido realizada físicamente antes de poder emitir el dictamen. |
-| **CU-MED-07** (Imágenes DICOM) | **CU-MED-05** (Registrar ejecución en sala) | El estudio debe haber concluido en sala y transferido los ficheros DICOM al PACS. |
-| **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de firma digital. |
-| **CU-PAC-04** (Consultar historial/informes) | **CU-MED-11** (Firmar informe) | Los pacientes solo pueden acceder a resultados e informes que cuenten con firma y validación médica. |
-| **CU-PAC-06** (Encuesta de satisfacción) | **CU-MED-05** (Registrar realización) | La encuesta de calidad solo se activa una vez completada la atención del paciente en el servicio. |
-| **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar prescripciones que aún no hayan sido consumidas por una cita asignada. |
-| **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere una reserva preexistente activa sobre la agenda hospitalaria. |
+| **CU-ADM-04** (Asignar cita) | **CU-SYS-02** (Gestionar catálogo de pruebas) | Requiere los parámetros del catálogo para conocer la duración estimada de la prueba y los requisitos de preparación. |
+| **CU-ADM-04** (Asignar cita) | **CU-SYS-08** / **CU-SYS-09** (Salas y Equipos) | Los recursos físicos y escáneres médicos deben estar registrados, configurados y operativos en la agenda diaria. |
+| **CU-PAC-01** (Consultar citas) | **CU-ADM-04** (Asignar cita) | Deben existir citas agendadas asociadas formalmente al identificador del paciente consultor. |
+| **CU-PAC-02** (Gestionar/Modificar cita desde App) | **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | La solicitud de cambio del paciente debe invocar las transacciones lógicas del motor de admisión para liberar e interoperar con los huecos del HIS. |
+| **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica e inicio del procedimiento. |
+| **CU-MED-07** (Imágenes DICOM) | **CU-MED-05** (Registrar ejecución en sala) | El estudio técnico debe haber concluido en sala y transferido los ficheros pesados DICOM para su indexación en el PACS. |
+| **CU-MED-06** (Redactar informe) | **CU-MED-07** (Consultar imágenes DICOM) | El facultativo radiólogo requiere la visualización y análisis de las imágenes en el visor PACS antes de poder emitir el dictamen clínico. |
+| **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de firma digital inmutable mediante PKI. |
+| **CU-PAC-04** (Consultar historial/informes) | **CU-MED-11** (Firmar informe) | Los pacientes solo pueden acceder a resultados e informes que cuenten con la validación y firma médica definitiva. |
+| **CU-PAC-06** (Encuesta de satisfacción) | **CU-MED-05** (Registrar realización) | El cuestionario de calidad del servicio solo se activa en la aplicación una vez completada la atención física del paciente en la sala. |
+| **CU-MED-09** (Modificar/cancelar prescripción) | **CU-MED-01** (Prescribir prueba) | Solo se pueden revocar o editar clínicamente aquellas prescripciones que aún no hayan sido consumidas por una cita asignada. |
+| **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere obligatoriamente la existencia de una reserva activa previa sobre la agenda hospitalaria. |
+| **CU-PAC-07** (Consultar pruebas de seguimiento) | **CU-MED-02** (Prescribir seguimiento periódico) | El paciente solo visualizará planes de revisión en su portal si el médico ha registrado previamente una pauta recurrente activa. |
+| **CU-ADM-08** (Gestionar listas de espera) | **CU-SYS-01** (Configurar parámetros del sistema) | La priorización y reasignación de huecos requiere la parametrización previa de las reglas de negocio y criticidad asistencial. |
 
+### 📊 Diagramas Visuales de Dependencias
+
+Usa las pestañas desplegables a continuación para alternar entre las vistas del sistema. El árbol jerárquico simplificado se encuentra expandido de forma predeterminada.
+
+<details open>
+<summary><b>📐 1. Árbol de Dependencias Simplificado (Recomendado para Planificación)</b></summary>
+<br>
+
+![Árbol de Dependencias Simplificado](img/arbol-dependencias-simplificado.png)
+
+</details>
+
+<details>
+<summary><b>🔍 2. Diagrama de Casos de Uso Completo (Vista Estándar UML)</b></summary>
+<br>
+
+![Diagrama de Casos de Uso Completo](img/diagrama-casos-uso-completo.png)
+
+</details>
 
