@@ -15,4 +15,5 @@
   * [[Módulo Médico|RF-medico]]
   * [[Módulo Personal Administrativo|RF-admision]]
   * [[Módulo Administrador del Sistema|RF-admin]]
+* [[Informe de imputación de horas]]
 * [[Guía de Implementación de CDU]]
