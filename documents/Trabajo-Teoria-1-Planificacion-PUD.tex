@@ -1,0 +1,586 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Paquetes de configuración regional y tipográfica ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Tipografía de palo seco (sans-serif) ligera, estilizada y no densa
+\IfFileExists{carlito.sty}{
+    \usepackage{carlito}
+}{
+    \usepackage{lmodern}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% Personalización de términos en español sin dependencias externas
+\renewcommand{\contentsname}{Índice de Contenidos}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\appendixname}{Anexo}
+
+% --- Geometría de página y maquetación ---
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{pdflscape}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{enumitem}
+\onehalfspacing
+
+% --- Tablas, matemáticas y gráficos ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[space]{grffile}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage{eurosym}
+
+% --- Hiperenlaces ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdfauthor={Grupo 3C2.05},
+    pdftitle={Trabajo de Teoría 1 (ISO II)}
+}
+
+% --- Configuración de encabezados y pies de página ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{Ingeniería del Software II --- Curso 2026/2027}}
+\fancyhead[R]{\small \textit{Grupo 3C2.05}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% =========================================================================
+% PORTADA FORMAL ACADÉMICA
+% =========================================================================
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large \textbf{UNIVERSIDAD DE CASTILLA-LA MANCHA}}\\[0.3cm]
+    {\large Escuela Superior de Informática de Ciudad Real}\\[0.2cm]
+    {\large Grado en Ingeniería Informática}\\[2.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{TRABAJO DE TEORÍA 1}}\\[0.5cm]
+    \rule{\linewidth}{1.2pt}\\[1.5cm]
+
+    {\large \textbf{Asignatura:}} Ingeniería del Software II (Curso 2026/2027)\\[0.3cm]
+    {\large \textbf{Proyecto:}} Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica del SESCAM\\[0.3cm]
+    {\large \textbf{Grupo de Prácticas:}} \texttt{3C2.05}\\[2.0cm]
+
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \textbf{Equipo de Trabajo (7 miembros):}\\[0.5cm]
+        \begin{tabular}{c}
+            Óscar Aceña Herrera \\
+            Rodrigo Juanes Díaz-Carralero \\
+            Rubén León Castellanos \\
+            Miguel Ángel León Mata \\
+            Gabriel Martín García-Aranda \\
+            Pedro Molero Arenas \\
+            Javier Prieto Jaime \\
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    \vspace*{1.0cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+% SECCIÓN 1: INTRODUCCIÓN Y MARCO METODOLÓGICO
+% =========================================================================
+\section{Introducción y Marco Metodológico}
+
+El objetivo de este documento es formalizar de manera rigurosa la planificación
+operativa, temporal y económica del proyecto para el desarrollo del
+\textbf{Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica del SESCAM}.
+
+Frente a tendencias contemporáneas no deterministas como el \textit{vibe coding}
+---las cuales introducen deuda técnica inasumible, falta de trazabilidad y riesgos
+de diseño por omisión---, este proyecto adopta como marco formal de ingeniería el
+\textbf{Proceso Unificado de Desarrollo (PUD)}, complementado operativamente con
+técnicas de desarrollo asistido por inteligencia artificial (\textbf{AI4SE}).
+
+El principio fundamental que rige todo el ciclo de vida es el de
+\textbf{\textit{Man in the loop}} (\textit{el ser humano en el bucle}), asegurando
+que las decisiones de análisis, arquitectura, diseño y control de calidad
+permanezcan siempre bajo la responsabilidad directa de los miembros del equipo,
+actuando las herramientas de inteligencia artificial como soporte operativo
+a la productividad bajo directrices estrictas.
+
+\subsection{Pilares del PUD Aplicados al Proyecto}
+\begin{enumerate}
+    \item \textbf{Dirigido por Casos de Uso:} Los requisitos del dominio clínico
+          radiológico se modelan en casos de uso que guían de extremo a extremo
+          todas las disciplinas de ingeniería (requisitos, análisis, diseño,
+          codificación y pruebas).
+    \item \textbf{Centrado en la Arquitectura:} La arquitectura del sistema
+          (multicapa MVC, desacoplamiento por interfaces y sistema multimódulo Maven)
+          define los guardarraíles infranqueables que restringen a los modelos
+          generativos.
+    \item \textbf{Iterativo e Incremental:} El proyecto se divide en incrementos
+          modulares y evaluables, reduciendo de forma drástica el riesgo técnico
+          y facilitando la integración continua.
+\end{enumerate}
+
+% =========================================================================
+% SECCIÓN 2: SUPOSICIONES Y REGLAS DE PLANIFICACIÓN
+% =========================================================================
+\section{Suposiciones y Restricciones de Planificación}
+
+Para la formulación temporal del plan, se establecen las siguientes
+hipótesis y restricciones de base:
+
+\subsection{Regla de Mapeo Unívoco \texorpdfstring{($1:1:1$)}{(1:1:1)}}
+Conforme a la simplificación metodológica establecida en el enunciado de la asignatura:
+\begin{equation}
+    1 \text{ Requisito Funcional (RF)} \iff 1 \text{ Caso de Uso (CU)} \iff 1 \text{ Iteración}
+\end{equation}
+A partir del análisis de las especificaciones funcionales del SESCAM y los tipos
+de usuario identificados (pacientes, médicos, personal administrativo y administradores),
+se han derivado formalmente un total de \textbf{45 Casos de Uso} independientes del negocio,
+que actúan como catálogo de base (véase la relación completa con su correspondencia $1:1$
+a requisitos y su prioridad clínica/técnica en el Anexo~\ref{anexo:catalogo-cu},
+Tabla~\ref{tab:catalogo-cu}).
+
+\subsection{Estructura del Equipo y Capacidad Operativa}
+El equipo de desarrollo está formado por \textbf{7 miembros}, estructurados en
+\textbf{3 sub-equipos} para posibilitar el avance concurrente:
+\begin{itemize}
+    \item \textbf{Sub-equipo 1 (SE1):} 2 personas (Óscar Aceña y Rodrigo Juanes).
+    \item \textbf{Sub-equipo 2 (SE2):} 2 personas (Miguel Ángel León y Gabriel Martín).
+    \item \textbf{Sub-equipo 3 (SE3):} 3 personas (Pedro Molero, Rubén León y Javier Prieto).
+\end{itemize}
+Se establece una tarifa horaria de coste empresarial estandarizada de \textbf{25,00~\euro{}/hora}.
+
+\subsection{Fases del PUD y Costes Fijos Asociados}
+El proyecto se articula en las cuatro fases canónicas del Proceso Unificado de Desarrollo:
+\begin{enumerate}
+    \item \textbf{Fase de Inicio (Iteración 0):} Delimitación del alcance del proyecto,
+          visión del sistema, modelo inicial de casos de uso, establecimiento de la wiki
+          y configuración de repositorios colaborativos. A esta fase se le asigna un coste
+          fijo pactado de recursos humanos de \textbf{1.000,00~\euro{}}.
+    \item \textbf{Fase de Elaboración:} Construcción y validación de la
+          \textbf{Línea Base de la Arquitectura}, mitigando los riesgos tecnológicos y de
+          negocio más severos mediante un subconjunto de casos de uso ejecutables.
+    \item \textbf{Fase de Construcción:} Desarrollo incremental del resto de la funcionalidad
+          clínica, portales de usuario, gestión de agendas, auditoría y extensiones del catálogo.
+    \item \textbf{Fase de Transición (Iteración Final N):} Integración final de componentes,
+          pruebas de carga y aceptación, empaquetado del proyecto multimódulo Maven,
+          redacción de manuales y despliegue del sistema. Coste fijo asignado de \textbf{2.000,00~\euro{}}.
+\end{enumerate}
+
+\subsection{Definición de la Línea Base de la Arquitectura y Asignación de Iteraciones}
+En el marco del PUD, la \textbf{Línea Base de la Arquitectura} delimita una implementación parcial pero ejecutable del sistema construida durante la Fase de Elaboración. Su cometido principal es someter a prueba la arquitectura frente a los riesgos tecnológicos más severos y estabilizar los contratos de interfaz antes de abordar el desarrollo masivo.
+
+A partir de los 45 casos de uso identificados en el catálogo (Anexo~\ref{anexo:catalogo-cu}),
+el equipo selecciona minuciosamente los \textbf{9 casos de uso críticos} que ponen en juego
+la persistencia relacional, la integración con sistemas externos (HCE, RIS/PACS),
+la seguridad RBAC y la concurrencia en la reserva de recursos.
+
+Aplicando la regla de mapeo $1:1$, estos 9 casos de uso se abordan en primer lugar y
+constituyen de manera formal las \textbf{Iteraciones 01 a 09} dentro de la Fase de Elaboración:
+
+\begin{table}[h!]
+    \centering
+    \caption{Casos de uso seleccionados para la Línea Base de la Arquitectura.}
+    \label{tab:linea-base}
+    \begin{small}
+    \begin{tabular}{llp{4.2cm}p{6.0cm}}
+        \toprule
+        \textbf{Iteración} & \textbf{ID CU} & \textbf{Componente / Riesgo Crítico} & \textbf{Justificación Arquitectónica} \\
+        \midrule
+        \textbf{It 01} & \texttt{CU-COM-01} & Seguridad transversal & Valida la autenticación, generación de tokens JWT y propagación del contexto de seguridad RBAC. \\
+        \midrule
+        \textbf{It 02} & \texttt{CU-ADM-01} & Entidad central Paciente e HIS & Establece la capa de persistencia relacional y valida el adaptador de sincronización con el censo del hospital. \\
+        \midrule
+        \textbf{It 03} & \texttt{CU-SYS-02} & Catálogo de tipos de prueba & Resuelve el bloqueo paramétrico: define modalidades y duraciones requeridas para prescribir y citar. \\
+        \midrule
+        \textbf{It 04} & \texttt{CU-SYS-03} & Mecanismo de autorización (RBAC) & Garantiza el control de acceso granular en los controladores y endpoints de la API en el backend. \\
+        \midrule
+        \textbf{It 05} & \texttt{CU-ADM-10} & Localización e identificación HIS & Punto de entrada asistencial: valida la búsqueda eficiente de expedientes clínicos en el censo central. \\
+        \midrule
+        \textbf{It 06} & \texttt{CU-MED-01} & Orden médica y mensajería HCE & Núcleo del negocio clínico: modela la prescripción y el intercambio de mensajes sanitarios HL7/FHIR con la HCE. \\
+        \midrule
+        \textbf{It 07} & \texttt{CU-ADM-04} & Algoritmo de citación y concurrencia & Resuelve la reserva transaccional de huecos en salas/equipos evitando colisiones de agenda concurrentes. \\
+        \midrule
+        \textbf{It 08} & \texttt{CU-MED-05} & Ejecución técnica en sala y telemetría & Transición de estado de la prueba y generación del identificador de estudio radiológico requerido por el PACS. \\
+        \midrule
+        \textbf{It 09} & \texttt{CU-MED-07} & Visor e integración DICOM / PACS & \textbf{Riesgo tecnológico crítico:} transferencia pesada mediante DICOM/WADO y renderizado de imágenes radiológicas. \\
+        \bottomrule
+    \end{tabular}
+    \end{small}
+\end{table}
+
+Una vez superadas con éxito estas 9 iteraciones, la Línea Base de la Arquitectura queda
+consolidada y verificada mediante software funcional. En consecuencia, los \textbf{36 casos de uso restantes}
+del catálogo se desarrollan dentro de la Fase de Construcción, conformando correlativamente
+las \textbf{Iteraciones 10 a 45} con un riesgo técnico residual prácticamente nulo.
+
+\subsection{Ciclo Disciplinar RADIT por Iteración}
+Cada una de las iteraciones funcionales recorre las cinco disciplinas de ingeniería de software:
+\textbf{R} (Requisitos), \textbf{A} (Análisis), \textbf{D} (Diseño), \textbf{I} (Implementación)
+y \textbf{T} (Testing / Pruebas).
+
+% =========================================================================
+% SECCIÓN 3: ESTIMACIÓN DE ESFUERZOS (TRADICIONAL VS ASISTIDO POR IA)
+% =========================================================================
+\section{Estimación de Esfuerzos y Análisis Económico}
+
+\subsection{Estimación Inicial}
+En una estimación clásica de desarrollo guiada únicamente por esfuerzo humano manual,
+los 45 casos de uso suponen un total de \textbf{1.683 horas} de trabajo técnico,
+distribuidas disciplinariamente en:
+\begin{itemize}[noitemsep,topsep=3pt,after=\vspace{5pt}]
+    \item Requisitos (R): \textbf{59 horas}
+    \item Análisis (A): \textbf{107 horas}
+    \item Diseño (D): \textbf{317 horas}
+    \item Implementación (I): \textbf{1.052 horas}
+    \item Pruebas (T): \textbf{148 horas}
+\end{itemize}
+
+El coste directo en disciplinas asciende a $1.683\text{ h} \times 25,00\text{ \euro{}/h} = 42.075,00\text{ \euro{}}$.
+Añadiendo los costes de la Iteración 0 (1.000,00~\euro{}) y la Iteración N (2.000,00~\euro{}),
+el presupuesto inicial total es de \textbf{45.075,00~\euro{}}, requiriendo
+\textbf{212,5 días} netos de desarrollo continuado.
+
+El desglose exhaustivo del esfuerzo disciplinar RADIT, asignado caso por caso a los 45 casos
+de uso, se encuentra recogido en la matriz formal del \textbf{Anexo~B.1} (página~\pageref{anexo:sin-ia}),
+donde se detallan las prioridades, las horas estimadas por cada disciplina, la duración en
+jornadas completas de 8 horas y el coste operativo individualizado de cada iteración.
+
+\subsection{Impacto y Justificación Disciplinar del Uso de IA}
+La introducción de agentes de inteligencia artificial no produce una reducción homogénea en todas las
+fases del desarrollo. La delegación de actividades se rige por principios de responsabilidad y mitigación de riesgos:
+
+\begin{table}[h!]
+    \centering
+    \caption{Factores de reducción de tiempo por disciplina mediante IA.}
+    \label{tab:reducciones-ia}
+    \begin{tabular}{lcp{9.5cm}}
+        \toprule
+        \textbf{Disciplina} & \textbf{\% Reducción} & \textbf{Justificación de Ingeniería} \\
+        \midrule
+        \textbf{Requisitos (R)} & \textbf{60\%} & Los agentes asisten en la redacción y chequeo de inconsistencias, pero la validación final del dominio sanitario la realizan obligatoriamente los ingenieros humanos. \\
+        \midrule
+        \textbf{Análisis (A)} & \textbf{60\%} & La IA sugiere asociaciones conceptuales, pero la asignación de responsabilidades críticas recae en los analistas para evitar alucinaciones. \\
+        \midrule
+        \textbf{Diseño (D)} & \textbf{70\%} & Gran eficiencia en la generación de diagramas UML (PlantUML) y definición de contratos de interfaz. Los humanos supervisan el desacoplamiento MVC y principios SOLID. \\
+        \midrule
+        \textbf{Implementación (I)} & \textbf{75\%} & \textbf{Máxima delegación:} El agente genera los esqueletos, clases, DTOs y lógica de negocio a partir de las interfaces y contratos fijados. \\
+        \midrule
+        \textbf{Pruebas (T)} & \textbf{80\%} & Generación automatizada y exhaustiva de casos de prueba unitarios (JUnit) y cobertura de ramas bajo la filosofía de \textit{Spec-Driven Development}. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Cuantificación de Costes Computacionales de IA (Tokens)}
+Para reflejar un presupuesto financiero real, es imprescindible incorporar el coste de inferencia
+de los modelos de lenguaje:
+\begin{itemize}
+    \item \textbf{Tasa de consumo estimada:} $5.000\text{ tokens}$ por hora de trabajo asistido.
+    \item \textbf{Tarifa computacional media:} $2,00\text{ \euro{}}$ por cada millón de tokens
+          consumidos (asumiendo un modelo híbrido entre modelos de razonamiento avanzado y modelos
+          de codificación rápida).
+    \item \textbf{Volumen total de consumo:} \textbf{6.144.500 tokens}.
+    \item \textbf{Coste operativo de IA:}
+    \begin{equation}
+        \text{Coste IA} = \frac{6.144.500}{1.000.000} \times 2,00\text{ \euro{}} = 12,289\text{ \euro{}} \approx \mathbf{12,00\text{ \euro{}}}
+    \end{equation}
+\end{itemize}
+
+\subsection{Presupuesto Global Optimizado}
+El impacto combinado de la asistencia por IA arroja las siguientes cifras finales:
+\begin{itemize}
+    \item \textbf{Horas totales de desarrollo humano en CUs:} \textbf{471,5 horas} (ahorro del
+          \textbf{72,0\%} respecto al modelo clásico).
+    \item \textbf{Coste directo de desarrollo humano:} $471,5\text{ h} \times 25,00\text{ \euro{}/h} = 11.788,00\text{ \euro{}}$.
+    \item \textbf{Coste computacional de IA:} $12,00\text{ \euro{}}$.
+    \item \textbf{Fase de Inicio (It0):} $1.000,00\text{ \euro{}}$.
+    \item \textbf{Fase de Transición (ItN):} $2.000,00\text{ \euro{}}$.
+    \item \textbf{PRESUPUESTO TOTAL DEL PROYECTO:} $$\mathbf{14.372,00\text{ \euro{}}}$$ (lo que
+          representa un ahorro global neto del \textbf{68,1\%}).
+\end{itemize}
+
+La matriz detallada con la reducción de horas por disciplina, el consumo individualizado
+de tokens y el coste final resultante para cada uno de los 45 casos de uso se encuentra
+recogida en el \textbf{Anexo~B.2} (página~\pageref{anexo:con-ia}).
+
+\subsection{Mitigación del Sesgo de Optimismo de la IA}
+Los modelos de IA tienden a subestimar la complejidad de la integración y asumir que el código
+compilable está exento de defectos lógicos. Para paliar este sesgo:
+\begin{enumerate}
+    \item Se han mantenido tiempos reales de revisión y auditoría humana dentro de cada disciplina.
+    \item Se establece que ninguna tarea se considera completada sin superar la definición de terminado
+          (\textit{Definition of Done}), que incluye la aprobación por revisión de código de un compañero
+          en \textit{Pull Request} y la ejecución satisfactoria de la suite de pruebas.
+\end{enumerate}
+
+% =========================================================================
+% SECCIÓN 4: PARALELIZACIÓN Y DESACOPLAMIENTO
+% =========================================================================
+\section{Estrategia de Paralelización y Secuenciación de Tareas}
+
+\subsection{Organización en Rondas de Trabajo Concurrente y Grafo de Dependencias}
+Para coordinar a los 7 desarrolladores distribuidos en 3 sub-equipos sin generar
+interferencias ni colisiones de código, los 45 casos de uso se organizan en
+\textbf{15 rondas de desarrollo en paralelo}. En cada ronda:
+\begin{itemize}
+    \item Cada uno de los 3 sub-equipos aborda un caso de uso independiente.
+    \item Se respeta rigurosamente el orden topológico impuesto por el grafo de dependencias
+          de dominio entre casos de uso (véase la Figura~\ref{fig:dependencias-arbol}).
+    \item Se aplica la regla de desempate por prioridad numérica (menor número = mayor prioridad)
+          cuando varios casos de uso quedan desbloqueados simultáneamente.
+\end{itemize}
+
+En la Figura~\ref{fig:dependencias-arbol} se ilustran las relaciones de dependencia
+funcional entre los casos de uso del sistema. Cabe destacar que el desarrollo no avanza
+por capas horizontales de forma secuencial, sino que cada caso de uso se desbloquea en cuanto
+se completan sus dependencias directas, permitiendo el avance simultáneo de los tres
+sub-equipos a lo largo de las sucesivas rondas.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{../img/dependencias_cu_tree.png}
+    \caption{Árbol de dependencias y precedencias entre casos de uso.}
+    \label{fig:dependencias-arbol}
+\end{figure}
+
+\subsection{Desacoplamiento en Ronda 1 Mediante Mocks}
+El caso de uso transversal \texttt{CU-COM-01} (Autenticación e inicio de sesión) asignado al Sub-equipo 3
+es prerrequisito funcional de acceso al sistema. Sin embargo, no condiciona los modelos de dominio
+clínico de \texttt{CU-ADM-01} (Alta de paciente) asignado al Sub-equipo 1, ni de \texttt{CU-SYS-02}
+(Catálogo de pruebas) asignado al Sub-equipo 2.
+
+Para evitar tiempos muertos o bloqueos (\textit{waste}) en la Ronda 1:
+\begin{itemize}
+    \item Los sub-equipos 1 y 2 desacoplan sus llamadas al subsistema de autenticación utilizando
+          \textbf{objetos simulados (\textit{mocks})} y tokens prefijados que cumplen el contrato de
+          interfaz preacordado.
+    \item Al finalizar la iteración, durante la disciplina de integración y pruebas en la rama
+          \texttt{develop}, se sustituyen los \textit{mocks} por el middleware real implementado por
+          el Sub-equipo 3.
+\end{itemize}
+
+% =========================================================================
+% SECCIÓN 5: CRONOGRAMA Y CALENDARIO DE LIBERACIONES
+% =========================================================================
+\section{Cronograma y Plan de Liberaciones (\textit{Releases})}
+
+Para dotar a la planificación de realismo operativo tanto desde una perspectiva laboral
+como académica, se contemplan dos escenarios de dedicación temporal:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Perspectiva laboral (Escenario A):} Modela el desempeño de un equipo
+          profesional con dedicación exclusiva (jornada completa de 40~h/semana). Permite
+          determinar el tiempo mínimo de salida al mercado (\textit{time-to-market}) y la duración
+          neta del proyecto bajo condiciones estándar de contratación laboral.
+    \item \textbf{Perspectiva académica (Escenario B):} Modela la dedicación real de los estudiantes
+          (10~h/semana distribuidas en 2~h/día laborable), compatibilizando el desarrollo con la
+          carga lectiva y exámenes de las demás asignaturas. Sirve para verificar la viabilidad
+          de los hitos dentro de las semanas disponibles del cuatrimestre universitario.
+\end{itemize}
+
+\subsection{Escenario A: Jornada Completa (40 horas/semana · 8 h/día por persona)}
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Rendimiento del equipo:} 56 horas/día conjuntas.
+    \item \textbf{Duración neta de ejecución:} \textbf{12 días laborables}.
+    \item \textbf{Fase de Inicio (It0):} Día 0 (0,7 días).
+    \item \textbf{Fase de Elaboración (It01--It09):} Días 1 a 3 (2,6 días) $\to$ Consolidación de la Línea Base.
+    \item \textbf{Fase de Construcción (It10--It45):} Días 3 a 10 (7,1 días) $\to$ Capacidad operacional completa.
+    \item \textbf{Fase de Transición (ItN):} Días 10 a 11,4 (1,4 días) $\to$ Cierre y entrega.
+\end{itemize}
+
+El cronograma de barras y la matriz de asignación temporal por rondas e iteraciones
+para este escenario a jornada completa se detalla en el \textbf{Anexo~C.1}
+(página~\pageref{anexo:gantt-40h}).
+
+\subsection{Escenario B: Dedicación Académica Reducida (10 horas/semana · 2 h/día por persona)}
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Rendimiento del equipo:} 14 horas/día conjuntas.
+    \item \textbf{Duración neta de ejecución:} \textbf{37 días laborables} (aproximadamente 7,4 semanas lectivas).
+    \item \textbf{Fase de Inicio (It0):} Día 0 (0,7 días).
+    \item \textbf{Fase de Elaboración (It01--It09):} Días 1 a 8 (7,3 días).
+    \item \textbf{Fase de Construcción (Iteraciones 10 a 45):} Días 8 a 35 (27,0 días).
+    \item \textbf{Fase de Transición (ItN):} Días 35 a 36,4 (1,4 días).
+\end{itemize}
+
+La planificación temporal detallada y el diagrama de Gantt correspondiente a este
+escenario de dedicación académica se recogen en el \textbf{Anexo~C.2}
+(página~\pageref{anexo:gantt-10h}).
+
+\subsection{Plan de Versiones y Liberaciones (Semantic Versioning 2.0)}
+En concordancia con el PUD y las directrices de entrega continua en Git Flow, se define el
+siguiente calendario de versiones:
+
+\begin{table}[h!]
+    \centering
+    \caption{Calendario de liberaciones y versiones entregables del producto.}
+    \label{tab:releases}
+    \begin{tabular}{llp{9.0cm}}
+        \toprule
+        \textbf{Versión} & \textbf{Hito / Fase PUD} & \textbf{Alcance Operacional de la Entrega} \\
+        \midrule
+        \texttt{v0.1.0-alpha} & Ronda 1 (Elaboración) & Primer incremento funcional: inicio de sesión, alta de pacientes y catálogo de pruebas. \\
+        \midrule
+        \texttt{v0.3.0-alpha} & Ronda 3 (Elaboración) & \textbf{Línea Base de la Arquitectura consolidada:} prescripción médica, agendas de realización y visor PACS/DICOM. \\
+        \midrule
+        \texttt{v0.6.0-beta} & Ronda 6 (Construcción) & Flujo asistencial central: redacción y firma digital de dictámenes e informes, citas de paciente. \\
+        \midrule
+        \texttt{v0.10.0-beta} & Ronda 10 (Construcción) & Gestión de listas de espera, agendas hospitalarias, salas de exploración y ciclo censal. \\
+        \midrule
+        \texttt{v0.15.0-rc} & Ronda 15 (Construcción) & Capacidad operacional completa (\textit{Release Candidate}): telemetría, seguridad, auditorías y encuestas. \\
+        \midrule
+        \texttt{v1.0.0} & Iteración N (Transición) & \textbf{Producto Final de Producción:} sistema completamente integrado, probado, empaquetado multimódulo Maven y manuales. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+% =========================================================================
+% ANEXOS TÉCNICOS
+% =========================================================================
+\appendix
+
+\section{Catálogo de Casos de Uso del Sistema}
+\label{anexo:catalogo-cu}
+
+En la siguiente tabla se recoge la relación exhaustiva de los \textbf{45 Casos de Uso}
+identificados a partir de los requisitos funcionales del sistema de radiodiagnóstico del
+SESCAM. Conforme a las buenas prácticas de ingeniería, este catálogo representa la
+especificación funcional del sistema y sus prioridades de negocio previas a la planificación temporal:
+
+\begin{small}
+\begin{longtable}{llp{3.2cm}p{7.0cm}c}
+\caption{Catálogo de Casos de Uso del Sistema y Trazabilidad con Requisitos Funcionales.} \label{tab:catalogo-cu} \\
+\toprule
+\textbf{ID CU} & \textbf{RF Mapeado} & \textbf{Actor Principal} & \textbf{Denominación del Caso de Uso} & \textbf{Prio.} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{{\tablename\ \thetable{} -- Continuación de la página anterior}} \\
+\toprule
+\textbf{ID CU} & \textbf{RF Mapeado} & \textbf{Actor Principal} & \textbf{Denominación del Caso de Uso} & \textbf{Prio.} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continúa en la siguiente página...}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\multicolumn{5}{l}{\textbf{Módulo Común (Servicios Transversales)}} \\
+\midrule
+\texttt{CU-COM-01} & \texttt{RF-COM-01} & Usuario & Autenticación / Inicio de sesión & 1 \\
+\texttt{CU-COM-02} & \texttt{RF-COM-02} & Usuario & Cierre de sesión (Logout) & 8 \\
+\texttt{CU-COM-03} & \texttt{RF-COM-03} & Usuario & Consultar y gestionar perfil personal & 9 \\
+\texttt{CU-COM-04} & \texttt{RF-COM-04} & Usuario & Configurar canal de notificaciones & 7 \\
+\texttt{CU-COM-05} & \texttt{RF-COM-05} & Usuario & Recuperar / restablecer credenciales & 8 \\
+\texttt{CU-COM-06} & \texttt{RF-COM-06} & Usuario & Registro de consentimientos y RGPD & 9 \\
+\midrule
+
+\multicolumn{5}{l}{\textbf{Módulo Paciente}} \\
+\midrule
+\texttt{CU-PAC-01} & \texttt{RF-PAC-01} & Paciente & Consultar citas programadas & 4 \\
+\texttt{CU-PAC-02} & \texttt{RF-PAC-02} & Paciente & Gestionar cita (confirmar, cambiar o cancelar) & 4 \\
+\texttt{CU-PAC-03} & \texttt{RF-PAC-03} & Paciente & Recibir notificaciones y recordatorios & 8 \\
+\texttt{CU-PAC-04} & \texttt{RF-PAC-04} & Paciente & Consultar historial de pruebas e informes & 5 \\
+\texttt{CU-PAC-05} & \texttt{RF-PAC-05} & Paciente & Comunicar incidencias o reclamaciones & 9 \\
+\texttt{CU-PAC-06} & \texttt{RF-PAC-06} & Paciente & Cumplimentar encuesta de satisfacción & 9 \\
+\texttt{CU-PAC-07} & \texttt{RF-PAC-07} & Paciente & Consultar pruebas y seguimiento periódico & 7 \\
+\midrule
+
+\multicolumn{5}{l}{\textbf{Módulo Médico}} \\
+\midrule
+\texttt{CU-MED-01} & \texttt{RF-MED-01} & Médico & Solicitar / prescribir prueba diagnóstica & 2 \\
+\texttt{CU-MED-02} & \texttt{RF-MED-02} & Médico & Prescribir pruebas de seguimiento periódico & 6 \\
+\texttt{CU-MED-03} & \texttt{RF-MED-03} & Médico & Monitorizar y gestionar estado de solicitudes & 5 \\
+\texttt{CU-MED-04} & \texttt{RF-MED-04} & Médico & Consultar disponibilidad de salas y agendas & 7 \\
+\texttt{CU-MED-05} & \texttt{RF-MED-05} & Médico & Registrar realización de prueba e incidencias & 3 \\
+\texttt{CU-MED-06} & \texttt{RF-MED-06} & Médico & Redactar y emitir dictamen diagnóstico & 4 \\
+\texttt{CU-MED-07} & \texttt{RF-MED-07} & Médico & Consultar informes e imágenes médicas DICOM & 3 \\
+\texttt{CU-MED-08} & \texttt{RF-MED-08} & Médico & Consultar estadísticas asistenciales del médico & 9 \\
+\texttt{CU-MED-09} & \texttt{RF-MED-09} & Médico & Modificar o cancelar prescripción pendiente & 5 \\
+\texttt{CU-MED-10} & \texttt{RF-MED-10} & Médico & Adjuntar documentación clínica a la solicitud & 7 \\
+\texttt{CU-MED-11} & \texttt{RF-MED-11} & Médico & Firmar digitalmente informe médico & 4 \\
+\texttt{CU-MED-12} & \texttt{RF-MED-12} & Médico & Recibir alertas médicas e incidencias críticas & 8 \\
+\midrule
+
+\multicolumn{5}{l}{\textbf{Módulo Personal Administrativo / Admisión}} \\
+\midrule
+\texttt{CU-ADM-01} & \texttt{RF-ADM-01} & Personal Admisión & Dar de alta a un paciente & 1 \\
+\texttt{CU-ADM-02} & \texttt{RF-ADM-02} & Personal Admisión & Modificar datos demográficos de paciente & 7 \\
+\texttt{CU-ADM-03} & \texttt{RF-ADM-03} & Personal Admisión & Baja o desactivación lógica de paciente & 7 \\
+\texttt{CU-ADM-04} & \texttt{RF-ADM-04} & Personal Admisión & Asignar cita para prueba diagnóstica & 3 \\
+\texttt{CU-ADM-05} & \texttt{RF-ADM-05} & Personal Admisión & Reprogramar cita diagnóstica & 4 \\
+\texttt{CU-ADM-06} & \texttt{RF-ADM-06} & Personal Admisión & Cancelar cita diagnóstica agendada & 4 \\
+\texttt{CU-ADM-07} & \texttt{RF-ADM-07} & Personal Admisión & Gestionar agendas diarias de facultativos & 6 \\
+\texttt{CU-ADM-08} & \texttt{RF-ADM-08} & Personal Admisión & Gestionar listas de espera y huecos & 6 \\
+\texttt{CU-ADM-09} & \texttt{RF-ADM-09} & Personal Admisión & Generar informes operativos de actividad & 9 \\
+\texttt{CU-ADM-10} & \texttt{RF-ADM-10} & Personal Admisión & Buscar y consultar expedientes de pacientes & 2 \\
+\midrule
+
+\multicolumn{5}{l}{\textbf{Módulo Administrador del Sistema}} \\
+\midrule
+\texttt{CU-SYS-01} & \texttt{RF-SYS-01} & Administrador & Configurar parámetros globales del sistema & 6 \\
+\texttt{CU-SYS-02} & \texttt{RF-SYS-02} & Administrador & Gestionar catálogo de tipos de prueba & 1 \\
+\texttt{CU-SYS-03} & \texttt{RF-SYS-03} & Administrador & Gestionar roles y permisos (RBAC) & 2 \\
+\texttt{CU-SYS-04} & \texttt{RF-SYS-04} & Administrador & Auditar actividades y operaciones del sistema & 9 \\
+\texttt{CU-SYS-05} & \texttt{RF-SYS-05} & Administrador & Auditar accesos a datos clínicos y DICOM & 8 \\
+\texttt{CU-SYS-06} & \texttt{RF-SYS-06} & Administrador & Configurar integraciones con servicios hospitalarios & 10 \\
+\texttt{CU-SYS-07} & \texttt{RF-SYS-07} & Administrador & Generar estadísticas globales y reportes de uso & 10 \\
+\texttt{CU-SYS-08} & \texttt{RF-SYS-08} & Administrador & Gestionar salas y espacios diagnósticos & 6 \\
+\texttt{CU-SYS-09} & \texttt{RF-SYS-09} & Administrador & Gestionar equipos y recursos técnicos & 6 \\
+\texttt{CU-SYS-10} & \texttt{RF-SYS-10} & Administrador & Monitorizar estado y salud de la plataforma & 10 \\
+\end{longtable}
+\end{small}
+
+\newpage
+\section{Matrices Formales de Estimación RADIT}
+\label{anexo:estimacion-radit}
+
+En las páginas siguientes se adjuntan las dos matrices de estimación disciplinar del proyecto procedentes de los cálculos detallados:
+\begin{itemize}
+    \item \textbf{Anexo B.1 (Página \pageref{anexo:sin-ia}):} Tabla de Estimación de Esfuerzos
+          RADIT Tradicional (sin IA) caso por caso.
+    \item \textbf{Anexo B.2 (Página \pageref{anexo:con-ia}):} Tabla de Estimación de Esfuerzos
+          RADIT Asistida por IA (reducciones disciplinarias, consumo de tokens y costes).
+\end{itemize}
+
+\newpage
+\includepdf[pages=1, landscape=true, pagecommand={\thispagestyle{empty}\phantomsection\label{anexo:sin-ia}}, fitpaper=true]{ISO-II - Planificación .pdf}
+
+\includepdf[pages=2, landscape=true, pagecommand={\thispagestyle{empty}\phantomsection\label{anexo:con-ia}}, fitpaper=true]{ISO-II - Planificación .pdf}
+
+\newpage
+\section{Cronogramas y Diagramas de Gantt}
+\label{anexo:gantts}
+
+A continuación se presentan las matrices de asignación y cronogramas de barras para los
+dos escenarios evaluados:
+\begin{itemize}
+    \item \textbf{Anexo C.1 (Página \pageref{anexo:gantt-40h}):} Matriz de Asignación y
+          Diagrama de Gantt para Jornada Completa (40 horas/semana --- 12 días laborables).
+    \item \textbf{Anexo C.2 (Página \pageref{anexo:gantt-10h}):} Matriz de Asignación y
+          Diagrama de Gantt para Dedicación Académica (10 horas/semana --- 37 días laborables).
+\end{itemize}
+
+\newpage
+\includepdf[pages=3, landscape=true, pagecommand={\thispagestyle{empty}\phantomsection\label{anexo:gantt-40h}}, fitpaper=true]{ISO-II - Planificación .pdf}
+
+\includepdf[pages=4, landscape=true, pagecommand={\thispagestyle{empty}\phantomsection\label{anexo:gantt-10h}}, fitpaper=true]{ISO-II - Planificación .pdf}
+
+\end{document}

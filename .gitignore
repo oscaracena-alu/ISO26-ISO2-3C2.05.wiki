@@ -1,0 +1,13 @@
+sources
+
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.md
+*.out
+*.pdf
+*.synctex.gz
+*.toc
+
+!documents/ISO-II - Planificación .pdf
