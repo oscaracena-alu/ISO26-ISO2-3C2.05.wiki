@@ -73,5 +73,49 @@ Permite a cualquier usuario con credenciales activas identificarse en la platafo
 ---
 
 ## 6. Prototipo de Interfaz (Mockup)
-* Campos: Identificador / Usuario, Contraseña (enmascarada), Botón "Iniciar sesión", Enlace "¿Olvidó su contraseña?".
-* Comportamiento: Indicador de carga durante la verificación y visualización de errores inline bajo el formulario.
+* **Campos:** `Username`, `Password` (enmascarada), Botón "Iniciar sesión", Enlace "¿Olvidó su contraseña?".
+* **Comportamiento:** Indicador de carga durante la verificación y visualización de errores inline bajo el formulario.
+* **Archivo fuente:** [cu-com-01-mockup.puml](diagramas/cu-com-01-mockup.puml)
+
+![Mockup de la Interfaz de Login](img/cu-com-01-mockup.png)
+
+---
+
+## 7. Modelo de Análisis (Patrón BCE)
+
+Siguiendo la disciplina de Análisis del Proceso Unificado (PUD), se modelan los conceptos del dominio independientes de la tecnología mediante el patrón BCE (*Boundary - Control - Entity*):
+
+* **Frontera (`<<boundary>>`):** `LoginBoundary` — Interfaz abstracta con el usuario para capturar credenciales, mostrar mensajes/errores y redirigir según el rol.
+* **Control (`<<control>>`):** `AuthenticationControl` — Coordina la lógica del caso de uso, validación de formato, comprobación de estado de cuenta, emisión del token y registro de auditoría.
+* **Entidades (`<<entity>>`):**
+  * `User` — Datos persistentes del usuario, credenciales, rol RBAC, estado y contador de intentos fallidos.
+  * `AuditLog` — Registro inmutable de eventos de acceso (éxito, fallo o intentos sobre cuenta inactiva).
+  * `SessionToken` — Concepto de sesión autenticada con token emitido, rol asociado y tiempo de expiración.
+
+### Diagrama de Clases de Análisis (BCE)
+* Archivo fuente: [cu-com-01-bce.puml](diagramas/cu-com-01-bce.puml)
+
+![Diagrama de Clases de Análisis](img/cu-com-01-bce.png)
+
+### Realización del Caso de Uso (Diagrama de Secuencia de Análisis)
+* Archivo fuente: [cu-com-01-sequence.puml](diagramas/cu-com-01-sequence.puml)
+
+![Diagrama de Secuencia de Análisis](img/cu-com-01-sequence.png)
+
+---
+
+## 8. Modelo de Diseño (Arquitectura MVC y Contratos REST)
+
+En la disciplina de Diseño del Proceso Unificado (PUD), los conceptos abstractos de análisis se traducen a la arquitectura de componentes físicos y tecnológicos:
+
+* **Cliente Frontend (`cliente-web` / `cliente-desktop`):** Vista desacoplada (`LoginView`) y controlador de presentación (`LoginController`) que gestionan la interacción local y la invocación HTTP asíncrona.
+* **Backend (`servidor`):**
+  * **Capa API & DTOs:** Endpoint `POST /api/v1/auth/login`, objetos DTO de transferencia (`LoginRequest`, `AuthResponse`) e interfaz `AuthServiceContract`.
+  * **Capa de Servicios:** `AuthService` (lógica de negocio, validación criptográfica y tokens JWT sin estado según `D-020`).
+  * **Capa de Persistencia:** Repositorios (`UserRepository`, `AuditLogRepository`) y entidades del modelo relacional (`User`, `AuditLog`).
+
+### Diagrama de Clases de Diseño
+* Archivo fuente: [cu-com-01-classes.puml](diagramas/cu-com-01-classes.puml)
+
+![Diagrama de Clases de Diseño](img/cu-com-01-classes.png)
+

@@ -1,0 +1,55 @@
+@startuml
+skinparam style strictuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title CU-COM-01: Analysis Class Diagram (BCE)
+
+class LoginBoundary <<boundary>> {
+    + renderLoginForm()
+    + login(username, password)
+    + showErrorMessage(message)
+    + showAccountBlocked(message)
+    + redirectByRole(role, token)
+}
+
+class AuthenticationControl <<control>> {
+    + login(username, password)
+    - validateFormat(username, password) : boolean
+    - generateToken(user) : SessionToken
+}
+
+class User <<entity>> {
+    - username : String
+    - passwordHash : String
+    - accountStatus : UserStatus
+    - role : UserRole
+    - failedAttempts : int
+    + validateCredentials(password) : boolean
+    + isActive() : boolean
+    + incrementFailedAttempts()
+    + resetFailedAttempts()
+    + getRole() : UserRole
+}
+
+class AuditLog <<entity>> {
+    - timestamp : DateTime
+    - username : String
+    - eventType : AccessEventType
+    - sourceIp : String
+    - success : boolean
+    + logAccessEvent(username, eventType, success)
+}
+
+class SessionToken <<entity>> {
+    - token : String
+    - expiration : DateTime
+    - role : UserRole
+}
+
+LoginBoundary ..> AuthenticationControl : delegates authentication
+AuthenticationControl --> User : queries and validates
+AuthenticationControl --> AuditLog : logs access event
+AuthenticationControl ..> SessionToken : generates
+
+@enduml

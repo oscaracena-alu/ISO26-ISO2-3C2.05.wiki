@@ -1,0 +1,85 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+
+title CU-COM-01: Analysis Realization - Sequence Diagram (BCE)
+
+actor "User" as Actor
+boundary "LoginBoundary" as Boundary <<boundary>>
+control "AuthenticationControl" as Control <<control>>
+entity "User" as UserEntity <<entity>>
+entity "AuditLog" as Audit <<entity>>
+
+Actor -> Boundary : login(username, password)
+activate Boundary
+
+Boundary -> Control : login(username, password)
+activate Control
+
+' Validation: empty fields
+opt Invalid input format (empty fields)
+    Control --> Boundary : validationError("Required fields missing")
+    Boundary --> Actor : showErrorMessage("Please enter username and password")
+end
+
+' Find user
+Control -> UserEntity : findByUsername(username)
+activate UserEntity
+UserEntity --> Control : userDetails (or null)
+deactivate UserEntity
+
+alt User not found (Alt Flow 4a)
+    Control -> Audit : logAccessEvent(username, LOGIN_FAILED, false)
+    activate Audit
+    deactivate Audit
+    Control --> Boundary : authenticationFailed("Invalid credentials")
+    Boundary --> Actor : showErrorMessage("Invalid credentials")
+
+else User found: Account is locked / inactive (Alt Flow 5a)
+    Control -> UserEntity : isActive()
+    activate UserEntity
+    UserEntity --> Control : false (inactive / locked)
+    deactivate UserEntity
+    Control -> Audit : logAccessEvent(username, ACCOUNT_LOCKED_ACCESS_ATTEMPT, false)
+    activate Audit
+    deactivate Audit
+    Control --> Boundary : accountBlocked("Account is inactive or locked")
+    Boundary --> Actor : showAccountBlocked("Account locked. Contact support or use CU-COM-05")
+
+else User found and active: Validate password
+    Control -> UserEntity : validateCredentials(password)
+    activate UserEntity
+    UserEntity --> Control : isPasswordValid
+    deactivate UserEntity
+
+    alt Invalid password (Alt Flow 4b)
+        Control -> UserEntity : incrementFailedAttempts()
+        activate UserEntity
+        deactivate UserEntity
+        Control -> Audit : logAccessEvent(username, LOGIN_FAILED, false)
+        activate Audit
+        deactivate Audit
+        Control --> Boundary : authenticationFailed("Invalid credentials")
+        Boundary --> Actor : showErrorMessage("Invalid credentials")
+
+    else Valid password (Main Success Flow)
+        Control -> UserEntity : resetFailedAttempts()
+        activate UserEntity
+        deactivate UserEntity
+
+        Control -> Audit : logAccessEvent(username, LOGIN_SUCCESS, true)
+        activate Audit
+        deactivate Audit
+
+        Control -> Control : generateToken(user)
+
+        Control --> Boundary : authenticationSuccess(token, role, name)
+        deactivate Control
+
+        Boundary --> Actor : redirectByRole(role, token)
+        deactivate Boundary
+    end
+end
+
+@enduml

@@ -1,10 +1,13 @@
 SHELL = /bin/bash
 
-all: generate-images
+all: generate-all-images
 
-generate-images:
+generate-all-images:
 	plantuml -tsvg "**.puml"
 	plantuml -tpng "**.puml"
+
+compile-one:
+	plantuml -tpng "$(F)"
 
 clean:
 	$(RM) *.svg *.png

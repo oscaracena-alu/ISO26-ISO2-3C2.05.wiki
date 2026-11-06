@@ -1,0 +1,22 @@
+@startsalt
+{+
+  <b>Hospital General - Servicio de Radiodiagnóstico</b>
+  ==
+  .
+  <b>Iniciar Sesión en el Sistema</b>
+  .
+  Username:
+  "doctor.garcia                                   "
+  .
+  Password:
+  "••••••••••••                                    "
+  .
+  [   Iniciar Sesión   ]
+  .
+  <color:blue><u>¿Olvidó su contraseña? (Restablecer acceso)</u></color>
+  --
+  <color:red><b>[!] Error:</b> Credenciales no válidas. Compruebe usuario y contraseña.</color>
+  --
+  <color:gray>Canal seguro SSL/TLS · Autenticación RBAC (Pacientes, Médicos, Admisión, Administradores)</color>
+}
+@endsalt

@@ -1,0 +1,77 @@
+# ⏱️ Informe de Imputación de Horas
+
+Este documento constituye el **cuadro de mando consolidado (*dashboard*)** para el seguimiento y control del esfuerzo temporal dedicado al proyecto, en cumplimiento de los acuerdos adoptados en el [[Acta 03]] y los criterios de la [[Guía de Implementación de CDU]].
+
+---
+
+## 📌 1. Criterio Metodológico de Imputación
+
+Para garantizar la trazabilidad sin sobrecargar la documentación:
+1. **Nivel Operativo y Detallado (Issues de GitHub):**
+   * En cada **Issue Padre de Caso de Uso** (ej. `#13` para `CU-COM-01`) y en sus sub-issues técnicos (`servidor`, `cliente-web`, `cliente-desktop`) se registran las imputaciones desglosadas por tarea y disciplina RADIT (*Requisitos, Análisis, Diseño, Implementación, Pruebas*).
+2. **Nivel Ejecutivo y Agregado (Esta página de la Wiki):**
+   * Esta página consolida los totales por Caso de Uso, Ronda e Iteración, contrastando las **Horas Estimadas** en la [[Planificación]] frente a las **Horas Reales Invertidas** y calculando la desviación:
+     $$\Delta = \text{Horas Reales} - \text{Horas Estimadas}$$
+
+---
+
+## 📊 2. Resumen Global del Proyecto
+
+| Métrica | Valor Estimado (Planificación) | Valor Real Acumulado | Desviación Global ($\Delta$) | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| **Fase de Inicio (It 0)** | 40,0 h (1.000 €) | 40,0 h | 0,0 h (0%) | ✅ Cerrada |
+| **Fase de Elaboración (It 01 - 09)** | 94,5 h | 1,83 h | — | ⏳ En curso (Ronda 1) |
+| **Fase de Construcción (It 10 - 45)** | 337,0 h | 0,0 h | — | ⏳ Pendiente |
+| **Fase de Transición (It N)** | 80,0 h (2.000 €) | 0,0 h | — | ⏳ Pendiente |
+| **TOTAL PROYECTO** | **471,5 h** | **41,83 h** | — | **En progreso** |
+
+---
+
+## 🏛️ 3. Fase de Elaboración: Línea Base de la Arquitectura (Rondas 1 a 3)
+
+### Ronda 1: Inicio de Sesión, Censo y Modalidades (Hito `v0.1.0-alpha`)
+
+| Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`It 01` · [[CU-COM-01]]** | Autenticación e inicio de sesión | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 6,0 h | **1,83 h** *(R: 0,5h, A: 1,33h)* | En progreso | [#13](https://github.com/ISO26-ISO2-3C2-05/ISO26-ISO2-3C2.05/issues/13) | ⏳ En curso |
+| **`It 02` · CU-ADM-01** | Dar de alta a un paciente | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 6,0 h | — | — | — | ⏳ En curso |
+| **`It 03` · CU-SYS-02** | Gestionar catálogo de pruebas | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 6,0 h | — | — | — | ⏳ En curso |
+| **Subtotal Ronda 1** | | | **18,0 h** | **1,83 h** | — | | |
+
+---
+
+### Ronda 2: Roles RBAC, Búsqueda y Prescripción Médica
+
+| Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`It 04` · CU-SYS-03** | Gestionar roles y permisos | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 6,0 h | — | — | — | ⏳ Pendiente |
+| **`It 05` · CU-ADM-10** | Buscar y consultar pacientes | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 6,0 h | — | — | — | ⏳ Pendiente |
+| **`It 06` · CU-MED-01** | Solicitar/prescribir prueba | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 12,0 h | — | — | — | ⏳ Pendiente |
+| **Subtotal Ronda 2** | | | **24,0 h** | **0,0 h** | — | | |
+
+---
+
+### Ronda 3: Citas, Ejecución en Sala y Visor DICOM (Hito `v0.3.0-alpha`)
+
+| Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`It 07` · CU-ADM-04** | Asignar cita diagnóstica | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 8,0 h | — | — | — | ⏳ Pendiente |
+| **`It 08` · CU-MED-05** | Registrar realización en sala | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 8,0 h | — | — | — | ⏳ Pendiente |
+| **`It 09` · CU-MED-07** | Consultar imágenes DICOM | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 14,0 h | — | — | — | ⏳ Pendiente |
+| **Subtotal Ronda 3** | | | **30,0 h** | **0,0 h** | — | | |
+
+---
+
+## 👥 4. Distribución y Control de Esfuerzo Individual
+
+Seguimiento de la dedicación acumulada por integrante en horas de desarrollo efectivo:
+
+| Integrante | Sub-equipo | Horas Acumuladas | Actividad Reciente |
+| :--- | :---: | :---: | :--- |
+| **Óscar Aceña Herrera** | Sub-equipo 1 | **1,33 h** | Modelado BCE y análisis de `CU-COM-01` |
+| **Rodrigo Juanes Díaz-Carralero** | Sub-equipo 1 | **0,50 h** | Redacción de especificación de requisitos `CU-COM-01` |
+| **Gabriel Martín García-Aranda** | Sub-equipo 2 | — | Fase de inicio / Gestión |
+| **Miguel Ángel León Mata** | Sub-equipo 2 | — | Fase de inicio / Gestión |
+| **Pedro Molero Arenas** | Sub-equipo 3 | — | Gestión de Configuración |
+| **Javier Prieto Jaime** | Sub-equipo 3 | — | Gestión de Configuración |
+| **Rubén León Castellanos** | Sub-equipo 3 | — | Fase de inicio / Gestión |
