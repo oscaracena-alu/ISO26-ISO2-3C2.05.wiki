@@ -31,7 +31,7 @@ La planificación se fundamenta en las decisiones arquitecturales y metodológic
 
 Durante la Fase de Elaboración se ejecuta una **rebanada vertical (*vertical slice*)** de extremo a extremo cubriendo los **9 casos de uso críticos** del sistema (véase la justificación de dominio en [[Requisitos y casos de uso#casos-de-uso---línea-base-de-la-arquitectura-fase-de-elaboración]]):
 
-| Iteración | ID CU | Caso de Uso | Componente / Riesgo Crítico Mitigado | Justificación Arquitectónica |
+| Iteración | ID CU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Caso de Uso | Componente / Riesgo Crítico Mitigado | Justificación Arquitectónica |
 | :---: | :---: | :--- | :--- | :--- |
 | **It 01** | `CU-COM-01` | Iniciar sesión | Seguridad transversal | Valida la autenticación local segura, generación de tokens JWT y control de acceso (RBAC). |
 | **It 02** | `CU-ADM-01` | Dar de alta a paciente | Entidad central *Paciente* | Establece el modelo de persistencia relacional y el adaptador de sincronización con el censo hospitalario. |
@@ -176,7 +176,7 @@ Dado que la Fase de Inicio (It 0) se completó con anterioridad, el acuerdo **`D
 
 El ciclo de entregas continuas e integraciones sobre la rama `develop` se estructura bajo Semantic Versioning 2.0 (acordado en `D-015`), con las siguientes fechas límite de entrega en el Escenario Académico:
 
-| Versión | Hito / Fase | Fecha (Esc. B) | Alcance Operacional de la Entrega |
+| Versión&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Hito / Fase | Fecha (Esc. B) | Alcance Operacional de la Entrega |
 | :--- | :--- | :---: | :--- |
 | **`v0.1.0-alpha`** | R01 (Elaboración) | **11/11/2026** | Primer incremento: inicio de sesión seguro, alta de pacientes y catálogo de pruebas. |
 | **`v0.3.0-alpha`** | R03 (Elaboración) | **17/11/2026** | **Línea Base de la Arquitectura consolidada:** prescripción médica, agendas y visor PACS/DICOM. |
