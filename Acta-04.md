@@ -2,7 +2,7 @@
 
 ### 📅 Información General
 * **Fecha:** 06/11/2026
-* **Hora:** [10:00] - [10:50]
+* **Hora:** 10:00 - 10:50
 * **Lugar / Medio:** Teams
 * **Coordinador:** Gabriel Martín García-Aranda
 * **Secretario:** Rodrigo Juanes Díaz-Carralero
