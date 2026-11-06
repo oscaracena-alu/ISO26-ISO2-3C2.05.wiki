@@ -13,7 +13,7 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 
 ### Actores Sistema / Temporizadores 
 * **Aplicación Cliente:** Cliente de escritorio o cliente web (con diseño responsive multidispositivo) que consume los servicios de la API del servidor.
-* **SSO Corporativo (Evolución Futura):** Proveedor de identidad federada del hospital/SESCAM. Según la decisión [[Decisiones|D-006]], la integración con SSO queda pospuesta como evolución futura, empleando el sistema autenticación local segura en base de datos para la versión actual.
+* **SSO Corporativo (Evolución Futura):** Proveedor de identidad federada del hospital/SESCAM. Según la decisión `D-006`, la integración con SSO queda pospuesta como evolución futura, empleando el sistema autenticación local segura en base de datos para la versión actual.
 * **Historia Clínica Electrónica (HCE):** Sistema externo para consulta y sincronización de antecedentes y datos clínicos.
 * **RIS / PACS:** Repositorio central de imagen médica y datos radiológicos mediante el estándar DICOM.
 * **Temporizador:** Servicio en segundo plano para la generación automática de necesidades de citación asociadas a pruebas de seguimiento periódico.
