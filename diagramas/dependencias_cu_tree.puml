@@ -55,9 +55,9 @@ rectangle "Nivel 3: Núcleo de Negocio Clínico" <<L3>> {
 
 rectangle "Nivel 4: Gestión de Agendas y Citas" <<L4>> {
     rectangle "CU-ADM-04\nAsignar Cita" as L4_Cita
-    rectangle "CU-PAC-01\nConsultar Citas (App)" as L4_ConsCitas
+    rectangle "CU-PAC-01\nConsultar Citas" as L4_ConsCitas
     rectangle "CU-ADM-05 / 06\nReprogramar/Cancelar" as L4_ModCita
-    rectangle "CU-PAC-02\nGestionar Cita (App)" as L4_PacCita
+    rectangle "CU-PAC-02\nGestionar Cita" as L4_PacCita
     rectangle "CU-ADM-08\nListas de Espera" as L4_Espera
 }
 
@@ -66,9 +66,9 @@ rectangle "Nivel 5: Ejecución y Resultados" <<L5>> {
     rectangle "CU-MED-07\nVisor Imágenes DICOM" as L5_DICOM
     rectangle "CU-MED-06\nRedactar Informe" as L5_Informe
     rectangle "CU-MED-11\nFirmar Informe" as L5_Firma
-    rectangle "CU-PAC-04\nConsultar Historial (App)" as L5_Historial
+    rectangle "CU-PAC-04\nConsultar Historial" as L5_Historial
     rectangle "CU-PAC-06\nEncuesta Satisfacción" as L5_Encuesta
-    rectangle "CU-PAC-07\nConsultar Seguimiento (App)" as L5_Seguimiento
+    rectangle "CU-PAC-07\nConsultar Seguimiento" as L5_Seguimiento
 }
 
 ' Enlaces de Dependencia Transversal (Nivel 0 a Nivel 1 y Nivel 2)

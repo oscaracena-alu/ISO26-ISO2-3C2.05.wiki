@@ -18,9 +18,6 @@ med -up-|> usr
 adm -up-|> usr
 sys -up-|> usr
 
-' Actor externo de infraestructura hospitalaria
-actor "SSO / Directorio Corporativo" as sso << Sistema >>
-
 rectangle "Sistema Integral de Radiodiagnóstico (Módulo Común)" {
     usecase "CU-COM-01\nAutenticación / Inicio de sesión" as CU_COM_01
     usecase "CU-COM-02\nCierre de sesión (Logout)" as CU_COM_02
@@ -37,9 +34,5 @@ usr --> CU_COM_03
 usr --> CU_COM_04
 usr --> CU_COM_05
 usr --> CU_COM_06
-
-' Interacción con el sistema SSO corporativo
-CU_COM_01 --> sso : <<valida>>
-CU_COM_05 --> sso : <<solicita reseteo>>
 
 @enduml

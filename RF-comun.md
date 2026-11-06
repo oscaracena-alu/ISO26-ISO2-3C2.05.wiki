@@ -5,7 +5,7 @@
 | RF-COM-01 | Autenticación / Inicio de sesión | Usuario  | Permitir el acceso seguro a la plataforma validando credenciales (mediante usuario / contraseña). |
 | RF-COM-02 | Cierre de sesión (Logout) | Usuario  | Finalizar de forma segura la sesión activa del usuario. |
 | RF-COM-03 | Consultar y gestionar perfil personal | Usuario  | Visualizar los datos identificativos y de contacto básicos de la cuenta (teléfono, correo, preferencias de idioma o formato). |
-| RF-COM-04 | Configurar canal de notificaciones | Usuario  | Seleccionar y actualizar los canales preferidos para la recepción de alertas (correo electrónico, SMS o notificaciones push en la app). |
+| RF-COM-04 | Configurar canal de notificaciones | Usuario  | Seleccionar y actualizar los canales preferidos para la recepción de alertas (correo electrónico, SMS o notificaciones en la aplicación cliente). |
 | RF-COM-05 | Recuperar / Restablecer credenciales | Usuario  | Solicitar la recuperación de acceso o reseteo de contraseña en caso de olvido.. |
 | RF-COM-06 | Acceder al registro de consentimientos / Privacidad | Usuario  | Consultar los términos de privacidad, protección de datos (RGPD) y gestionar los consentimientos informados asociados al uso del sistema. |
 

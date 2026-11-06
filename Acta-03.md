@@ -31,7 +31,7 @@
 
 ### 🤝 Acuerdos y Decisiones
 * [DEC-08] **Subcaracterísticas de calidad:** Se acuerda usar la estética de interfaces en cuanto a la usabilidad, la utilización de recursos en cuanto a eficiencia y rendimiento, la autenticidad y la confidencialidad en cuanto a la seguridad.
-* [DEC-09] **Cliente móvil accesible desde la web:** Se opta por desarrollar un único cliente móvil que será accesible mediante la web para ajustarnos a los tiempos y los recursos de los que disponemos.
+* [DEC-09] **Arquitectura de clientes (Desktop y Web) y compatibilidad móvil:** Se acuerda desarrollar dos clientes frontend: un **Cliente de Escritorio (*Desktop*)** para estaciones de trabajo del hospital y un **Cliente Web**. El requisito de compatibilidad con terminales móviles (Android e iOS) se satisface mediante el **Cliente Web con diseño *responsive***, descartando aplicaciones móviles nativas independientes.
 
 ### 📅 Próxima Reunión
 * **Fecha propuesta:** Por confirmar

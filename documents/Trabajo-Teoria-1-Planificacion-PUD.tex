@@ -29,6 +29,7 @@
 
 % --- Tablas, matemáticas y gráficos ---
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{longtable}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -161,7 +162,7 @@ Tabla~\ref{tab:catalogo-cu}).
 \subsection{Estructura del Equipo y Capacidad Operativa}
 El equipo de desarrollo está formado por \textbf{7 miembros}, estructurados en
 \textbf{3 sub-equipos} para posibilitar el avance concurrente:
-\begin{itemize}
+\begin{itemize}[noitemsep,topsep=3pt]
     \item \textbf{Sub-equipo 1 (SE1):} 2 personas (Óscar Aceña y Rodrigo Juanes).
     \item \textbf{Sub-equipo 2 (SE2):} 2 personas (Miguel Ángel León y Gabriel Martín).
     \item \textbf{Sub-equipo 3 (SE3):} 3 personas (Pedro Molero, Rubén León y Javier Prieto).
@@ -241,6 +242,7 @@ y \textbf{T} (Testing / Pruebas).
 % SECCIÓN 3: ESTIMACIÓN DE ESFUERZOS (TRADICIONAL VS ASISTIDO POR IA)
 % =========================================================================
 \section{Estimación de Esfuerzos y Análisis Económico}
+\label{sec:estimacion-costes}
 
 \subsection{Estimación Inicial}
 En una estimación clásica de desarrollo guiada únicamente por esfuerzo humano manual,
@@ -292,7 +294,7 @@ fases del desarrollo. La delegación de actividades se rige por principios de re
 \subsection{Cuantificación de Costes Computacionales de IA (Tokens)}
 Para reflejar un presupuesto financiero real, es imprescindible incorporar el coste de inferencia
 de los modelos de lenguaje:
-\begin{itemize}
+\begin{itemize}[noitemsep,topsep=3pt]
     \item \textbf{Tasa de consumo estimada:} $5.000\text{ tokens}$ por hora de trabajo asistido.
     \item \textbf{Tarifa computacional media:} $2,00\text{ \euro{}}$ por cada millón de tokens
           consumidos (asumiendo un modelo híbrido entre modelos de razonamiento avanzado y modelos
@@ -306,14 +308,14 @@ de los modelos de lenguaje:
 
 \subsection{Presupuesto Global Optimizado}
 El impacto combinado de la asistencia por IA arroja las siguientes cifras finales:
-\begin{itemize}
+\begin{itemize}[noitemsep,topsep=3pt]
     \item \textbf{Horas totales de desarrollo humano en CUs:} \textbf{471,5 horas} (ahorro del
           \textbf{72,0\%} respecto al modelo clásico).
     \item \textbf{Coste directo de desarrollo humano:} $471,5\text{ h} \times 25,00\text{ \euro{}/h} = 11.788,00\text{ \euro{}}$.
     \item \textbf{Coste computacional de IA:} $12,00\text{ \euro{}}$.
     \item \textbf{Fase de Inicio (It0):} $1.000,00\text{ \euro{}}$.
     \item \textbf{Fase de Transición (ItN):} $2.000,00\text{ \euro{}}$.
-    \item \textbf{PRESUPUESTO TOTAL DEL PROYECTO:} $$\mathbf{14.372,00\text{ \euro{}}}$$ (lo que
+    \item \textbf{Presupuesto TOTAL del proyecto:} $$\mathbf{14.372,00\text{ \euro{}}}$$ (lo que
           representa un ahorro global neto del \textbf{68,1\%}).
 \end{itemize}
 
@@ -381,6 +383,7 @@ Para evitar tiempos muertos o bloqueos (\textit{waste}) en la Ronda 1:
 % SECCIÓN 5: CRONOGRAMA Y CALENDARIO DE LIBERACIONES
 % =========================================================================
 \section{Cronograma y Plan de Liberaciones (\textit{Releases})}
+\label{sec:cronograma}
 
 Para dotar a la planificación de realismo operativo tanto desde una perspectiva laboral
 como académica, se contemplan dos escenarios de dedicación temporal:
@@ -412,43 +415,522 @@ para este escenario a jornada completa se detalla en el \textbf{Anexo~C.1}
 \subsection{Escenario B: Dedicación Académica Reducida (10 horas/semana · 2 h/día por persona)}
 \begin{itemize}[noitemsep,topsep=3pt]
     \item \textbf{Rendimiento del equipo:} 14 horas/día conjuntas.
-    \item \textbf{Duración neta de ejecución:} \textbf{37 días laborables} (aproximadamente 7,4 semanas lectivas).
-    \item \textbf{Fase de Inicio (It0):} Día 0 (0,7 días).
-    \item \textbf{Fase de Elaboración (It01--It09):} Días 1 a 8 (7,3 días).
-    \item \textbf{Fase de Construcción (Iteraciones 10 a 45):} Días 8 a 35 (27,0 días).
-    \item \textbf{Fase de Transición (ItN):} Días 35 a 36,4 (1,4 días).
+    \item \textbf{Fase de Inicio (It0):} Día 0 (0,7 días). Completada de forma preliminar durante las semanas previas (delimitación del alcance, captura de requisitos, arquitectura base Maven y CI).
+    \item \textbf{Fase de Elaboración (It01--It09):} Días 1 a 8 (7,3 días) $\to$ Arranque oficial el 06/11/2026 con la Iteración 1.
+    \item \textbf{Fase de Construcción (Iteraciones 10 a 45):} Días 8 a 34 (27,0 días) $\to$ El desarrollo activo de todos los casos de uso concluye al finalizar el Día 34.
+    \item \textbf{Fase de Transición (ItN):} Días 35 y 36 (1,4 días) $\to$ Entrega final, empaquetado y manuales tras el periodo de vacaciones (cerrando el 13/01/2027).
+    \item \textbf{Cómputo temporal en el Gantt:} \textbf{37 días} (del Día 0 al Día 36). Al iniciarse el calendario lectivo activo en el Día 1, supone una duración neta de \textbf{36 días laborables} de desarrollo activo, integración y cierre (~7,2 semanas lectivas).
 \end{itemize}
+
+Dado que la Fase de Inicio (It0) se completó con anterioridad, el acuerdo del equipo de fijar el
+arranque oficial el \textbf{6 de noviembre de 2026} corresponde con el \textbf{Día~1 de la Iteración~1}
+(Ronda~1 de Elaboración). Los 36 días laborables de desarrollo activo, integración y cierre se han proyectado
+sobre el calendario lectivo de la ESI (UCLM) en la Tabla~\ref{tab:agenda-operativa}, descontando fines
+de semana, los festivos del Puente de la Constitución e Inmaculada (7 y 8 de diciembre) y el receso
+por vacaciones (del 24 de diciembre al 6 de enero).
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Agenda operativa real del Escenario B (arranque de la Iteración 1 el 06/11/2026).}
+    \label{tab:agenda-operativa}
+    \begin{tabularx}{\textwidth}{cccp{6.2cm}X}
+        \toprule
+        \textbf{Sem.} & \textbf{Periodo} & \textbf{Días} & \textbf{Rondas / Actividad Operativa} & \textbf{Hito / Release} \\
+        \midrule
+        \textbf{1} & 06/11 -- 13/11 & 1--6 & R01 (Auth, Alta, Catálogo) e inicio R02 & \texttt{v0.1.0-alpha} (11/11) \\
+        \textbf{2} & 16/11 -- 20/11 & 7--11 & Cierre R02, R03 (Línea Base) e inicio R04 & \texttt{v0.3.0-alpha} (17/11) \\
+        \textbf{3} & 23/11 -- 27/11 & 12--16 & R05 (Firma) y R06 (Informes e historial) & \texttt{v0.6.0-beta} (26/11) \\
+        \textbf{4} & 30/11 -- 04/12 & 17--21 & R07 (Parámetros, Salas) y R08 (Listas, Turnos) & --- \\
+        \textbf{5} & 07/12 -- 11/12\textsuperscript{*} & 22--24 & R09 (Doc.) y R10 (Bajas, Notificaciones) & \texttt{v0.10.0-beta} (09/12) \\
+        \textbf{6} & 14/12 -- 18/12 & 25--29 & R11 (Alertas, Avisos) y R12 (Auditoría DICOM) & --- \\
+        \textbf{7} & 21/12 -- 23/12 & 30--32 & R13 (Encuestas satisfacción, RGPD) & Cierre de periodo \\
+        \midrule
+        \multicolumn{5}{c}{\textit{Receso por vacaciones: del 24 de diciembre al 6 de enero de 2027}} \\
+        \midrule
+        \textbf{8} & 07/01 -- 08/01 & 33--34 & Reanudación: Rondas 14 y 15 (Salud sistema, integraciones HIS, estadísticas) & \texttt{v0.15.0-rc}\newline(08/01 --- Fin CUs) \\
+        \textbf{9} & 11/01 -- 13/01 & 35--36 & Fase de Transición (ItN: pruebas de aceptación, manuales, empaquetado final) & \texttt{v1.0.0}\newline(13/01 --- Producción) \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{1mm}
+    {\raggedright\scriptsize \textsuperscript{*}Descontados festivos del 7 y 8 de diciembre (Puente de la Constitución e Inmaculada).\par}
+\end{table}
 
 La planificación temporal detallada y el diagrama de Gantt correspondiente a este
 escenario de dedicación académica se recogen en el \textbf{Anexo~C.2}
 (página~\pageref{anexo:gantt-10h}).
 
-\subsection{Plan de Versiones y Liberaciones (Semantic Versioning 2.0)}
+\subsection{Plan de Versiones y Liberaciones}
 En concordancia con el PUD y las directrices de entrega continua en Git Flow, se define el
-siguiente calendario de versiones:
+siguiente calendario de versiones comprometidas para el escenario académico:
 
 \begin{table}[h!]
     \centering
-    \caption{Calendario de liberaciones y versiones entregables del producto.}
+    \small
+    \caption{Calendario de liberaciones y versiones entregables del producto (Escenario B).}
     \label{tab:releases}
-    \begin{tabular}{llp{9.0cm}}
+    \begin{tabularx}{\textwidth}{llcX}
         \toprule
-        \textbf{Versión} & \textbf{Hito / Fase PUD} & \textbf{Alcance Operacional de la Entrega} \\
+        \textbf{Versión} & \textbf{Hito / Fase} & \textbf{Fecha} & \textbf{Alcance Operacional de la Entrega} \\
         \midrule
-        \texttt{v0.1.0-alpha} & Ronda 1 (Elaboración) & Primer incremento funcional: inicio de sesión, alta de pacientes y catálogo de pruebas. \\
+        \texttt{v0.1.0-alpha} & R01 (Elaboración) & 11/11/2026 & Primer incremento funcional: inicio de sesión, alta de pacientes y catálogo de pruebas. \\
         \midrule
-        \texttt{v0.3.0-alpha} & Ronda 3 (Elaboración) & \textbf{Línea Base de la Arquitectura consolidada:} prescripción médica, agendas de realización y visor PACS/DICOM. \\
+        \texttt{v0.3.0-alpha} & R03 (Elaboración) & 17/11/2026 & \textbf{Línea Base consolidada:} prescripción médica, agendas y visor PACS/DICOM. \\
         \midrule
-        \texttt{v0.6.0-beta} & Ronda 6 (Construcción) & Flujo asistencial central: redacción y firma digital de dictámenes e informes, citas de paciente. \\
+        \texttt{v0.6.0-beta} & R06 (Construcción) & 26/11/2026 & Flujo asistencial central: redacción y firma digital de dictámenes, citas de paciente. \\
         \midrule
-        \texttt{v0.10.0-beta} & Ronda 10 (Construcción) & Gestión de listas de espera, agendas hospitalarias, salas de exploración y ciclo censal. \\
+        \texttt{v0.10.0-beta} & R10 (Construcción) & 09/12/2026 & Listas de espera, agendas hospitalarias, salas de exploración y ciclo censal. \\
         \midrule
-        \texttt{v0.15.0-rc} & Ronda 15 (Construcción) & Capacidad operacional completa (\textit{Release Candidate}): telemetría, seguridad, auditorías y encuestas. \\
+        \texttt{v0.15.0-rc} & R15 (Construcción) & 08/01/2027 & Capacidad operacional completa (\textit{Release Candidate}): fin de los 45 CUs (Día 34). \\
         \midrule
-        \texttt{v1.0.0} & Iteración N (Transición) & \textbf{Producto Final de Producción:} sistema completamente integrado, probado, empaquetado multimódulo Maven y manuales. \\
+        \texttt{v1.0.0} & ItN (Transición) & 13/01/2027 & \textbf{Producto Final de Producción:} sistema integrado, empaquetado y manuales (Días 35--36). \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
+
+\newpage
+% =========================================================================
+% SECCIÓN 6: PLAN DE GESTIÓN DE CONFIGURACIÓN DEL SOFTWARE (IEEE 828)
+% =========================================================================
+\section{Plan de Gestión de Configuración del Software (IEEE 828)}
+\label{sec:scm}
+
+\subsection{Introducción}
+
+\subsubsection{Propósito del Plan}
+El propósito de este Plan de Gestión de Configuración (\textit{Software Configuration Management}, SCM)
+es \textbf{gestionar y controlar} los elementos y configuraciones del proyecto y \textbf{asegurar la integridad} frente a los
+cambios que surjan durante el ciclo de vida.
+
+Además, este plan pretende evitar conflictos derivados del trabajo simultáneo de los integrantes del equipo,
+asegurar la coherencia entre el código fuente y su documentación asociada y permitir la reconstrucción de
+versiones anteriores del sistema cuando sea necesario.
+
+Para alcanzar estos objetivos, se establecen procedimientos para las cuatro actividades básicas de la gestión
+de la configuración: la gestión de cambios, la gestión de versiones, la construcción del sistema y la gestión
+de las entregas.
+
+\subsubsection{Alcance del Plan}
+Este plan se aplicará durante todo el ciclo de vida del proyecto, desde las primeras actividades de análisis
+y diseño hasta la implementación, pruebas y entrega del producto software.
+
+El plan es de obligado cumplimiento para todos los integrantes del equipo, quienes deberán respetar
+estrictamente los procedimientos establecidos.
+
+\subsubsection{Relación con la Organización y Otros Proyectos}
+El plan se desarrolla en el marco de la asignatura \textit{Ingeniería del Software II} del Grado en Ingeniería
+Informática (Escuela Superior de Informática, UCLM), durante el curso académico 2026/2027.
+
+El proyecto consiste en desarrollar un sistema integral de gestión de pruebas radiológicas e imagen médica
+para el Servicio de Radiodiagnóstico e Imagen Médica del SESCAM. Los requisitos de este sistema se encuentran
+detallados y versionados en la sección dedicada a ello del repositorio del proyecto en GitHub.
+
+\subsubsection{Términos Clave}
+A continuación, se definen los principales términos empleados en este documento:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Elemento de configuración (\textit{SCI}):} Agregación de productos de trabajo que son designados para ser integrados en el control de configuración y son tratados como unas entidades simples en los procesos asociados.
+    \item \textbf{Gestión de configuración (CM):} Conjunto de actividades técnicas y organizativas destinadas a la identificación y control de la configuración, gestión del estado de los cambios y auditoría.
+    \item \textbf{Versión:} Publicación o republicación de un elemento de configuración software, asociado con una compilación completa o recompilación del elemento de configuración.
+    \item \textbf{Línea base (\textit{baseline}):} Especificación o producto que ha sido formalmente revisado y sobre el que se ha alcanzado un acuerdo, y que por tanto sirve de base para futuros desarrollos. Además, solo puede ser cambiado usando procedimientos formales de cambios.
+    \item \textbf{Rama (\textit{branch}):} Línea de desarrollo independiente que permite trabajar sobre una parte del proyecto sin modificar directamente otras líneas de trabajo.
+    \item \textbf{Construcción (\textit{build}):} Versión operativa del sistema o de un componente que incorpora un subconjunto específico de las capacidades que la versión final deberá tener.
+    \item \textbf{Entrega (\textit{release}):} Versión del sistema que ha sido preparada, verificada y aprobada para su distribución o presentación.
+    \item \textbf{Pull Request (PR):} Solicitud de integración de los cambios realizados en una rama hacia otra rama del repositorio, que permite revisar y aprobar las modificaciones antes de incorporarlas.
+    \item \textbf{Semantic Versioning (SemVer 2.0):} Esquema de numeración de versiones basado en tres números: \texttt{MAJOR.MINOR.PATCH}.
+\end{itemize}
+
+\subsubsection{Referencias}
+Para la elaboración de este plan se han utilizado las siguientes referencias:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item IEEE Std 828-2012: \textit{IEEE Standard for Configuration Management in Systems and Software Engineering}.
+    \item Enunciado del Proyecto de Curso para el curso 2026/2027.
+    \item Apuntes de la asignatura \textit{Ingeniería del Software II} (ESI Ciudad Real, UCLM).
+    \item Documentación oficial de Git y GitHub.
+    \item Documentación oficial de Apache Maven.
+\end{itemize}
+
+\subsection{Criterios para la Identificación de Elementos de Configuración (SCI)}
+Se considerará elemento de configuración cualquier componente y artefacto que contribuya al desarrollo del sistema.
+Los elementos identificados son los siguientes:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item Especificación de requisitos funcionales y no funcionales.
+    \item Artefactos UML generados (diagramas de casos de uso, de clases, secuencia, paquetes).
+    \item Decisiones de diseño y arquitectura (\texttt{DECISIONS.md}).
+    \item Clases, paquetes, módulos y demás archivos que constituyan la implementación del sistema.
+    \item Casos de prueba y pruebas unitarias (JUnit).
+    \item Archivo maestro \texttt{pom.xml} y demás archivos necesarios para compilar y empaquetar la aplicación.
+    \item Documentos del proyecto, actas de reunión y memorias técnicas.
+    \item Versiones ejecutables del sistema.
+\end{itemize}
+
+Cada elemento de configuración deberá estar almacenado en el repositorio del proyecto. En la Tabla~\ref{tab:sci} se sintetiza la categorización formal de estos elementos:
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Identificación y clasificación de Elementos de Configuración (SCI).}
+    \label{tab:sci}
+    \begin{tabularx}{\textwidth}{llp{4.5cm}X}
+        \toprule
+        \textbf{Código SCI} & \textbf{Categoría} & \textbf{Artefacto / Elemento} & \textbf{Ubicación / Repositorio} \\
+        \midrule
+        \texttt{SCI-REQ} & Requisitos & Catálogo de RF/RNF y Casos de Uso & Repositorio GitHub / Wiki \\
+        \texttt{SCI-MOD} & Modelado UML & Diagramas conceptuales y de clases & Directorio \texttt{diagramas/}, \texttt{img/} \\
+        \texttt{SCI-DEC} & Arquitectura & Registro de decisiones técnicas & Documento \texttt{DECISIONS.md} \\
+        \texttt{SCI-SRC} & Código Fuente & Clases Java y módulos del sistema & Módulos Maven (\texttt{src/main/java}) \\
+        \texttt{SCI-TST} & Pruebas & Casos de prueba y suites JUnit & Directorio de test (\texttt{src/test/java}) \\
+        \texttt{SCI-BLD} & Construcción & Descriptor Maven y dependencias & Archivo \texttt{pom.xml} (multimódulo) \\
+        \texttt{SCI-DOC} & Documentación & Actas y memorias de teoría/práctica & Directorio \texttt{documents/}, \texttt{wiki/} \\
+        \texttt{SCI-REL} & Entregables & Paquetes ejecutables y releases & Etiquetas (\textit{tags}) Git en GitHub \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Limitaciones y Suposiciones que Afectan al Plan}
+La aplicación de este plan estará condicionada por las siguientes limitaciones y suposiciones:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Jornada laboral limitada:} El proyecto se desarrolla en una asignatura, por lo que el tiempo que se le puede dedicar al proyecto es limitado.
+    \item \textbf{Recursos limitados:} Como se ha mencionado antes, es un proyecto de una asignatura, por lo que los recursos computacionales de los que disponemos también son limitados.
+    \item \textbf{Recursos humanos:} Se disponen de 7 integrantes en el equipo.
+    \item \textbf{Repositorio común:} El código y los documentos se almacenarán en un repositorio compartido en GitHub.
+    \item \textbf{Construcción del sistema:} Se utilizará Maven como herramienta de construcción del proyecto.
+    \item \textbf{Trabajo simultáneo:} Varios integrantes podrán trabajar simultáneamente sobre distintos componentes. Para reducir conflictos se utilizarán ramas independientes de trabajo.
+\end{itemize}
+
+\subsection{Responsabilidades y Autoridades del Plan}
+La aplicación del plan requiere establecer quién puede proponer cambios, quién debe revisarlos y quién tiene autoridad para aprobarlos.
+Se establecen los siguientes roles:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Coordinador del proyecto:} Supervisa el desarrollo general del proyecto y garantiza que las actividades de gestión de configuración se realicen de acuerdo con este plan.
+    \item \textbf{Autoridad de gestión de configuración:} Supervisa la aplicación del Plan de CM y controla que se utilicen correctamente las ramas, versiones y procedimientos de integración.
+    \item \textbf{Revisores de cambios:} Examinan las modificaciones propuestas mediante \textit{Pull Requests}, comprobando su corrección, coherencia e impacto sobre el resto del sistema.
+    \item \textbf{Consejo de Control de Configuración (CCB):} Grupo de personas encargadas de evaluar y aprobar o rechazar los cambios propuestos a los elementos de configuración, y de asegurar la implementación de dichos cambios.
+\end{itemize}
+
+En la Tabla~\ref{tab:roles-cm} se recoge la asignación formal de roles a los integrantes del equipo:
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Asignación de roles y autoridades de Gestión de Configuración.}
+    \label{tab:roles-cm}
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{Rol en el Plan de CM} & \textbf{Responsable Asignado} \\
+        \midrule
+        Coordinación del proyecto & Gabriel Martín García-Aranda \\
+        \midrule
+        Autoridad de gestión de configuración & Pedro Molero Arenas y Javier Prieto Jaime \\
+        \midrule
+        Revisores de cambios & Todos los integrantes del equipo \\
+        \midrule
+        Consejo de Control de Configuración (CCB) & Todos los integrantes del equipo \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La incorporación de cambios en los componentes se realizará mediante \textit{Pull Requests} y al menos uno de los revisores de cambios deberá revisar y aceptar los cambios antes de que se puedan incorporar al proyecto de forma definitiva.
+
+\subsection{Organización Modular del Proyecto}
+Para facilitar el desarrollo paralelo y la gestión de configuración, se distinguen los siguientes módulos funcionales (véase la Tabla~\ref{tab:modulos-cm}):
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Organización modular del sistema y tareas asociadas.}
+    \label{tab:modulos-cm}
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{Módulo} & \textbf{Tareas y Alcance} \\
+        \midrule
+        Módulo Común & Autenticación, gestión de perfiles, recuperación de credenciales y privacidad (RGPD). \\
+        \midrule
+        Módulo Paciente & Gestión de citas, consultas de historial, incidencias y notificaciones. \\
+        \midrule
+        Módulo Médico & Solicitud de pruebas, consultar agendas diagnósticas y redacción de informes clínicos. \\
+        \midrule
+        Módulo de Personal Administrativo & Altas, bajas y modificaciones de pacientes, asignación, cancelación y reprogramación de citas y gestión de agendas. \\
+        \midrule
+        Módulo de Administrador del Sistema & Gestión de roles y permisos (RBAC), gestionar estadísticas y gestionar parámetros del sistema. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Responsabilidades de Gestión de Configuración (Las Cuatro Actividades)}
+En este apartado se articulan las cuatro actividades básicas que debe cumplir el plan de gestión de la configuración:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Gestión del cambio:} Toda modificación deberá quedar registrada teniendo así un seguimiento de las peticiones de cambios de forma que se deberá ver el efecto de realizar ese cambio y decidir si debe implementarse.
+    \item \textbf{Gestión de versiones:} Los diferentes componentes deben estar correctamente versionados para tener así un seguimiento de las diferentes versiones y garantizar que los cambios hechos por diferentes desarrolladores a los componentes no interfieran entre sí.
+    \item \textbf{Construcción del sistema:} La construcción del sistema se realizará utilizando Maven. El responsable de cada construcción deberá comprobar que el proceso finaliza correctamente.
+    \item \textbf{Gestión de liberaciones:} Las entregas deben encontrarse identificadas mediante una versión. Antes de realizar una entrega se deberá comprobar que los cambios han sido integrados y que ha pasado todas las pruebas que se tenían preparadas.
+\end{itemize}
+
+\subsection{Políticas Aplicables, Directivas y Procedimientos}
+En este apartado se establecen las políticas y procedimientos que se utilizarán para controlar los cambios, las versiones, las construcciones y las entregas del sistema.
+
+\subsubsection{Gestión de Cambios}
+Las solicitudes de cambio y el desarrollo de los casos de uso se gestionan mediante una estructura jerárquica de \textbf{\textit{Issues}} en GitHub, conforme a las directrices metodológicas del proyecto:
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{\textit{Issue} Padre (Caso de Uso):} Se genera a partir de la plantilla formal
+          (\nolinkurl{.github/ISSUE_TEMPLATE/caso-de-uso.md}) para cada caso de uso (p.~ej., \texttt{CU-COM-01}).
+          Enlaza al acta de reunión, centraliza los contratos DTO/REST, modelos y la imputación horaria acumulada.
+    \item \textbf{Sub-issues por Módulo / Aplicación:} Cada Caso de Uso se desglosa en subtareas técnicas
+          independientes asignadas a los desarrolladores según los componentes arquitectónicos afectados:
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item \texttt{Sub-issue Servidor:} Lógica de negocio, servicios del backend en Java, API REST y persistencia.
+        \item \texttt{Sub-issue Cliente Desktop:} Interfaz de usuario para estaciones de trabajo clínicas hospitalarias.
+        \item \texttt{Sub-issue Cliente Web:} Interfaz de usuario web accesible y con diseño \textit{responsive} para navegadores de escritorio y dispositivos móviles (Android e iOS).
+    \end{itemize}
+\end{itemize}
+
+Cada sub-issue se implementa en una rama técnica independiente y, cuando se ha completado, se tramita mediante un \textbf{\textit{Pull Request}} con la cláusula \texttt{Closes \#SubIssueID}. Como regla estricta de control de calidad, \textbf{ningún desarrollador puede aprobar su propio Pull Request}, requiriendo obligatoriamente la revisión y aceptación de al menos otro compañero del Consejo de Control de Configuración (CCB). El \textit{Issue} padre solo se cierra formalmente cuando todos sus sub-issues asociados han sido integrados satisfactoriamente en \texttt{develop}.
+
+El ciclo de vida de un cambio sigue de forma determinista las siguientes etapas:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item \textbf{Registro:} Se crea el \textit{Issue} padre del CU y se desglosan sus sub-issues por aplicación.
+    \item \textbf{Evaluación y Triaje:} La Autoridad de CM y el CCB evalúan la viabilidad, prioridad y dependencias.
+    \item \textbf{Asignación e Implementación:} Se asignan los sub-issues a los miembros del sub-equipo, que abren sus respectivas ramas \texttt{feature/*}.
+    \item \textbf{Verificación Local:} El desarrollador completa la codificación y ejecuta las pruebas unitarias.
+    \item \textbf{Solicitud de Fusión (PR):} Se abre el \textit{Pull Request} hacia \texttt{develop}, desencadenando el workflow de CI.
+    \item \textbf{Revisión por Pares:} Un revisor del CCB (distinto del autor) inspecciona el código y valida la \textit{Definition of Done}.
+    \item \textbf{Integración y Cierre:} Se fusiona en \texttt{develop}, se cierran los sub-issues y, tras completar todos los módulos, se cierra el \textit{Issue} padre.
+\end{enumerate}
+
+\subsubsection{Gestión de Versiones y Ramificación (Git Flow)}
+Se utilizará Git y GitHub como plataforma para almacenar y gestionar el código. Además, se hará uso de \textbf{Git Flow} para el proceso de ramificación identificando las siguientes ramas:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item La rama \textbf{\texttt{main}} contendrá código probado y listo para producción, por lo que estará prohibido realizar \textit{commits} directos sobre ella. Cualquier modificación deberá incorporarse mediante un \textit{Pull Request} procedente de una rama autorizada.
+    \item La rama \textbf{\texttt{develop}} será la rama principal de integración del desarrollo; a partir de ella nacen las ramas de características y es la receptora final tras el cierre de cada ciclo.
+    \item Las ramas \textbf{\texttt{feature/*}} se utilizarán para desarrollar las tareas técnicas asociadas a los sub-issues de cada caso de uso, siguiendo la convención unificada:
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item \texttt{feature/CUxx-servidor}
+        \item \texttt{feature/CUxx-cliente-desktop}
+        \item \texttt{feature/CUxx-cliente-web}
+    \end{itemize}
+    Nunca interactúan directamente con \texttt{main}; se crearán a partir de \texttt{develop} y, una vez finalizado el trabajo, se integrarán nuevamente en \texttt{develop} mediante su correspondiente \textit{Pull Request}.
+    \item Las ramas \textbf{\texttt{release/*}} se crearán a partir de \texttt{develop} cuando se considere que existe un conjunto de funcionalidades suficientemente completo para preparar una nueva versión (en concordancia con las rondas establecidas). En esta rama no se admiten nuevas funcionalidades, es solo para estabilización, pruebas finales, documentación y cambio de versión. Una vez aprobada la versión, se integrarán los cambios en \texttt{main} y se actualizará también \texttt{develop} para mantener ambas ramas sincronizadas.
+    \item Las ramas \textbf{\texttt{hotfix/*}} se utilizarán para solucionar errores críticos detectados en producción. Se crearán a partir de \texttt{main} y, una vez solucionado y revisado el problema, los cambios se integrarán tanto en \texttt{main} como en \texttt{develop}.
+\end{itemize}
+
+Se utilizará el \textbf{Semantic Versioning (SemVer 2.0)} para etiquetar las diferentes versiones. Su formato es \texttt{Major.Minor.Patch}:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Major:} Se incrementa cuando se introduzcan cambios que no son compatibles con la versión anterior.
+    \item \textbf{Minor:} Se incrementa cuando se añadan funcionalidades compatibles con la versión anterior (marcando los hitos de entrega de cada fase).
+    \item \textbf{Patch:} Se incrementa cuando se realicen correcciones de errores compatibles con la versión anterior.
+\end{itemize}
+
+\subsubsection{Construcción del Sistema e Integración Continua (Apache Maven y GitHub Actions)}
+Para la construcción del proyecto se emplea la herramienta \textbf{Apache Maven}. En el archivo \texttt{pom.xml} se definirán las dependencias, la configuración de construcción y los parámetros necesarios para generar el producto. Además, las pruebas que se realicen se podrán pasar utilizando los comandos que proporciona esta herramienta (\texttt{mvn clean test}).
+
+Las construcciones deberán realizarse estrictamente a partir de lo que hay en el repositorio. Si una construcción falla, se registrará el problema y se asignará su resolución al responsable correspondiente. No se considerará aprobada una construcción que no pueda generarse correctamente.
+
+Asimismo, la construcción se automatiza mediante un flujo de trabajo de Integración Continua (\textit{Continuous Integration}, CI) en GitHub Actions (\nolinkurl{.github/workflows/maven.yml}). Cada vez que se realiza un \textit{push} o se abre un \textit{Pull Request} hacia \texttt{develop} o \texttt{main}, el servidor de CI ejecuta automáticamente un entorno limpio con compilación y ejecución de la suite completa de pruebas unitarias. Si alguna prueba falla o el proyecto no compila, la integración se bloquea de forma estricta.
+
+\subsubsection{Gestión de Liberaciones (\textit{Releases}) y Taxonomía de Líneas Base}
+Las entregas se realizarán a partir de versiones que hayan superado las revisiones y comprobaciones previstas.
+Cada entrega deberá quedar identificada mediante su número de versión, fecha, cambios principales y elementos que la componen. De esta forma, será posible conocer qué versión del sistema se ha entregado en cada momento.
+
+A lo largo del ciclo de vida del proyecto se formalizan cuatro tipos canónicos de \textbf{Líneas Base (\textit{Baselines})}:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Línea Base Funcional (FBL - \textit{Functional Baseline}):} Establecida al término de la Fase de Inicio (Iteración 0), congela el catálogo de 45 requisitos funcionales y casos de uso aprobados en el Acta~01.
+    \item \textbf{Línea Base de la Arquitectura (ABL - \textit{Architectural Baseline}):} Consolidada al cierre de la Ronda 3 / Fase de Elaboración (\texttt{v0.3.0-alpha}, 17/11/2026), mitigando los riesgos críticos de persistencia, seguridad RBAC, transaccionalidad y visor DICOM.
+    \item \textbf{Líneas Base de Desarrollo (DBL - \textit{Development Baselines}):} Incrementos ejecutables intermedios durante la Fase de Construcción (\texttt{v0.6.0-beta} y \texttt{v0.10.0-beta}).
+    \item \textbf{Línea Base del Producto (PBL - \textit{Product Baseline}):} Versión definitiva congelada y aceptada en la Fase de Transición (\texttt{v1.0.0}, 13/01/2027) para su puesta en producción.
+\end{itemize}
+
+\subsection{Contabilidad del Estado de la Configuración (CSA)}
+La Contabilidad del Estado de la Configuración (\textit{Configuration Status Accounting}, CSA) tiene como finalidad registrar e informar sobre el estado de los Elementos de Configuración y las solicitudes de cambio a lo largo del ciclo de vida. Para ello se articulan los siguientes mecanismos:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Trazabilidad bidireccional automática:} Cada confirmación (\textit{commit}) se referencia al sub-issue técnico correspondiente y cada \textit{Pull Request} incluye la directiva de cierre (\texttt{Closes \#SubIssueID}), garantizando la trazabilidad entre el requisito clínico, el cambio de código en cada aplicación y el \textit{Issue} padre del Caso de Uso.
+    \item \textbf{Tableros de estado (\textit{GitHub Projects}):} Se utiliza un tablero visual sincronizado con los \textit{Milestones} del proyecto, clasificando los casos de uso y tareas en tres columnas de estado operativo: \textit{Todo}, \textit{In Progress} y \textit{Done}.
+    \item \textbf{Registro inmutable de auditoría:} GitHub mantiene de forma permanente el historial completo de cambios, fusiones, revisiones de pares y resultados del pipeline de CI, permitiendo reconstruir en cualquier momento el estado de la configuración en una fecha pasada.
+\end{itemize}
+
+\subsection{Auditorías y Revisiones de la Configuración (FCA y PCA)}
+Conforme a las directrices del estándar IEEE 828, antes de promover una versión a una línea base o liberar una entrega se ejecutan dos auditorías formales:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Auditoría Funcional de la Configuración (FCA - \textit{Functional Configuration Audit}):} Comprueba formalmente que el software desarrollado satisface los requisitos funcionales y no funcionales especificados. Se verifica mediante la superación del 100\% de las pruebas unitarias y de integración en el pipeline de CI, complementada con la revisión manual del revisor del PR.
+    \item \textbf{Auditoría Física de la Configuración (PCA - \textit{Physical Configuration Audit}):} Comprueba que todos los artefactos de la entrega están completos, íntegros y correctamente catalogados. Verifica que el código corresponde exactamente a la etiqueta (\textit{tag}) Git, que el descriptor \texttt{pom.xml} indica la versión SemVer exacta, que la documentación técnica está actualizada y que los paquetes ejecutables pueden generarse limpiamente.
+\end{itemize}
+
+\subsection{Actividades Planificadas, Agenda y Recursos}
+
+\subsubsection{Agendas del CM}
+Seguiremos la planificación detallada anteriormente basada en el Proceso Unificado de Desarrollo (PUD), respetando la agenda de 15 rondas concurrentes y las fechas comprometidas de liberación de versiones recogidas en la Sección~\ref{sec:cronograma} (Tabla~\ref{tab:releases}).
+
+\subsubsection{Recursos del CM}
+Los recursos disponibles para realizar la gestión de la configuración son:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Git y GitHub:} Para el control de versiones, almacenamiento del proyecto en un repositorio remoto, gestión de ramas y gestión de cambios mediante \textit{Pull Requests} e \textit{Issues}.
+    \item \textbf{Apache Maven:} Para la gestión de dependencias, construcción determinista del sistema y ejecución de pruebas automatizadas.
+    \item \textbf{Entorno de desarrollo (Visual Studio Code):} Para la edición, depuración del código, soporte de control de versiones y herramientas de documentación.
+\end{itemize}
+
+\subsection{Mantenimiento del Plan de CM}
+El plan se mantendrá actualizado durante todo el ciclo de vida del proyecto para asegurar la integridad del sistema, de forma que se controlan todos los cambios que se han hecho.
+Cualquier modificación del propio plan deberá registrarse y revisarse antes de su aprobación por el Consejo de Control de Configuración.
+
+\newpage
+% =========================================================================
+% SECCIÓN 7: PLAN DE GESTIÓN Y GARANTÍA DE LA CALIDAD DEL SOFTWARE (SQA · ISO/IEC 25010)
+% =========================================================================
+\section{Plan de Gestión y Garantía de la Calidad del Software (SQA · ISO/IEC 25010)}
+\label{sec:sqa}
+
+\subsection{Introducción y Objetivos del Plan SQA}
+
+\subsubsection{Propósito y Justificación}
+El presente Plan de Garantía y Gestión de la Calidad del Software (\textit{Software Quality Assurance}, SQA) tiene como finalidad establecer las directrices, procesos, métricas y criterios de aceptación objetivos que garanticen que el sistema de información radiológica del SESCAM cumpla con los estándares de calidad requeridos para un entorno clínico crítico.
+
+De acuerdo con los estándares internacionales (IEEE 730 e ISO/IEC 25010) y los fundamentos de la asignatura, el plan articula una distinción conceptual y operativa fundamental entre dos dimensiones complementarias:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Aseguramiento de la Calidad (\textit{Quality Assurance}, QA):} Conjunto de actividades planificadas y sistemáticas aplicadas sobre los \textbf{procesos de desarrollo} para proporcionar la confianza adecuada de que el producto final satisfará las expectativas de calidad. Su enfoque es eminentemente preventivo, asegurando el estricto cumplimiento de la metodología PUD, el ciclo disciplinar RADIT, la política de ramas de Git Flow y las revisiones de pares antes de la integración del código.
+    \item \textbf{Control de la Calidad (\textit{Quality Control}, QC):} Conjunto de técnicas y actividades operacionales aplicadas sobre los \textbf{productos de trabajo intermedios y finales} (modelos de análisis BCE, contratos DTO, código fuente compilable y ejecutables). Su enfoque es de evaluación y detección de defectos, materializándose en la ejecución de baterías de pruebas automatizadas, inspecciones estáticas y verificación de criterios de aceptación formalmente definidos.
+\end{itemize}
+
+\subsubsection{Estructura Organizativa y Responsabilidades de Calidad}
+Para asegurar la objetividad y el rigor en las actividades de evaluación, las responsabilidades de calidad se distribuyen entre los integrantes del Grupo 3C2.05 (véase la Tabla~\ref{tab:roles-sqa}):
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Asignación de roles y responsabilidades en el Plan de Calidad (SQA).}
+    \label{tab:roles-sqa}
+    \begin{tabularx}{\textwidth}{lXp{4.2cm}}
+        \toprule
+        \textbf{Rol SQA} & \textbf{Responsabilidades Principales} & \textbf{Asignado a} \\
+        \midrule
+        Responsable de SQA (\textit{QA Lead}) & Supervisión del cumplimiento del plan de calidad, monitorización de métricas en los informes de cobertura y validación de las puertas de calidad (\textit{Quality Gates}) del pipeline de CI. & Miguel Ángel León Mata y Rubén León Castellanos \\
+        \midrule
+        Revisores de Calidad por Pares & Inspección estática del código, verificación del cumplimiento de estándares de diseño (MVC/BCE), contratos DTO y aprobación formal obligatoria de los \textit{Pull Requests}. & Todos los miembros del equipo (revisión cruzada) \\
+        \midrule
+        Ingenieros de Verificación (QC) & Diseño, implementación y ejecución de la suite de pruebas unitarias y de integración en cada módulo (\texttt{servidor/}, \texttt{cliente-desktop/}, \texttt{cliente-web/}). & Desarrolladores asignados a cada sub-issue \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Modelo de Calidad del Producto Software (ISO/IEC 25010)}
+Para estructurar la evaluación de la calidad del sistema radiológico se adopta el modelo de calidad del producto software definido en la norma internacional \textbf{ISO/IEC 25010} (evolución de la ISO/IEC 9126). Este estándar organiza la calidad en ocho características fundamentales: \textit{Adecuación Funcional}, \textit{Eficiencia del Desempeño}, \textit{Compatibilidad}, \textit{Usabilidad}, \textit{Fiabilidad}, \textit{Seguridad}, \textit{Mantenibilidad} y \textit{Portabilidad}.
+
+En consonancia con la decisión formal \textbf{\texttt{[DEC-08]}} (adoptada por el equipo en el Acta~03 y ratificada en la decisión arquitectural \texttt{D-008}), el proyecto acota sus esfuerzos de aseguramiento intensivo sobre tres características cardinales y sus subcaracterísticas críticas asociadas, respondiendo a la naturaleza de los sistemas de radiodiagnóstico e imagen médica:
+
+\subsubsection{Usabilidad: Estética de la Interfaz de Usuario (\textit{User Interface Aesthetics})}
+La subcaracterística de \textbf{Estética de la interfaz de usuario} evalúa en qué medida la interfaz gráfica resulta agradable, clara y ergonómicamente satisfactoria para el usuario en su contexto de operación diaria.
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Justificación en el dominio clínico:} El personal sanitario (médicos radiólogos, técnicos de radiodiagnóstico y personal de admisión) trabaja durante jornadas prolongadas con alta exigencia visual y de precisión diagnóstica. Una interfaz sobrecargada, con contrastes deficientes o desorganizada incrementa la fatiga cognitiva y el riesgo de error humano en la interpretación o citación de pruebas.
+    \item \textbf{Criterios de implantación en el proyecto:}
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item \textit{Cliente de Escritorio} (\texttt{cliente-desktop/}): Disposición ergonómica orientada a estaciones de trabajo hospitalarias con pantallas de alta resolución médica, paletas de colores oscuras/neutras que favorecen el contraste de imágenes radiológicas y consistencia tipográfica en todos los paneles.
+        \item \textit{Cliente Web} (\texttt{cliente-web/}): Diseño completamente responsivo (\textit{responsive design}) que asegura una visualización limpia, adaptativa y sin desbordamientos horizontales tanto en navegadores web de sobremesa como en pantallas táctiles de dispositivos móviles (smartphones y tablets Android e iOS), manteniendo una jerarquía visual clara y espaciados homogéneos.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Eficiencia del Desempeño: Utilización de Recursos (\textit{Resource Utilization})}
+La subcaracterística de \textbf{Utilización de recursos} evalúa en qué medida las cantidades y tipos de recursos utilizados por el software (CPU, memoria principal, almacenamiento y ancho de banda de red) cumplen con los límites establecidos cuando el sistema ejecuta sus funciones operacionales.
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Justificación en el dominio clínico:} Los estudios radiológicos (TAC multicorte, Resonancias Magnéticas de alta definición y series de radiografía digital) generan volúmenes masivos de datos (estudios de cientos de megabytes o varios gigabytes transferidos en formato DICOM). Una gestión ineficiente de la memoria heap de la JVM o del consumo de red bloquearía los puestos de trabajo clínicos o saturaría la intranet hospitalaria.
+    \item \textbf{Criterios de implantación en el proyecto:}
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item Consumo controlado de memoria en el servidor backend en Java mediante paginación estricta de consultas diagnósticas y censales.
+        \item Mecanismos de transferencia eficiente y carga bajo demanda (\textit{lazy loading} / \textit{streaming}) de series de cortes radiológicos en el visor DICOM integrado en el cliente web/escritorio, evitando la retención innecesaria de objetos en el recolector de basura (\textit{Garbage Collector}).
+        \item Uso de representaciones compactas DTO para eliminar transferencias redundantes de entidades persistentes.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Seguridad: Autenticidad (\textit{Authenticity}) y Confidencialidad (\textit{Confidentiality})}
+El dominio sanitario procesa información de categoría especial sujeta a las más estrictas exigencias legales (Reglamento General de Protección de Datos --- RGPD y Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales). Por ello, se articulan dos subcaracterísticas de seguridad indisolubles:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Autenticidad (\textit{Authenticity}):} Capacidad de demostrar fehacientemente que la identidad de un sujeto o recurso es exactamente la que declara ser.
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item \textit{Implantación:} Se implementa mediante autenticación local segura en base de datos (conforme a la decisión de alcance \texttt{D-006}) y la emisión de credenciales de sesión basadas en tokens criptográficos \textbf{JWT (\textit{JSON Web Token})} firmados digitalmente mediante algoritmos seguros (HMAC-SHA256). Toda petición hacia los controladores REST del servidor debe portar una cabecera de autorización válida e inmutable que acredite la identidad del usuario emisor.
+    \end{itemize}
+    \item \textbf{Confidencialidad (\textit{Confidentiality}):} Capacidad de garantizar que los datos médicos, personales e informes clínicos solo sean accesibles por los usuarios que dispongan de la debida autorización y privilegios.
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item \textit{Implantación:} Se articula mediante una doble barrera:
+        \begin{enumerate}[noitemsep,topsep=1pt]
+            \item \textit{Control de Acceso Basado en Roles (RBAC):} Segmentación estricta en el backend mediante filtros de seguridad que validan a nivel de método los permisos asignados a cada uno de los cuatro perfiles del sistema (\textit{Paciente}, \textit{Médico}, \textit{Personal de Admisión} y \textit{Administrador}).
+            \item \textit{Cifrado en Tránsito y Reposo:} Canal de comunicación cifrado de extremo a extremo mediante el protocolo TLS 1.3 (HTTPS) para el tráfico entre clientes y servidor, y almacenamiento seguro de credenciales con algoritmos de hashing robustos con sal (BCrypt).
+        \end{enumerate}
+    \end{itemize}
+\end{itemize}
+
+\clearpage
+\subsection{Métricas de Calidad y Criterios Cuantitativos de Aceptación}
+Para evitar evaluaciones subjetivas, el plan SQA define un marco de medición cuantitativo con métricas formales, escalas, métodos de cálculo y umbrales mínimos de aceptación obligatorios (véase la Tabla~\ref{tab:metricas-sqa}):
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Catálogo formal de métricas de calidad del producto software (ISO/IEC 25010).}
+    \label{tab:metricas-sqa}
+    \begin{tabularx}{\textwidth}{p{2.2cm}p{2.4cm}Xcp{2.6cm}}
+        \toprule
+        \textbf{Subcaract.} & \textbf{Métrica} & \textbf{Definición y Método de Cálculo} & \textbf{Umbral} & \textbf{Herramienta} \\
+        \midrule
+        Estética & Responsive ($I_{\text{resp}}$) & Ratio de vistas de usuario sin desbordamiento horizontal en resoluciones móviles ($360\text{px}$ a $1920\text{px}$): $I_{\text{resp}} = \frac{V_{\text{ok}}}{V_{\text{tot}}} \times 100\%$ & $100\%$ & DevTools / Linter \\
+        \midrule
+        Estética & Consistencia ($I_{\text{est}}$) & Porcentaje de vistas conformes con la guía de estilos visuales unificada (paleta cromática, tipografía y componentes estándar): $I_{\text{est}} = \frac{V_{\text{ok}}}{V_{\text{tot}}} \times 100\%$ & $100\%$ & Peer Review (Checklist) \\
+        \midrule
+        Eficiencia & Latencia API ($T_{\text{resp}}$) & Tiempo de respuesta del servidor en endpoints de consulta de pacientes y citas bajo carga nominal de $50\text{ req/s}$. & $P_{95} \le 1{,}5\text{ s}$ & JMeter / Profiler \\
+        \midrule
+        Eficiencia & Carga DICOM ($T_{\text{DICOM}}$) & Tiempo de apertura y renderizado interactivo de una serie de cortes radiológicos en pantalla. & $< 3{,}0\text{ s}$ & DevTools / Profiler \\
+        \midrule
+        Eficiencia & Cobertura tests ($C_{\text{code}}$) & Porcentaje de líneas de código cubiertas por la suite de pruebas unitarias en servicios de negocio: $C = \frac{\text{Líneas cubiertas}}{\text{Líneas totales}} \times 100\%$ & $\ge 75\%$ & JaCoCo / Maven \\
+        \midrule
+        Autenticidad & Verificación JWT ($T_{\text{auth}}$) & Porcentaje de peticiones hacia endpoints protegidos con firma criptográfica válida: $T_{\text{auth}} = \frac{R_{\text{val}}}{R_{\text{prot}}} \times 100\%$ & $100\%$ & Tests de seguridad (JUnit) \\
+        \midrule
+        Confidencialidad & Aislamiento RBAC ($I_{\text{RBAC}}$) & Pruebas negativas que verifican respuesta HTTP 403 (Forbidden) al intentar acceder a recursos restringidos sin rol adecuado. & $100\%$ & Tests de integración (JUnit) \\
+        \midrule
+        Confidencialidad & Vulnerabilidades ($V_{\text{sec}}$) & Número de vulnerabilidades de severidad alta o crítica identificadas en las dependencias declaradas en el archivo \texttt{pom.xml}. & $0$ & Dependabot / OWASP \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Técnicas de Verificación y Validación (V\&V)}
+El plan articula una estrategia integral de Verificación (\textit{¿estamos construyendo el producto correctamente?}) y Validación (\textit{¿estamos construyendo el producto correcto?}) basada en dos pilares metodológicos:
+
+\subsubsection{Técnicas de Evaluación Estática (Sin Ejecución de Código)}
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Revisiones por Pares (\textit{Peer Reviews}):} Todo cambio de código incorporado a través de un \textit{Pull Request} hacia \texttt{develop} debe ser examinado exhaustivamente por un miembro del equipo diferente al autor. Se inspecciona la legibilidad, la separación de capas MVC, el desacoplamiento mediante DTOs y la ausencia de lógica de persistencia en los controladores. Conforme a las normas del proyecto, \textbf{la auto-aprobación está técnicamente bloqueada}.
+    \item \textbf{Listas de Verificación de la \textit{Definition of Done} (DoD):} Antes de solicitar la revisión, el desarrollador debe autoevaluar su código frente a la lista de comprobación formal definida en la \textit{Guía de Implementación de Casos de Uso} (compilación limpia, existencia de tests, ausencia de advertencias y modelos sincronizados).
+    \item \textbf{Análisis Estático de Código:} Verificación automática de convenciones de nombrado Java, formateo de código y detección temprana de patrones propensos a fallos (\textit{code smells}).
+\end{itemize}
+
+\subsubsection{Técnicas de Evaluación Dinámica (Pruebas de Software)}
+El proyecto implementa la clásica pirámide de pruebas, concentrando el mayor volumen de esfuerzo en la base automatizada para garantizar una retroalimentación rápida:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item \textbf{Pruebas Unitarias (Base de la Pirámide):} Desarrolladas con el framework \textbf{JUnit 5} y la librería de dobles de prueba \textbf{Mockito}. Verifican de forma aislada la lógica de negocio de los servicios y las entidades de dominio, aislando completamente las dependencias de base de datos o servicios externos mediante simulación (\textit{mocking}).
+    \item \textbf{Pruebas de Integración (Capa Media):} Desarrolladas mediante pruebas automatizadas de integración HTTP con \textbf{JUnit 5}. Comprueban la comunicación efectiva entre los controladores REST, los adaptadores DTO, la capa de persistencia y el motor de seguridad, validando que los flujos transaccionales y los códigos de respuesta HTTP son los esperados.
+    \item \textbf{Pruebas de Sistema y Aceptación (Cúspide de la Pirámide):} Se ejecutan al término de cada Ronda y de forma intensiva en la Fase de Transición (Iteración~N), comprobando el recorrido completo de extremo a extremo de los casos de uso desde los clientes hacia el servidor.
+\end{enumerate}
+
+\subsection{Puertas de Calidad (\textit{Quality Gates}) en Integración Continua}
+El aseguramiento de la calidad se integra de forma continua e inquebrantable mediante el flujo automatizado de GitHub Actions (\nolinkurl{.github/workflows/maven.yml} $\cdot$ decisión \texttt{D-004}).
+
+Cada vez que un desarrollador publica cambios en una rama de características (\texttt{feature/*}) o formula un \textit{Pull Request} hacia \texttt{develop}, el servidor de CI ejecuta un entorno de construcción determinista en el que se aplican tres \textbf{Puertas de Calidad (\textit{Quality Gates})}:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item \textbf{Puerta 1: Compilación Determinista:} El proyecto debe compilar limpiamente en todos sus módulos (\texttt{mvn clean compile}) sin errores ni fallos de dependencias.
+    \item \textbf{Puerta 2: Batería de Pruebas Automatizadas:} El $100\%$ de las pruebas unitarias y de integración debe ejecutarse con resultado exitoso (\texttt{mvn test}). Un solo test fallido bloquea de forma inmediata el proceso.
+    \item \textbf{Puerta 3: Umbral de Cobertura de Código:} El plugin \textit{JaCoCo} analiza el porcentaje de código ejercitado por las pruebas; si la cobertura global en la capa de servicios se sitúa por debajo del $75\%$, la compilación se marca como fallida.
+\end{enumerate}
+
+Si alguna de estas puertas no es superada, el sistema impide técnicamente la fusión del \textit{Pull Request}, protegiendo la rama \texttt{develop} contra cualquier posible regresión funcional o degradación de calidad.
+
+\subsection{Gestión de Defectos y No Conformidades}
+Cuando se detecta una desviación respecto a los requisitos o a los estándares de calidad especificados, se sigue un procedimiento riguroso de control de no conformidades:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{Registro del Defecto:} Se registra un nuevo \textit{Issue} en GitHub etiquetado con \texttt{type:bug}, especificando los pasos para reproducir el fallo, el comportamiento observado, el comportamiento esperado y el nivel de severidad asignado (\textit{Crítico}, \textit{Mayor}, \textit{Menor} o \textit{Trivial}).
+    \item \textbf{Priorización y Asignación:} El responsable de SQA evalúa el impacto y asigna el defecto al desarrollador correspondiente para su subsanación en la iteración en curso o en una rama específica (\texttt{bugfix/*} en desarrollo o \texttt{hotfix/*} en producción).
+    \item \textbf{Resolución y Prueba de Regresión:} El desarrollador corrige el fallo incorporando obligatoriamente una nueva prueba unitaria que reproduzca el problema y verifique su corrección permanente.
+    \item \textbf{Verificación y Cierre:} El defecto se valida a través del pipeline de CI y es revisado por un evaluador antes de proceder al cierre formal del \textit{Issue}.
+\end{itemize}
+
+\subsection{Impacto del Plan de Calidad en los Casos de Uso y la Planificación}
+Es preceptivo resaltar que la articulación formal del presente Plan de Calidad y la observancia de las directrices fijadas en \texttt{[DEC-08]} no introducen ninguna alteración en la planificación temporal ni en el alcance funcional del proyecto:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item \textbf{Preservación de la Regla $1:1:1$:} Las características de Usabilidad, Eficiencia y Seguridad constituyen Requisitos No Funcionales (RNF) y criterios de diseño arquitectural. Al no generar nuevos requisitos funcionales, el catálogo se mantiene exactamente en los \textbf{45 Casos de Uso} establecidos, garantizando la correspondencia biunívoca ($1\text{ RF} \iff 1\text{ CU} \iff 1\text{ Iteración}$).
+    \item \textbf{Preservación del Cronograma y Presupuesto:} En el marco del ciclo disciplinar \textbf{RADIT}, el esfuerzo asociado al diseño estético y seguro (D) y a la implementación de baterías de pruebas automatizadas (T) ya se encuentra explícitamente presupuestado dentro de las horas asignadas a cada iteración en la Sección~\ref{sec:estimacion-costes}. Las actividades de SQA y la ejecución de la \textit{Definition of Done} no añaden rondas al calendario de 15 rondas concurrentes ni modifican el presupuesto global cerrado de \textbf{14.372~\euro}.
+\end{enumerate}
 
 \newpage
 % =========================================================================

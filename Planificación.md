@@ -1,100 +1,186 @@
 # 📅 Planificación del Proyecto (PUD / RADIT)
 
-En esta página se define la planificación formal del proyecto siguiendo la metodología del **Proceso Unificado de Desarrollo (PUD)** y el ciclo disciplinar **RADIT** (*Requisitos, Análisis, Diseño, Implementación, Pruebas*).
+En esta página se define la planificación operativa, temporal y económica del proyecto siguiendo la metodología del **Proceso Unificado de Desarrollo (PUD)** y el ciclo disciplinar **RADIT** (*Requisitos, Análisis, Diseño, Implementación, Pruebas*), asistido por inteligencia artificial (**AI4SE**).
 
 ---
 
-## ⚙️ Criterios y Restricciones Metodológicas
+## ⚙️ 1. Marco Metodológico y Suposiciones Base
 
-La planificación se rige estrictamente por los principios acordados en el proyecto:
+La planificación se fundamenta en las decisiones arquitecturales y metodológicas registradas en el proyecto (véase [[Decisiones]]):
 
-1. **Regla de mapeo 1:1:1 ([[RES-08|Requisitos y casos de uso#restricciones]]):**
-   $$1\text{ Requisito Funcional (RF)} \equiv 1\text{ Caso de Uso (CU)} \equiv 1\text{ Iteración}$$
-   Cada Caso de Uso del sistema se aborda de forma íntegra en su propia iteración independiente.
-
-2. **Estructura del Equipo ([[Equipo y roles]]):**
-   El equipo está integrado por **7 personas** distribuidas en **3 sub-equipos de trabajo simultáneo**:
-   * **Sub-equipo 1 (2 personas):** Rodrigo Juanes Díaz-Carralero y Óscar Aceña Herrera.
-   * **Sub-equipo 2 (2 personas):** Miguel Ángel León Mata y Gabriel Martín García-Aranda.
+1. **Regla de Mapeo Unívoco ($1:1:1$):**
+   $$1 \text{ Requisito Funcional (RF)} \iff 1 \text{ Caso de Uso (CU)} \iff 1 \text{ Iteración}$$
+   Cada requisito funcional genera un único caso de uso que se aborda en una iteración independiente. El catálogo completo de los **45 Casos de Uso** y su trazabilidad con los requisitos puede consultarse en [[Requisitos y casos de uso]].
+2. **Estructura del Equipo y Capacidad Operativa:**
+   Equipo de **7 integrantes** organizado en **3 sub-equipos** de desarrollo concurrente (véase el detalle organizativo en [[Equipo y roles]]):
+   * **Sub-equipo 1 (2 personas):** Óscar Aceña Herrera y Rodrigo Juanes Díaz-Carralero.
+   * **Sub-equipo 2 (2 personas):** Gabriel Martín García-Aranda y Miguel Ángel León Mata.
    * **Sub-equipo 3 (3 personas):** Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime.
-
-3. **Ejecución en Rondas de Trabajo en Paralelo:**
-   Los 45 Casos de Uso se distribuyen en **15 rondas de desarrollo en paralelo**. En cada ronda, los 3 sub-equipos avanzan de forma concurrente sobre 3 iteraciones (3 CU distintos), respetando estrictamente la matriz de dependencias topológicas de dominio.
-
-4. **Fases del Proceso Unificado de Desarrollo ([[RES-07|Requisitos y casos de uso#restricciones]]):**
-   * **Fase de Inicio (Iteración 0):** Delimitación del alcance, captura de requisitos, arquitectura inicial y wiki (coste fijo 1.000 €).
-   * **Fase de Elaboración (Iteraciones 01 a 09 — Rondas 1 a 3):** Construcción de la **Línea Base de la Arquitectura**, mitigando los riesgos tecnológicos críticos (seguridad/SSO, modelo central de persistencia, concurrencia en citas y visor DICOM/PACS).
-   * **Fase de Construcción (Iteraciones 10 a 45 — Rondas 4 a 15):** Desarrollo incremental del resto de la funcionalidad clínica, portal de paciente, herramientas administrativas y extensiones.
-   * **Fase de Transición (Iteración Final N):** Pruebas finales de aceptación, empaquetado, despliegue y cierre de proyecto (coste fijo 2.000 €).
-
-5. **Criterio de Prioridad Numérica y Regla de Desempate:**
-   La columna **Prioridad** incorpora un valor numérico en escala de **1 a 10** para resolver de forma determinista la asignación de tareas:
-   * **1 – 3:** Prioridad Crítica / Muy Alta (Línea Base de la Arquitectura, cimientos de persistencia, concurrencia e integración PACS).
-   * **4 – 5:** Prioridad Alta (Flujo asistencial central, emisión de informes, firma digital y portal de citas del paciente).
-   * **6 – 7:** Prioridad Media-Alta (Gestión de agendas, listas de espera, seguimientos periódicos y mantenimiento censal).
-   * **8 – 9:** Prioridad Media-Baja (Canales de notificación, auditoría de seguridad y trazabilidad RGPD).
-   * **10:** Prioridad Baja / Opcional (Extensiones analíticas, cuadros de mando y telemetría de infraestructura).
-   > *Regla de Desempate:* En caso de igualdad de condiciones (múltiples tareas con dependencias satisfechas disponibles para ser abordadas), el sub-equipo libre seleccionará siempre aquella con el **menor valor numérico de prioridad**.
-
-6. **Desacoplamiento de Dependencias Transversales mediante Mocks (Ronda 1):**
-   Aunque `CU-COM-01` (Autenticación e Inicio de Sesión) constituye una precondición perimetral de seguridad para interactuar con la plataforma, no representa una dependencia funcional sobre el modelo de datos de `CU-ADM-01` (Alta de paciente) ni de `CU-SYS-02` (Catálogo de tipos de prueba). Para posibilitar el avance concurrente de los tres sub-equipos desde la primera ronda sin incurrir en bloqueos de personal (*waste*), el Sub-equipo 1 y el Sub-equipo 2 desarrollan sus casos de uso empleando *mocks* y tokens de prueba acordados por contrato de interfaz. La integración con el middleware de autenticación real de `CU-COM-01` (a cargo del Sub-equipo 3) se consolida al cierre de la iteración durante la disciplina de integración y pruebas en la rama principal.
+   * **Tarifa laboral empleada:** **25,00 €/hora**.
+3. **Fases Canónicas del PUD:**
+   * **Fase de Inicio (Iteración 0):** Delimitación del alcance, captura de requisitos, arquitectura inicial, estructura multimódulo Maven y wiki (aprobada en [[Acta 01]], coste fijo pactado de **1.000,00 €**).
+   * **Fase de Elaboración (Iteraciones 01 a 09 · Rondas 1 a 3):** Construcción de la **Línea Base de la Arquitectura**, mitigando riesgos técnicos y de integración mediante incrementos ejecutables (acordada en [[Acta 02]] y validada en [[Acta 04]]).
+   * **Fase de Construcción (Iteraciones 10 a 45 · Rondas 4 a 15):** Desarrollo incremental del resto de la funcionalidad clínica, portales de usuario, agendas hospitalarias y telemetría.
+   * **Fase de Transición (Iteración N):** Pruebas de aceptación, empaquetado final, manuales y despliegue del sistema (coste fijo pactado de **2.000,00 €**).
+4. **Ciclo Disciplinar RADIT y Enfoque *Spec-Driven Development*:**
+   Cada iteración recorre formalmente las cinco disciplinas de ingeniería (Requisitos, Análisis, Diseño, Implementación y Pruebas), conforme a las pautas y patrones definidos en la [[Guía de Implementación de CDU]]. Bajo el principio *Man-in-the-Loop*, los miembros del equipo mantienen el control absoluto de las especificaciones y modelos conceptuales, empleando la IA exclusivamente como acelerador operativo.
 
 ---
 
-## 📋 Tabla de Planificación y Asignación de Casos de Uso
+## 🏛️ 2. Línea Base de la Arquitectura (Fase de Elaboración)
 
-La siguiente tabla presenta los **45 Casos de Uso** ordenados rigurosamente según su secuencia de precedencia y desbloqueo técnico.
+Durante la Fase de Elaboración se ejecuta una **rebanada vertical (*vertical slice*)** de extremo a extremo cubriendo los **9 casos de uso críticos** del sistema (véase la justificación de dominio en [[Requisitos y casos de uso#casos-de-uso---línea-base-de-la-arquitectura-fase-de-elaboración]]):
 
-| Iteración &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Fase | ID CU | Prioridad |
-| :--- | :--- | :--- | :--- |
-| **Iteración 01** *(R1 · SE3)* | Elaboración | **[[CU-COM-01]]** — Iniciar sesión | 1 (Alta) |
-| **Iteración 02** *(R1 · SE1)* | Elaboración | **CU-ADM-01** — Dar de alta a paciente | 1 (Alta) |
-| **Iteración 03** *(R1 · SE2)* | Elaboración | **CU-SYS-02** — Gestionar catálogo de tipos de prueba | 1 (Alta) |
-| **Iteración 04** *(R2 · SE1)* | Elaboración | **CU-SYS-03** — Gestionar roles y permisos (RBAC) | 2 (Alta) |
-| **Iteración 05** *(R2 · SE2)* | Elaboración | **CU-ADM-10** — Buscar y consultar pacientes | 2 (Alta) |
-| **Iteración 06** *(R2 · SE3)* | Elaboración | **CU-MED-01** — Solicitar/prescribir prueba diagnóstica | 2 (Alta) |
-| **Iteración 07** *(R3 · SE1)* | Elaboración | **CU-ADM-04** — Asignar cita diagnóstica | 3 (Alta) |
-| **Iteración 08** *(R3 · SE2)* | Elaboración | **CU-MED-05** — Registrar realización de prueba e incidencias | 3 (Alta) |
-| **Iteración 09** *(R3 · SE3)* | Elaboración | **CU-MED-07** — Consultar informes e imágenes DICOM (PACS) | 3 (Alta) |
-| **Iteración 10** *(R4 · SE1)* | Construcción | **CU-MED-06** — Redactar y emitir informe diagnóstico | 4 (Alta) |
-| **Iteración 11** *(R4 · SE2)* | Construcción | **CU-ADM-05** — Reprogramar cita diagnóstica | 4 (Alta) |
-| **Iteración 12** *(R4 · SE3)* | Construcción | **CU-PAC-01** — Consultar citas programadas | 4 (Alta) |
-| **Iteración 13** *(R5 · SE2)* | Construcción | **CU-MED-11** — Firmar digitalmente informe médico | 4 (Alta) |
-| **Iteración 14** *(R5 · SE1)* | Construcción | **CU-ADM-06** — Cancelar cita diagnóstica | 4 (Alta) |
-| **Iteración 15** *(R5 · SE3)* | Construcción | **CU-PAC-02** — Gestionar cita programada desde App | 4 (Alta) |
-| **Iteración 16** *(R6 · SE1)* | Construcción | **CU-PAC-04** — Consultar historial de pruebas e informes | 5 (Alta) |
-| **Iteración 17** *(R6 · SE2)* | Construcción | **CU-MED-09** — Modificar o cancelar prescripción pendiente | 5 (Media) |
-| **Iteración 18** *(R6 · SE3)* | Construcción | **CU-MED-03** — Consultar y gestionar estado de solicitudes | 5 (Media) |
-| **Iteración 19** *(R7 · SE1)* | Construcción | **CU-SYS-01** — Configurar parámetros del sistema | 6 (Media) |
-| **Iteración 20** *(R7 · SE3)* | Construcción | **CU-SYS-08** — Gestionar salas y espacios diagnósticos | 6 (Media) |
-| **Iteración 21** *(R7 · SE2)* | Construcción | **CU-SYS-09** — Gestionar equipos y recursos técnicos | 6 (Media) |
-| **Iteración 22** *(R8 · SE1)* | Construcción | **CU-ADM-08** — Gestionar listas de espera y huecos | 6 (Media) |
-| **Iteración 23** *(R8 · SE2)* | Construcción | **CU-ADM-07** — Gestionar agendas diarias de facultativos | 6 (Media) |
-| **Iteración 24** *(R8 · SE3)* | Construcción | **CU-MED-02** — Prescribir pruebas de seguimiento periódico | 6 (Media) |
-| **Iteración 25** *(R9 · SE3)* | Construcción | **CU-PAC-07** — Consultar pruebas de seguimiento periódico | 7 (Media) |
-| **Iteración 26** *(R9 · SE1)* | Construcción | **CU-MED-04** — Consultar agendas de realización disponibles | 7 (Media) |
-| **Iteración 27** *(R9 · SE2)* | Construcción | **CU-MED-10** — Adjuntar documentación clínica a la solicitud | 7 (Media) |
-| **Iteración 28** *(R10 · SE2)* | Construcción | **CU-ADM-02** — Modificar datos de un paciente | 7 (Media) |
-| **Iteración 29** *(R10 · SE1)* | Construcción | **CU-ADM-03** — Dar de baja a un paciente | 7 (Media) |
-| **Iteración 30** *(R10 · SE3)* | Construcción | **CU-COM-04** — Configurar canal de notificaciones | 7 (Media) |
-| **Iteración 31** *(R11 · SE1)* | Construcción | **CU-PAC-03** — Recibir notificaciones y recordatorios | 8 (Media) |
-| **Iteración 32** *(R11 · SE2)* | Construcción | **CU-MED-12** — Recibir alertas médicas e incidencias | 8 (Media) |
-| **Iteración 33** *(R11 · SE3)* | Construcción | **CU-COM-02** — Cierre de sesión (Logout) | 8 (Media) |
-| **Iteración 34** *(R12 · SE1)* | Construcción | **CU-COM-05** — Recuperar / Restablecer credenciales | 8 (Media) |
-| **Iteración 35** *(R12 · SE2)* | Construcción | **CU-SYS-05** — Auditar accesos a datos clínicos e imágenes | 8 (Media) |
-| **Iteración 36** *(R12 · SE3)* | Construcción | **CU-COM-03** — Consultar y gestionar perfil personal | 9 (Baja) |
-| **Iteración 37** *(R13 · SE1)* | Construcción | **CU-PAC-06** — Cumplimentar encuesta de satisfacción | 9 (Baja) |
-| **Iteración 38** *(R13 · SE3)* | Construcción | **CU-COM-06** — Consultar y gestionar consentimientos y privacidad | 9 (Baja) |
-| **Iteración 39** *(R13 · SE2)* | Construcción | **CU-PAC-05** — Comunicar incidencias o reclamaciones | 9 (Baja) |
-| **Iteración 40** *(R14 · SE2)* | Construcción | **CU-ADM-09** — Generar informes operativos de actividad | 9 (Baja) |
-| **Iteración 41** *(R14 · SE3)* | Construcción | **CU-MED-08** — Consultar estadísticas asistenciales del facultativo | 9 (Baja) |
-| **Iteración 42** *(R14 · SE1)* | Construcción | **CU-SYS-04** — Auditar actividades y operaciones del sistema | 9 (Baja) |
-| **Iteración 43** *(R15 · SE3)* | Construcción | **CU-SYS-06** — Configurar integraciones con servicios hospitalarios | 10 (Baja) |
-| **Iteración 44** *(R15 · SE2)* | Construcción | **CU-SYS-07** — Generar estadísticas globales y reportes de uso | 10 (Baja) |
-| **Iteración 45** *(R15 · SE1)* | Construcción | **CU-SYS-10** — Monitorizar estado y salud del sistema | 10 (Baja) |
+| Iteración | ID CU | Caso de Uso | Componente / Riesgo Crítico Mitigado | Justificación Arquitectónica |
+| :---: | :---: | :--- | :--- | :--- |
+| **It 01** | `CU-COM-01` | Iniciar sesión | Seguridad transversal | Valida la autenticación local segura, generación de tokens JWT y control de acceso (RBAC). |
+| **It 02** | `CU-ADM-01` | Dar de alta a paciente | Entidad central *Paciente* | Establece el modelo de persistencia relacional y el adaptador de sincronización con el censo hospitalario. |
+| **It 03** | `CU-SYS-02` | Gestionar catálogo de pruebas | Datos maestros y modalidades | Resuelve el bloqueo paramétrico: define modalidades (TAC, RM, Rx) y duraciones necesarias para prescribir y citar. |
+| **It 04** | `CU-SYS-03` | Gestionar roles y permisos | Mecanismo de autorización | Garantiza la seguridad granular en los controladores y endpoints de la API backend. |
+| **It 05** | `CU-ADM-10` | Buscar y consultar pacientes | Localización e identificación HIS | Punto de entrada asistencial: valida la búsqueda eficiente y concurrente en el censo central. |
+| **It 06** | `CU-MED-01` | Solicitar/prescribir prueba | Orden médica transaccional | Corazón del negocio clínico: modela la prescripción y el intercambio de mensajería interoperable (HL7/FHIR). |
+| **It 07** | `CU-ADM-04` | Asignar cita diagnóstica | Entidad *Cita* y concurrencia | Resuelve el algoritmo de reserva transaccional de huecos en agendas y salas evitando colisiones concurrentes. |
+| **It 08** | `CU-MED-05` | Registrar realización en sala | Telemetría y ciclo de prueba | Valida la realización técnica efectiva y genera el identificador de estudio radiológico requerido por el PACS. |
+| **It 09** | `CU-MED-07` | Consultar imágenes DICOM | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo:** consumo del protocolo DICOM/WADO, transferencia de archivos pesados y renderizado médico. |
 
-> **Leyenda de sub-equipos y rondas:**
-> * `R#`: Ronda de trabajo en paralelo (de la 1 a la 15).
-> * `SE1`: Sub-equipo 1 (Rodrigo Juanes y Óscar Aceña — 2 personas).
-> * `SE2`: Sub-equipo 2 (Miguel Ángel León y Gabriel Martín — 2 personas).
-> * `SE3`: Sub-equipo 3 (Pedro Molero, Rubén León y Javier Prieto — 3 personas).
+Superada la Ronda 3 (Iteración 09), la arquitectura queda plenamente estabilizada y contrastada, permitiendo abordar las **Iteraciones 10 a 45** (Construcción) con un riesgo de rediseño estructural mínimo.
+
+---
+
+## 💰 3. Estimación Económica y Esfuerzos RADIT
+
+### 3.1. Factores de Reducción Disciplinar Asistidos por IA
+
+La delegación de actividades en asistentes de IA se modula según el grado de supervisión humana requerido en cada disciplina:
+
+| Disciplina | % Reducción | Criterio de Supervisión e Ingeniería Humana |
+| :--- | :---: | :--- |
+| **Requisitos (R)** | **60%** | La IA asiste en la redacción y chequeo de inconsistencias; la validación clínica es 100% humana. |
+| **Análisis (A)** | **60%** | La IA sugiere modelos conceptuales; los analistas asignan responsabilidades críticas (patrón BCE). |
+| **Diseño (D)** | **70%** | Alta aceleración en diagramas PlantUML y contratos DTO. Los ingenieros supervisan el desacoplamiento MVC. |
+| **Implementación (I)** | **75%** | **Máxima delegación:** Generación de esqueletos de clases, DTOs y lógica de negocio a partir de interfaces. |
+| **Pruebas (T)** | **80%** | Generación exhaustiva de suites de pruebas unitarias automatizadas (JUnit) bajo *Spec-Driven Development*. |
+
+### 3.2. Consumo de Tokens y Costes Computacionales de Inferencia
+* **Tasa de consumo estimada:** 5.000 tokens por hora de desarrollo asistido.
+* **Tarifa computacional media:** 2,00 € por millón de tokens (2,00 €/M).
+* **Consumo total computado:** **6.144.500 tokens**.
+* **Coste operativo de IA:** $\frac{6.144.500}{1.000.000} \times 2{,}00\text{ €} = 12{,}29\text{ €} \approx$ **12,00 €**.
+
+### 3.3. Comparativa Global de Costes y Plazos
+
+| Métrica de Proyecto | Modelo Tradicional (Sin IA) | Modelo Optimizado (Con IA) | Variación (%) |
+| :--- | :---: | :---: | :---: |
+| **Horas de Desarrollo en CUs** | 1.683,0 h | **471,5 h** | **-72,0%** |
+| **Coste Directo CUs (25 €/h)** | 42.075,00 € | **11.788,00 €** | **-72,0%** |
+| **Coste Computacional de IA (Tokens)** | 0,00 € | **12,00 €** | — |
+| **Fase de Inicio (Iteración 0)** | 1.000,00 € | **1.000,00 €** | 0,0% |
+| **Fase de Transición (Iteración N)** | 2.000,00 € | **2.000,00 €** | 0,0% |
+| **PRESUPUESTO TOTAL** | **45.075,00 €** | **14.372,00 €** | **-68,1%** |
+| **Duración Neta Equivalente** | 212,5 días laborables | **12,0 días laborables** | **-94,4%** |
+
+> 📑 *Las matrices formales de estimación desglosadas caso por caso pueden consultarse en los Anexos B.1 y B.2 del [Documento Formal de Planificación (PDF)](documents/Trabajo-Teoria-1-Planificacion-PUD.pdf).*
+
+---
+
+## 🔄 4. Estrategia de Paralelización y Secuenciación (15 Rondas)
+
+### 4.1. Grafo de Dependencias de Dominio y Reglas de Secuenciación
+Los 45 casos de uso se organizan respetando el grafo acíclico dirigido (DAG) de dependencias del negocio clínico. El avance **no se produce por capas horizontales en cascada**, sino a medida que se completan las dependencias directas de cada caso (el árbol jerárquico visual y la matriz de precedencias pueden consultarse en [[Requisitos y casos de uso#matriz-de-dependencias-directas]]).
+
+* **Desacoplamiento en Ronda 1 (Mocks):** Para posibilitar que los sub-equipos 1 (`CU-ADM-01`) y 2 (`CU-SYS-02`) avancen en paralelo con el sub-equipo 3 (`CU-COM-01`), se emplean contratos de interfaz predefinidos y objetos simulados (*mocks* / tokens de prueba acordados en `D-013`). La integración con el middleware real se consolida al cierre de la iteración sobre la rama `develop`.
+* **Regla de Desempate por Prioridad:** Ante múltiples tareas desbloqueadas simultáneamente, el sub-equipo libre selecciona siempre aquella con el **menor valor numérico de prioridad** (escala de 1 a 10, acordada en `D-014`).
+
+### 4.2. Matriz Maestra de Asignación por Rondas e Iteraciones
+
+| Ronda | Sub-equipo 1 (2p) | Sub-equipo 2 (2p) | Sub-equipo 3 (3p) | Fase PUD |
+| :---: | :--- | :--- | :--- | :---: |
+| **R01** | `It 02` · CU-ADM-01 · Alta paciente *(P1)* | `It 03` · CU-SYS-02 · Catálogo pruebas *(P1)* | `It 01` · [[CU-COM-01]] · Iniciar sesión *(P1)* | **Elaboración** |
+| **R02** | `It 04` · CU-SYS-03 · Roles y permisos *(P2)* | `It 05` · CU-ADM-10 · Buscar pacientes *(P2)* | `It 06` · CU-MED-01 · Prescribir prueba *(P2)* | **Elaboración** |
+| **R03** | `It 07` · CU-ADM-04 · Asignar cita *(P3)* | `It 08` · CU-MED-05 · Registro en sala *(P3)* | `It 09` · CU-MED-07 · Visor DICOM *(P3)* | **Elaboración** |
+| **R04** | `It 10` · CU-MED-06 · Redactar informe *(P4)* | `It 11` · CU-ADM-05 · Reprogramar cita *(P4)* | `It 12` · CU-PAC-01 · Consultar citas *(P4)* | Construcción |
+| **R05** | `It 14` · CU-ADM-06 · Cancelar cita *(P4)* | `It 13` · CU-MED-11 · Firmar informe *(P4)* | `It 15` · CU-PAC-02 · Gestionar cita *(P4)* | Construcción |
+| **R06** | `It 16` · CU-PAC-04 · Historial e informes *(P5)* | `It 17` · CU-MED-09 · Cancelar prescripción *(P5)* | `It 18` · CU-MED-03 · Estado solicitudes *(P5)* | Construcción |
+| **R07** | `It 19` · CU-SYS-01 · Parámetros sistema *(P6)* | `It 21` · CU-SYS-09 · Equipos técnicos *(P6)* | `It 20` · CU-SYS-08 · Salas diagnósticas *(P6)* | Construcción |
+| **R08** | `It 22` · CU-ADM-08 · Listas de espera *(P6)* | `It 23` · CU-ADM-07 · Agendas facultativo *(P6)* | `It 24` · CU-MED-02 · Seguimientos *(P6)* | Construcción |
+| **R09** | `It 26` · CU-MED-04 · Agendas de prueba *(P7)* | `It 27` · CU-MED-10 · Adjuntar informes *(P7)* | `It 25` · CU-PAC-07 · Seguimientos *(P7)* | Construcción |
+| **R10** | `It 29` · CU-ADM-03 · Baja de paciente *(P7)* | `It 28` · CU-ADM-02 · Modificar paciente *(P7)* | `It 30` · CU-COM-04 · Canal notificaciones *(P7)* | Construcción |
+| **R11** | `It 31` · CU-PAC-03 · Recordatorios *(P8)* | `It 32` · CU-MED-12 · Alertas médicas *(P8)* | `It 33` · CU-COM-02 · Cerrar sesión *(P8)* | Construcción |
+| **R12** | `It 34` · CU-COM-05 · Recuperar cuenta *(P8)* | `It 35` · CU-SYS-05 · Auditoría clínica *(P8)* | `It 36` · CU-COM-03 · Perfil personal *(P9)* | Construcción |
+| **R13** | `It 37` · CU-PAC-06 · Encuesta satisfacción *(P9)* | `It 39` · CU-PAC-05 · Incidencias *(P9)* | `It 38` · CU-COM-06 · Consentimientos RGPD *(P9)* | Construcción |
+| **R14** | `It 42` · CU-SYS-04 · Auditoría general *(P9)* | `It 40` · CU-ADM-09 · Informes actividad *(P9)* | `It 41` · CU-MED-08 · Estadísticas médico *(P9)* | Construcción |
+| **R15** | `It 45` · CU-SYS-10 · Salud del sistema *(P10)* | `It 44` · CU-SYS-07 · Estadísticas globales *(P10)* | `It 43` · CU-SYS-06 · Integraciones HIS *(P10)* | Construcción |
+
+---
+
+## ⏱️ 5. Cronograma y Escenarios Temporales
+
+Conforme al acuerdo **`D-019`** (formalizado en el [[Acta 04]]), el **06/11/2026** constituye la fecha oficial de inicio del desarrollo activo:
+
+### 5.1. Escenario A: Jornada Completa (40 horas/semana · 8 h/día por persona)
+* **Finalidad:** Modela la ejecución profesional con dedicación exclusiva (*time-to-market* industrial).
+* **Rendimiento de equipo:** 56 horas/día conjuntas.
+* **Duración total:** **12 días laborables**.
+  * **Fase de Inicio (It 0):** 0,7 días (Día 0).
+  * **Fase de Elaboración (It 01--09):** 2,6 días (Días 1 a 3) → *Línea Base consolidada*.
+  * **Fase de Construcción (It 10--45):** 7,1 días (Días 3 a 10) → *Capacidad operacional completa*.
+  * **Fase de Transición (It N):** 1,4 días (Días 10 a 11,4) → *Entrega y cierre*.
+
+<details>
+<summary><b>📊 Ver Diagrama de Gantt y Cronograma de Barras - Escenario A (40 h/sem · 12 días)</b></summary>
+<br>
+
+![Cronograma Escenario A - Jornada Completa](img/cronograma_40h.png)
+
+</details>
+
+### 5.2. Escenario B: Dedicación Académica (10 horas/semana · 2 h/día por persona)
+* **Finalidad:** Modela la dedicación real de los estudiantes compatibilizando la carga lectiva y exámenes del cuatrimestre universitario.
+* **Rendimiento de equipo:** 14 horas/día conjuntas.
+* **Fase de Inicio (It 0):** Día 0 (0,7 días). Realizada de forma preliminar durante las semanas previas (delimitación del alcance, requisitos, arquitectura Maven y CI acordadas en [[Acta 01]]).
+* **Cómputo en el Gantt:** **37 días** (indexados del Día 0 al Día 36). Al iniciarse el calendario activo en el Día 1, supone una duración de **36 días laborables** de desarrollo activo, integración y cierre (~7,2 semanas lectivas):
+  * **Fase de Elaboración (It 01--09):** 7,3 días (Días 1 a 8) → *Arranque el 06/11/2026 con la Iteración 1*.
+  * **Fase de Construcción (It 10--45):** 27,0 días (Días 8 a 34) → *El desarrollo de todos los casos de uso concluye en el Día 34*.
+  * **Fase de Transición (It N):** 1,4 días (Días 35 y 36) → *Pruebas de aceptación, empaquetado Maven y manuales tras el periodo de vacaciones (cerrando el 13 de enero de 2027)*.
+
+<details open>
+<summary><b>📊 Ver Diagrama de Gantt y Cronograma de Barras - Escenario B (10 h/sem · 37 días)</b></summary>
+<br>
+
+![Cronograma Escenario B - Dedicación Académica](img/cronograma_10h.png)
+
+</details>
+
+> 📊 *Las matrices completas y diagramas vectoriales también están disponibles en los Anexos C.1 y C.2 del [Documento Formal de Planificación (PDF)](documents/Trabajo-Teoria-1-Planificacion-PUD.pdf).*
+
+### 5.3. Agenda Operativa Real y Calendario de Entregas (Escenario B)
+
+Dado que la Fase de Inicio (It 0) se completó con anterioridad, el acuerdo **`D-019`** (formalizado en [[Acta 04]]) sitúa el **06/11/2026 como el Día 1 de la Iteración 1** (Ronda 1 de Elaboración). Los **36 días laborables** de desarrollo activo se proyectan sobre el calendario académico real, descontando fines de semana, los festivos del **Puente de la Constitución e Inmaculada (7 y 8 de diciembre)** y el **receso por vacaciones (del 24 de diciembre al 6 de enero)**:
+
+| Semana | Fechas Reales | Días Lab. | Rondas / Actividad Operativa | Hito SemVer / Release |
+| :---: | :---: | :---: | :--- | :---: |
+| **Semana 1** | 06/11 al 13/11 | Días 1 a 6 | **Ronda 01:** Auth JWT, Alta de paciente y Catálogo de pruebas.<br>**Ronda 02 (inicio):** Roles RBAC y Búsqueda en censo HIS. | 🚀 **`v0.1.0-alpha`**<br>*(Mié 11/11 · Cierre R01)* |
+| **Semana 2** | 16/11 al 20/11 | Días 7 a 11 | **Ronda 02 (cierre):** Prescripción médica.<br>**Ronda 03:** Cita diagnóstica, Registro en sala y Visor DICOM.<br>**Ronda 04 (inicio):** Redacción informe y Reprogramar cita. | 🏛️ **`v0.3.0-alpha`**<br>*(Mar 17/11 · **Línea Base**)* |
+| **Semana 3** | 23/11 al 27/11 | Días 12 a 16 | **Fase de Construcción:**<br>Cierre R04, **Ronda 05** (Firma digital, Anulación cita) y **Ronda 06** (Historial paciente, Cancelación prescripción). | 🚀 **`v0.6.0-beta`**<br>*(Jue 26/11 · Flujo Clínico)* |
+| **Semana 4** | 30/11 al 04/12 | Días 17 a 21 | **Rondas 07 y 08:** Parámetros sistema, Salas diagnósticas, Equipos técnicos, Listas de espera y Agendas de facultativo. | — |
+| **Semana 5** | 07/12 al 11/12<br>*(Festivos 7 y 8)* | Días 22 a 24 | **Rondas 09 y 10:** Documentación clínica, Baja de paciente, Modificaciones censales y Canal notificaciones. | 🚀 **`v0.10.0-beta`**<br>*(Mié 09/12 · Gestión Censal)* |
+| **Semana 6** | 14/12 al 18/12 | Días 25 a 29 | **Rondas 11 y 12:** Alertas médicas, Recordatorios de citas, Auditoría clínica y accesos DICOM. | — |
+| **Semana 7** | 21/12 al 23/12 | Días 30 a 32 | **Ronda 13:** Encuestas de satisfacción, Incidencias y Gestión de consentimientos RGPD. | *(Cierre de periodo)* |
+| *Vacaciones* | *24/12 al 06/01* | — | *Receso por vacaciones y descanso lectivo.* | — |
+| **Semana 8** | 07/01 al 08/01/2027 | Días 33 a 34 | **Reanudación:** Rondas 14 y 15 (Salud sistema, integraciones HIS y estadísticas globales). | 🎯 **`v0.15.0-rc`**<br>*(Vie 08/01 · Fin CUs)* |
+| **Semana 9** | 11/01 al 13/01/2027 | Días 35 a 36 | **Fase de Transición (It N):** Pruebas de aceptación, empaquetado Maven y manuales. | 📦 **`v1.0.0`**<br>*(Mié 13/01 · **Producción**)* |
+
+---
+
+## 🚀 6. Plan de Versiones y Liberaciones (SemVer 2.0 en Git Flow)
+
+El ciclo de entregas continuas e integraciones sobre la rama `develop` se estructura bajo Semantic Versioning 2.0 (acordado en `D-015`), con las siguientes fechas límite de entrega en el Escenario Académico:
+
+| Versión | Hito / Fase | Fecha (Esc. B) | Alcance Operacional de la Entrega |
+| :--- | :--- | :---: | :--- |
+| **`v0.1.0-alpha`** | R01 (Elaboración) | **11/11/2026** | Primer incremento: inicio de sesión seguro, alta de pacientes y catálogo de pruebas. |
+| **`v0.3.0-alpha`** | R03 (Elaboración) | **17/11/2026** | **Línea Base de la Arquitectura consolidada:** prescripción médica, agendas y visor PACS/DICOM. |
+| **`v0.6.0-beta`** | R06 (Construcción) | **26/11/2026** | Flujo asistencial central: redacción y firma digital de dictámenes, consultas de paciente. |
+| **`v0.10.0-beta`** | R10 (Construcción) | **09/12/2026** | Listas de espera hospitalarias, salas de exploración y ciclo censal completo. |
+| **`v0.15.0-rc`** | R15 (Construcción) | **11/01/2027** | **Release Candidate:** telemetría, seguridad perimetral, auditorías y portal de satisfacción. |
+| **`v1.0.0`** | ItN (Transición) | **13/01/2027** | **Producto Final de Producción:** sistema integrado, suite de pruebas validada y empaquetado Maven. |

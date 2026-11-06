@@ -5,15 +5,15 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 ## Actores del Sistema
 
 ### Actores Humanos 
-* **Usuario del Sistema (Abstracto):** Actor base del que heredan todos los perfiles. Agrupa la autenticación centralizada (SSO), logout y gestión básica de perfil.
+* **Usuario del Sistema (Abstracto):** Actor base del que heredan todos los perfiles. Agrupa la autenticación local segura, logout y gestión básica de perfil.
 * **Paciente:** Usuario asistencial que consulta y gestiona sus citas, revisa su histórico de pruebas, recibe avisos y comunica incidencias.
 * **Médico:** Facultativo clínico que prescribe pruebas diagnósticas y de seguimiento, consulta agendas de realización, emite informes y visualiza imágenes médicas. Hereda las funcionalidades personales del Paciente.
 * **Personal Administrativo / Admisión:** Gestiona el censo de pacientes, asigna y reprograma citas, administra las agendas diarias de facultativos y gestiona listas de espera.
 * **Administrador del Sistema:** Responsable de la configuración de parámetros globales, catálogo de tipos de prueba, gestión de roles/permisos (RBAC), auditoría e infraestructura.
 
 ### Actores Sistema / Temporizadores 
-* **Aplicación Cliente:** Cliente web, móvil o de escritorio que consume los servicios de la API del servidor.
-* **SSO Corporativo:** Proveedor de identidad federada del hospital/SESCAM para validación de credenciales.
+* **Aplicación Cliente:** Cliente de escritorio o cliente web (con diseño responsive multidispositivo) que consume los servicios de la API del servidor.
+* **SSO Corporativo (Evolución Futura):** Proveedor de identidad federada del hospital/SESCAM. Según la decisión [[Decisiones|D-006]], la integración con SSO queda pospuesta como evolución futura, empleando el sistema autenticación local segura en base de datos para la versión actual.
 * **Historia Clínica Electrónica (HCE):** Sistema externo para consulta y sincronización de antecedentes y datos clínicos.
 * **RIS / PACS:** Repositorio central de imagen médica y datos radiológicos mediante el estándar DICOM.
 * **Temporizador:** Servicio en segundo plano para la generación automática de necesidades de citación asociadas a pruebas de seguimiento periódico.
@@ -35,7 +35,7 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 | RES-09 | Capacidad laboral y costes prefijados | Semana laboral de 40 horas por persona, coste fijo de 1.000 € para la Iteración 0 (Inicio), 2.000 € para la Iteración N (Transición) y tarifa de 25 €/h. |
 | RES-10 | Principio Human-in-the-Loop | Los agentes de IA actúan como herramientas de soporte técnico subordinadas; el ingeniero humano debe revisar, validar y aprobar todo código, diseño y commit. |
 | RES-11 | Flujo Acta – Issue – Rama – PR | Todo cambio en el repositorio debe nacer de un acuerdo en acta de reunión en la Wiki, reflejarse en un issue con plantilla y fusionarse vía PR. |
-| RES-12 | Simulación de servicios hospitalarios | Los servicios externos (SSO, HCE, Admisión, RIS/PACS) se integran mediante interfaces cuyos contratos pueden ser simulados. |
+| RES-12 | Simulación de servicios hospitalarios | Los servicios externos (HCE, Admisión, RIS/PACS) se integran mediante interfaces cuyos contratos pueden ser simulados (la integración con SSO corporativo queda pospuesta según D-006). |
 
 ### **Requisitos Funcionales**
 
@@ -51,11 +51,11 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 
 | ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Característica | Requisito | Descripción detallada |
 | :---- | :---- | :---- | :---- |
-| RNF-01 | Portabilidad / Compatibilidad | Soporte multidispositivo y multiplataforma | La solución debe permitir el acceso a través de clientes de escritorio (Windows, Linux, macOS), clientes móviles (Android, iOS, iPadOS) y navegadores web. |
+| RNF-01 | Portabilidad / Compatibilidad | Soporte multidispositivo y multiplataforma | La solución debe permitir el acceso a través de clientes de escritorio (Windows, Linux, macOS) para puestos hospitalarios y clientes web con diseño responsive para navegadores y dispositivos móviles (Android, iOS, iPadOS). |
 | RNF-02 | Portabilidad / Idoneidad | Visor DICOM integrado | El cliente web debe incorporar visores de imagen médica compatibles con el estándar oficial DICOM. |
 | RNF-03 | Interoperabilidad | Estándares sanitarios internacionales | El intercambio de información diagnóstica, clínica y citaciones debe procesarse mediante los estándares HL7, FHIR y DICOM. |
-| RNF-04 | Interoperabilidad | Integración con sistemas hospitalarios | El sistema debe proveer capacidades para interactuar con el SSO corporativo, la Historia Clínica Electrónica (HCE), Admisión y RIS/PACS. |
-| RNF-05 | Seguridad | Autenticación centralizada | Toda sesión de usuario debe autenticarse contra el sistema de inicio de sesión único (SSO) corporativo. |
+| RNF-04 | Interoperabilidad | Integración con sistemas hospitalarios | El sistema debe proveer capacidades para interactuar con la Historia Clínica Electrónica (HCE), Admisión y RIS/PACS (integración con SSO corporativo pospuesta como trabajo futuro según D-006). |
+| RNF-05 | Seguridad | Autenticación local segura | Toda sesión de usuario debe autenticarse mediante credenciales locales (usuario/contraseña) contrastadas con hash criptográfico seguro en la base de datos y emisión de tokens de sesión JWT (D-006). |
 | RNF-06 | Seguridad | Trazabilidad y auditoría de datos clínicos | El sistema debe registrar un histórico inmutable y auditable de accesos y modificaciones sobre informes, pruebas y datos médicos. |
 | RNF-07 | Seguridad | Control de acceso basado en roles (RBAC) | Los privilegios de acceso y acción estarán estrictamente segmentados según el rol (Paciente, Médico, Personal Administrativo, Administrador). |
 | RNF-08 | Mantenibilidad | Modularidad y bajo acoplamiento | El sistema debe mantener una arquitectura modular orientada a contratos, con alta cohesión y dependencias mínimas entre componentes. |
@@ -68,7 +68,7 @@ Los siguientes **9 Casos de Uso** constituyen obligatoriamente la línea base de
 
 | ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Nombre del Caso de Uso | Componente / Riesgo Crítico que Mitiga | Justificación Técnica en la Arquitectura y el Flujo |
 | :--- | :--- | :--- | :--- |
-| **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad, SSO y Gestión de Sesiones | **Precondición transversal.** Valida la integración con el SSO Corporativo y genera los tokens de seguridad y el contexto del usuario (RBAC) necesarios para el resto del sistema. |
+| **CU-COM-01** | Autenticación e Inicio de Sesión | Seguridad y Gestión de Sesiones Locales | **Precondición transversal.** Valida la autenticación local segura en base de datos (D-006) y genera los tokens de seguridad JWT y el contexto del usuario (RBAC) necesarios para el resto del sistema. |
 | **CU-ADM-01** | Dar de alta a un paciente | Entidad Central *Paciente* e HIS | **Persistencia inicial.** Establece el modelo de datos del paciente local y valida el adaptador de sincronización con el censo del hospital. |
 | **CU-SYS-02** | Gestionar catálogo de tipos de prueba | Datos Maestros y Parametrización | **Bloqueo paramétrico.** Define la estructura de las modalidades (TAC, RM, Rx) y sus duraciones estándar. Sin este catálogo, el médico no tiene qué prescribir y admisión no puede calcular las agendas. |
 | **CU-SYS-03** | Gestionar roles y permisos | Mecanismo de Autorización | **Seguridad granular.** Define los privilegios en el backend para asegurar que un Paciente, Médico o Administrativo solo consuma los endpoints de la API que le corresponden. |
@@ -96,7 +96,7 @@ La siguiente tabla recoge las dependencias funcionales, paramétricas y de ciclo
 | **CU-ADM-04** (Asignar cita) | **CU-MED-01** (Prescribir prueba) | Debe existir previamente una solicitud médica registrada en estado "Pendiente de Cita". |
 | **CU-ADM-04** (Asignar cita) | **CU-SYS-02** (Gestionar catálogo de pruebas) | Requiere los parámetros del catálogo para conocer la duración estimada de la prueba y los requisitos de preparación. |
 | **CU-ADM-05** / **CU-ADM-06** (Reprogramar/Cancelar cita) | **CU-ADM-04** (Asignar cita) | Requiere obligatoriamente la existencia de una reserva activa previa sobre la agenda hospitalaria. |
-| **CU-PAC-02** (Gestionar cita desde App) | **CU-ADM-04** (Asignar cita) | El paciente solo puede confirmar asistencia o solicitar reprogramación/cancelación sobre citas previamente asignadas a su historial. |
+| **CU-PAC-02** (Gestionar cita programada) | **CU-ADM-04** (Asignar cita) | El paciente solo puede confirmar asistencia o solicitar reprogramación/cancelación sobre citas previamente asignadas a su historial. |
 | **CU-MED-05** (Registrar ejecución en sala) | **CU-ADM-04** (Asignar cita) | La prueba debe estar formalmente citada en la agenda del día para admitir su ejecución técnica e inicio del procedimiento. |
 | **CU-MED-06** (Redactar informe) | **CU-MED-05** (Registrar ejecución en sala) | El facultativo radiólogo requiere que la prueba haya sido completada técnicamente y las imágenes estén disponibles en el PACS para emitir el dictamen clínico. |
 | **CU-MED-11** (Firmar informe médico) | **CU-MED-06** (Redactar informe) | Requiere la existencia de un borrador de informe redactado y pendiente de validación mediante firma digital inmutable (PKI). |

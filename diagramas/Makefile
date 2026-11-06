@@ -1,6 +1,6 @@
 SHELL = /bin/bash
 
-all:
+all: generate-images
 
 generate-images:
 	plantuml -tsvg "**.puml"

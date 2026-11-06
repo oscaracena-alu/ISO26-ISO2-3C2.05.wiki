@@ -5,7 +5,7 @@
 * **Nombre:** Autenticación e inicio de sesión en el sistema
 * **Requisito Funcional asociado:** RF-COM-01 (Autenticación de usuarios)
 * **Fase PUD / Iteración:** Elaboración / It1 (Línea Base de la Arquitectura)
-* **Módulos implicados:** `servidor`, `cliente-web`, `cliente-movil`
+* **Módulos implicados:** `servidor`, `cliente-web`, `cliente-desktop`
 * **Actor Principal:** Usuario (actor genérico especializado por Paciente, Médico, Personal Administrativo y Administrador)
 * **Actores Secundarios / Sistemas Externos:** Servidor Backend
 
@@ -38,10 +38,10 @@ Permite a cualquier usuario con credenciales activas identificarse en la platafo
 ## 4. Flujo de Eventos
 
 ### Flujo Principal (Escenario de éxito)
-1. El **Usuario** accede a la pantalla de autenticación desde el cliente (web o móvil).
+1. El **Usuario** accede a la pantalla de autenticación desde el cliente (desktop o web).
 2. El **Usuario** introduce su identificador único (DNI/SIP/usuario) y su contraseña, y pulsa el botón "Iniciar Sesión".
 3. La **Aplicación Cliente** valida en local que los campos requeridos no estén vacíos y envía una petición segura de autenticación (`POST /api/v1/auth/login`) al servidor.
-4. El **Servidor** verifica las credenciales recibidas (contrastando el hash seguro en base de datos o consultando al servicio SSO corporativo).
+4. El **Servidor** verifica las credenciales recibidas contrastando el hash criptográfico seguro (BCrypt) almacenado en la base de datos local.
 5. El **Servidor** verifica el estado activo de la cuenta y extrae los roles y permisos concedidos.
 6. El **Servidor** genera un token de autenticación (JWT) firmado y retorna un código HTTP 200 (OK) con el token, rol y datos de presentación básicos del usuario.
 7. El **Servidor** registra el acceso en el log de auditoría.
@@ -62,7 +62,7 @@ Permite a cualquier usuario con credenciales activas identificarse en la platafo
   * Si la cuenta ha superado el número máximo de intentos fallidos o figura dada de baja:
     1. El servidor responde con código HTTP 403 (Forbidden) indicando la situación administrativa.
     2. El cliente muestra un aviso de bloqueo y facilita el enlace a la función de recuperación de credenciales ([[CU-COM-05]]) o contacto con soporte.
-    
+
 ---
 
 ## 5. Puntos de Extensión y Relaciones

@@ -8,7 +8,6 @@ skinparam shadowing false
 actor "Administrador" as sys
 
 ' Actores externos / Sistemas hospitalarios
-actor "SSO Corporativo" as sso << Sistema >>
 actor "HCE / Historia Clínica" as hce << Sistema >>
 actor "Admisión / HIS" as his << Sistema >>
 actor "RIS / PACS" as pacs << Sistema >>
@@ -39,10 +38,8 @@ sys --> CU09
 sys --> CU10
 
 ' Conexiones con subsistemas y servicios de integración
-CU03 --> sso : <<sincroniza permisos>>
 CU05 --> hce : <<audita accesos HCE>>
 CU05 --> pacs : <<audita accesos DICOM>>
-CU06 --> sso : <<configura conector>>
 CU06 --> hce : <<configura conector>>
 CU06 --> his : <<configura conector>>
 CU06 --> pacs : <<configura conector>>

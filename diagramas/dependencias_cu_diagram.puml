@@ -51,7 +51,7 @@ package "Módulo Médico" {
 
 package "Módulo Paciente" {
     usecase "CU-PAC-01\nConsultar citas" as CU_ConsCitas
-    usecase "CU-PAC-02\nGestionar cita desde App" as CU_PacCita
+    usecase "CU-PAC-02\nGestionar cita" as CU_PacCita
     usecase "CU-PAC-04\nConsultar historial" as CU_Historial
     usecase "CU-PAC-06\nEncuesta satisfacción" as CU_Encuesta
     usecase "CU-PAC-07\nConsultar seguimientos" as CU_Seguimiento
