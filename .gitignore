@@ -4,7 +4,6 @@ sources
 *.fdb_latexmk
 *.fls
 *.log
-*.md
 *.out
 *.pdf
 *.synctex.gz
