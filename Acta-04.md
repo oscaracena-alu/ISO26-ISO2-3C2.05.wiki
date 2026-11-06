@@ -2,8 +2,8 @@
 
 ### 📅 Información General
 * **Fecha:** 06/11/2026
-* **Hora:** [00:00] - [00:00]
-* **Lugar / Medio:** [Presencial / Teams / Discord / Meet]
+* **Hora:** 10:00 - 10:50
+* **Lugar / Medio:** Teams
 * **Coordinador:** Gabriel Martín García-Aranda
 * **Secretario:** Rodrigo Juanes Díaz-Carralero
 
@@ -16,17 +16,24 @@
 * Javier Prieto Jaime
 * Rubén León Castellanos
 
-* *Ausentes:* [Nombre de quien no pudo asistir, si asistimos todos, borra esta línea]
-
 ### 🎯 Objetivos de la Sesión
-1. [Objetivo principal 1]
-2. [Objetivo principal 2]
+1. Rvisar y validar el documento final con la planificación y estimación global del proyecto.
+2. Analizar el presupuesto, los factores de reducción de la IA y los cronogramas alternativos (jornada completa vs. dedicación académica).
+3. Asignar el rol de Autoridad de Gestión de Configuración.
 
 ### 💬 Temas Tratados y Discusión
-* **Punto 1: [Título del tema]**
-  * [Resumen breve de lo discutido, opiniones clave o contexto relevante].
-* **Punto 2: [Título del tema]**
-  * [Resumen breve...].
+* **Punto 1: Revisión del documento con la planificación**
+  * Se repasa el contenido del documento, que incluye la introducción, suposiciones, los 45 casos de uso de la Wiki y los anexos con las tablas de estimación y el diagrama de Gantt.
+* **Punto 2: Presupuesto y optimización mediante IA**
+  * Se analiza el consumo de tokens y los factores de reducción del esfuerzo gracias al uso de la IA. A pesar de que el coste estimado en tokens resulta muy bajo (aproximadamente 12 €), se decide mantener los valores actuales debido a la falta de información sobre la cantidad de tokens que se utilizan normalmente para este tipo de proyectos.
+* **Punto 3: Estimación del proyecto**
+  * Se debaten los dos escenarios de planificación del proyecto (jornada de 40 horas semanales frente a una dedicación académica más realista de unas 2 horas diarias). Se asume este último enfoque realista, distribuyendo el trabajo en rondas paralelas mediante subequipos y empleando objetos simulados (mocks) para evitar que algunos equipos se queden un tiempo bloqueados por dependencias.
+* **Punto 4: Validación de decisiones**
+  * Se repasan y validan las decisiones de diseño pendientes, incluyendo el uso de Java, la interfaz web responsive en lugar de apps móviles nativas, y el sistema de versionado semántico.
+* **Punto 5: Asignación del rol Autoridad de Gestión de Configuración**
+  * Se le asigna el rol de Autoridad de Gestión de Configuración a Pedro Molero Arenas y Javier Prieto Jaime.
+* **Punto 6: Inicio del desarrollo del sistema**
+  * Se acuerda que el 06/11/2026 se empieza de forma oficial con el desarrollo del sistema.
 
 ### 🤝 Acuerdos y Decisiones
 * [DEC-10] **Regla de correspondencia unívoca 1:1:1:** Cada Requisito Funcional (RF) da lugar a un único Caso de Uso (CU) formal y a una iteración independiente bajo el ciclo RADIT.
@@ -44,10 +51,12 @@
 
 | Tarea / Acción | Responsable | Fecha Límite | Estado |
 | :--- | :--- | :--- | :--- |
-| [Descripción de la tarea] | [Nombre] | [DD/MM] | ⏳ Pendiente |
-| [Descripción de la tarea] | [Nombre] | [DD/MM] | ✅ Completado |
+| Actualizar y ordenar el documento con la planificación | Óscar A. | 13/11 | ⏳ Pendiente |
+| Crear el acta y revisar el Pull Request de las nuevas decisiones | Rodrigo J. | 13/11 | ⏳ Pendiente |
+| Iniciar las tareas de definición de casos de uso | Todo el equipo | 13/11 | ⏳ Pendiente |
+| Revisar el Plan de Gestión de Configuración y explicar en un documento las características de calidad que decidimos incluir en el acta anterior | Todo el equipo | 13/11 | ⏳ Pendiente |
 
 ### 📅 Próxima Reunión
-* **Fecha propuesta:** [DD/MM/AAAA] a las [00:00]
-* **Objetivos preliminares:** [Temas que se quedaron pendientes]
+* **Fecha propuesta:** Aún por concretar.
+* **Objetivos preliminares:** Revisar los primeros casos uso que se acordó definir usando la plantilla disponible para ello.
 
