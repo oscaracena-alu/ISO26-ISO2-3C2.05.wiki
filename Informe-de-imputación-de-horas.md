@@ -20,10 +20,10 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | Métrica | Valor Estimado (Planificación) | Valor Real Acumulado | Desviación Global ($\Delta$) | Estado |
 | :--- | :---: | :---: | :---: | :---: |
 | **Fase de Inicio (It 0)** | 40,0 h (1.000 €) | 40,0 h | 0,0 h (0%) | ✅ Cerrada |
-| **Fase de Elaboración (It 01 - 09)** | 94,5 h | 1,83 h | — | ⏳ En curso (Ronda 1) |
+| **Fase de Elaboración (It 01 - 09)** | 94,5 h | 4,83 h | — | ⏳ En curso (Ronda 1) |
 | **Fase de Construcción (It 10 - 45)** | 337,0 h | 0,0 h | — | ⏳ Pendiente |
 | **Fase de Transición (It N)** | 80,0 h (2.000 €) | 0,0 h | — | ⏳ Pendiente |
-| **TOTAL PROYECTO** | **471,5 h** | **41,83 h** | — | **En progreso** |
+| **TOTAL PROYECTO** | **471,5 h** | **44,83 h** | — | **En progreso** |
 
 ---
 
@@ -33,10 +33,10 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 
 | Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`It 01` · [[CU-COM-01]]** | Autenticación e inicio de sesión | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 6,0 h | **1,83 h** *(R: 0,5h, A: 1,33h)* | En progreso | [#13](https://github.com/ISO26-ISO2-3C2-05/ISO26-ISO2-3C2.05/issues/13) | ⏳ En curso |
+| **`It 01` · [[CU-COM-01]]** | Autenticación e inicio de sesión | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 6,0 h | **4,83 h** *(R: 0,5h, A: 1,33h, D: 0,5h, I-Servidor: 2,5h)* | En progreso | #13 | ⏳ En curso |
 | **`It 02` · CU-ADM-01** | Dar de alta a un paciente | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 6,0 h | — | — | — | ⏳ En curso |
 | **`It 03` · CU-SYS-02** | Gestionar catálogo de pruebas | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 6,0 h | — | — | — | ⏳ En curso |
-| **Subtotal Ronda 1** | | | **18,0 h** | **1,83 h** | — | | |
+| **Subtotal Ronda 1** | | | **18,0 h** | **4,83 h** | — | | |
 
 ---
 
@@ -68,7 +68,7 @@ Seguimiento de la dedicación acumulada por integrante en horas de desarrollo ef
 
 | Integrante | Sub-equipo | Horas Acumuladas | Actividad Reciente |
 | :--- | :---: | :---: | :--- |
-| **Óscar Aceña Herrera** | Sub-equipo 1 | **1,33 h** | Modelado BCE y análisis de `CU-COM-01` |
+| **Óscar Aceña Herrera** | Sub-equipo 1 | **4,33 h** | Análisis, diseño e implementación servidor (REST + JWT + JaCoCo) `CU-COM-01` |
 | **Rodrigo Juanes Díaz-Carralero** | Sub-equipo 1 | **0,50 h** | Redacción de especificación de requisitos `CU-COM-01` |
 | **Gabriel Martín García-Aranda** | Sub-equipo 2 | — | Fase de inicio / Gestión |
 | **Miguel Ángel León Mata** | Sub-equipo 2 | — | Fase de inicio / Gestión |
