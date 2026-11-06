@@ -13,6 +13,7 @@ A continuación se muestra el listado cronológico de las reuniones realizadas. 
 * 📄 [[Acta 01]] — *[09/10/2026]* : [Inicio del proyecto y reparto de roles].
 * 📄 [[Acta 02]] — *[23/10/2026]* : [Planificación y Estimación de la Fase de Elaboración].
 * 📄 [[Acta 03]] — *[26/10/2026]* : [Inclusión de características de calidad al proyecto].
+* 📄 [[Acta 04]] — *[06/11/2026]* : [Validación de acuerdos de planificación, arquitectura y metodología].
 
 ---
 
