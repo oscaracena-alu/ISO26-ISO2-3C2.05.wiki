@@ -17,6 +17,7 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 ### 🎯 Definición del Proyecto
 * **[[Requisitos y casos de uso]]**: La base técnica del proyecto. Aquí se detallan los requisitos funcionales/no funcionales y las interacciones de los usuarios con el sistema.
 * **[[Decisiones]]**: El registro de arquitectura y diseño técnico. Explica el *porqué* de las tecnologías elegidas, patrones utilizados y cambios de rumbo importantes.
+* **[[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]**: Estándares de arquitectura frontend, CSS modular/relativo, iconografía local y convenciones de JavaScript para el módulo `cliente-web`.
 
 ### 👥 Organización del Equipo
 * **[[Equipo y roles]]**: Quién es quién en el proyecto. Define las responsabilidades individuales, canales de comunicación y datos de contacto del equipo.
