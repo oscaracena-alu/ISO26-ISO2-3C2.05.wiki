@@ -9,4 +9,5 @@ sources
 *.synctex.gz
 *.toc
 
+!documents/Trabajo-Teoria-1-Planificacion-PUD.pdf
 !documents/ISO-II - Planificación .pdf
