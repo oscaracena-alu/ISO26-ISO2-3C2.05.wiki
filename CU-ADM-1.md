@@ -5,9 +5,9 @@
 * **Nombre:** Alta de un paciente en el sistema
 * **Requisito Funcional asociado:** RF-ADM-01 (Dar de alta a un paciente)
 * **Fase PUD / Iteración:** Elaboración / It2 (Línea Base de la Arquitectura)
-* **Módulos implicados:** servidor, cliente-web, cliente-desktop
+* **Módulos implicados:** `servidor`, `cliente-web`, `cliente-desktop`
 * **Actor Principal:** Personal de Admisión
-* **Actores Secundarios / Sistemas Externos:** Servidor Backend; sistema de Admisión / HIS (adaptador simulado, D-013)
+* **Actores Secundarios / Sistemas Externos:** Servidor Backend; sistema de Admisión / HIS (adaptador simulado)
 
 ## 2. Descripción General
 Permite al personal de admisión registrar en el sistema a un paciente nuevo, con sus datos de identificación (DNI y SIP), demográficos y de contacto, evitando registros duplicados. El paciente queda activo y disponible para el resto de operaciones del sistema.
