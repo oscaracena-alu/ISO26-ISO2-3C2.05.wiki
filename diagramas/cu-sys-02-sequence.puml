@@ -1,0 +1,65 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+skinparam BoxPadding 10
+skinparam maxMessageSize 50
+
+title CU-SYS-02: Analysis Realization - Sequence Diagram (BCE)
+
+actor "Administrador del Sistema" as Actor
+boundary "TestTypeCatalogBoundary" as Boundary <<boundary>>
+control "TestTypeCatalogControl" as Control <<control>>
+entity "TestModality" as Modality <<entity>>
+entity "TestType" as TT <<entity>>
+entity "AuditLog" as Audit <<entity>>
+
+Actor -> Boundary : submitTestType(data)
+activate Boundary
+
+Boundary -> Control : createTestType(data)
+activate Control
+
+Control -> Control : validateTestType(data)
+
+alt Datos obligatorios o duración no válidos
+    Control --> Boundary : validationError(message)
+    Boundary --> Actor : showErrorMessage(message)
+
+else Datos válidos
+    Control -> Control : checkDuplicate(name)
+
+    alt Tipo de prueba duplicado
+        Control --> Boundary : duplicateError(message)
+        Boundary --> Actor : showErrorMessage("Ya existe este tipo de prueba")
+
+    else Tipo de prueba no duplicado
+        Control -> Modality : isActive()
+        activate Modality
+        Modality --> Control : modalityAvailable
+        deactivate Modality
+
+        alt Modalidad inactiva
+            Control --> Boundary : modalityError(message)
+            Boundary --> Actor : showErrorMessage("La modalidad seleccionada no está disponible")
+
+        else Modalidad activa
+            Control -> TT : create(data)
+            activate TT
+            TT --> Control : testTypeCreated
+            deactivate TT
+
+            Control -> Audit : logEvent(userId, CREATE, entityId, description)
+            activate Audit
+            deactivate Audit
+
+            Control --> Boundary : creationSuccess(testType)
+            Boundary --> Actor : showSuccessMessage("Tipo de prueba guardado correctamente")
+        end
+    end
+end
+
+deactivate Control
+deactivate Boundary
+
+@enduml

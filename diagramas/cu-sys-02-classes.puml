@@ -1,0 +1,174 @@
+@startuml
+skinparam style strictuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+title CU-SYS-02: Architecture Design Class Diagram (MVC & REST)
+
+package "Client Application (Frontend)" {
+
+    class TestTypeCatalogView <<View>> {
+        + renderCatalog()
+        + renderTestTypeForm()
+        + onSaveSubmit()
+        + showTestTypes(testTypes : List<TestTypeResponse>)
+        + showSuccessMessage(message : String)
+        + showErrorMessage(message : String)
+    }
+
+    class TestTypeCatalogController <<Controller>> {
+        + handleCreateTestType(data : TestTypeRequest)
+        + handleUpdateTestType(id : Integer, data : TestTypeRequest)
+        + handleDeactivateTestType(id : Integer)
+        + loadTestTypes(filters : TestTypeFilter)
+    }
+
+    TestTypeCatalogView --> TestTypeCatalogController : sends user input
+}
+
+package "Server Application (Backend MVC)" {
+
+    package "API & DTOs (REST Layer)" {
+
+        class TestTypeRequest <<DTO>> {
+            + name : String
+            + modalityId : Integer
+            + estimatedDuration : Integer
+            + preparationRequirements : String
+            + requiresContrast : Boolean
+            + requiresInformedConsent : Boolean
+        }
+
+        class TestTypeResponse <<DTO>> {
+            + id : Integer
+            + name : String
+            + modality : String
+            + estimatedDuration : Integer
+            + preparationRequirements : String
+            + requiresContrast : Boolean
+            + requiresInformedConsent : Boolean
+            + active : Boolean
+        }
+
+        class TestTypeFilter <<DTO>> {
+            + name : String
+            + modalityId : Integer
+            + active : Boolean
+        }
+
+        interface TestTypeServiceContract <<Interface>> {
+            + createTestType(request : TestTypeRequest) : TestTypeResponse
+            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+            + deactivateTestType(id : Integer) : TestTypeResponse
+            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+        }
+
+        class TestTypeRestController <<REST Controller>> {
+            + createTestType(request : TestTypeRequest) : TestTypeResponse
+            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+            + deactivateTestType(id : Integer) : TestTypeResponse
+            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+        }
+
+        TestTypeRestController ..> TestTypeRequest : consumes JSON body
+        TestTypeRestController ..> TestTypeResponse : produces JSON body
+        TestTypeRestController ..> TestTypeFilter : consumes query filters
+        TestTypeRestController --> TestTypeServiceContract : delegates
+    }
+
+    package "Domain & Services (Business Layer)" {
+
+        class TestTypeService <<Service>> {
+            + createTestType(request : TestTypeRequest) : TestTypeResponse
+            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+            + deactivateTestType(id : Integer) : TestTypeResponse
+            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+            - validateTestType(request : TestTypeRequest) : Boolean
+            - checkDuplicate(name : String) : Boolean
+            - checkDuplicateForUpdate(name : String, id : Integer) : Boolean
+            - validateModality(modalityId : Integer) : Boolean
+        }
+
+        class AuditService <<Service>> {
+            + logEvent(userId : Integer, eventType : String, entityId : Integer, description : String)
+        }
+
+        TestTypeService ..|> TestTypeServiceContract : implements
+    }
+
+    package "Persistence (Data Access Layer)" {
+
+        interface TestTypeRepository <<Repository>> {
+            + findAll(filters : TestTypeFilter) : List<TestType>
+            + findById(id : Integer) : TestType
+            + existsByName(name : String) : Boolean
+            + existsByNameAndIdNot(name : String, id : Integer) : Boolean
+            + save(testType : TestType) : TestType
+        }
+
+        interface TestModalityRepository <<Repository>> {
+            + findById(id : Integer) : TestModality
+        }
+
+        interface AuditLogRepository <<Repository>> {
+            + save(auditLog : AuditLog) : AuditLog
+        }
+
+        class TestType <<Entity>> {
+            - id : Integer
+            - name : String
+            - estimatedDuration : Integer
+            - preparationRequirements : String
+            - requiresContrast : Boolean
+            - requiresInformedConsent : Boolean
+            - active : Boolean
+            - createdAt : DateTime
+            - updatedAt : DateTime
+            + updateDetails(data : TestTypeRequest)
+            + activate()
+            + deactivate()
+            + isActive() : Boolean
+        }
+
+        class TestModality <<Entity>> {
+            - id : Integer
+            - name : String
+            - description : String
+            - active : Boolean
+            + isActive() : Boolean
+        }
+
+        class AuditLog <<Entity>> {
+            - id : Integer
+            - timestamp : DateTime
+            - userId : Integer
+            - eventType : String
+            - entityId : Integer
+            - description : String
+        }
+
+        TestTypeRepository ..> TestType : manages
+        TestModalityRepository ..> TestModality : manages
+        AuditLogRepository ..> AuditLog : manages
+
+        TestType "0..*" --> "1" TestModality : belongs to
+    }
+
+    TestTypeService --> TestTypeRepository : queries & updates tests
+    TestTypeService --> TestModalityRepository : validates modality
+    TestTypeService --> AuditService : records catalog changes
+    AuditService --> AuditLogRepository : persists audit event
+}
+
+' Comunicación cliente-servidor mediante HTTP REST
+
+TestTypeCatalogController ..> TestTypeRestController : <<HTTP POST /api/v1/test-types>>\n(JSON payload)
+
+TestTypeCatalogController ..> TestTypeRestController : <<HTTP GET /api/v1/test-types>>\n(Query filters)
+
+TestTypeCatalogController ..> TestTypeRestController : <<HTTP PUT /api/v1/test-types/{id}>>\n(JSON payload)
+
+TestTypeCatalogController ..> TestTypeRestController : <<HTTP PATCH /api/v1/test-types/{id}/status>>\n(Deactivate)
+
+@enduml

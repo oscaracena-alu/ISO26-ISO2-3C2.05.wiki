@@ -35,7 +35,7 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`It 01` · [[CU-COM-01]]** | Autenticación e inicio de sesión | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 6,0 h | **4,83 h** *(R: 0,5h, A: 1,33h, D: 0,5h, I-Servidor: 2,5h)* | En progreso | #13 | ⏳ En curso |
 | **`It 02` · CU-ADM-01** | Dar de alta a un paciente | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 6,0 h | — | — | — | ⏳ En curso |
-| **`It 03` · CU-SYS-02** | Gestionar catálogo de pruebas | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 6,0 h | — | — | — | ⏳ En curso |
+| **`It 03` · [[CU-SYS-02]]** | Gestionar catálogo de pruebas | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 6,0 h | — | — | — | ⏳ En curso |
 | **Subtotal Ronda 1** | | | **18,0 h** | **4,83 h** | — | | |
 
 ---

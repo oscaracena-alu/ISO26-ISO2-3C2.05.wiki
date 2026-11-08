@@ -1,0 +1,70 @@
+@startuml
+skinparam style strictuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title CU-SYS-02: Analysis Class Diagram (BCE)
+
+class TestTypeCatalogBoundary <<boundary>> {
+    + renderCatalog()
+    + showTestTypeForm()
+    + submitTestType(data)
+    + requestTestTypeList(filters)
+    + showTestTypeList(testTypes)
+    + showSuccessMessage(message)
+    + showErrorMessage(message)
+}
+
+class TestTypeCatalogControl <<control>> {
+    + createTestType(data)
+    + updateTestType(id, data)
+    + deactivateTestType(id)
+    + getTestTypes(filters)
+    - validateTestType(data) : boolean
+    - validateDuration(duration) : boolean
+    - checkDuplicate(name) : boolean
+}
+
+class TestType <<entity>> {
+    - id : int
+    - name : String
+    - estimatedDuration : int
+    - preparationRequirements : String
+    - requiresContrast : boolean
+    - requiresInformedConsent : boolean
+    - active : boolean
+    - createdAt : DateTime
+    - updatedAt : DateTime
+    + updateDetails(data)
+    + activate()
+    + deactivate()
+    + isActive() : boolean
+}
+
+class TestModality <<entity>> {
+    - id : int
+    - name : String
+    - description : String
+    - active : boolean
+    + activate()
+    + deactivate()
+}
+
+class AuditLog <<entity>> {
+    - timestamp : DateTime
+    - userId : int
+    - eventType : String
+    - entityId : int
+    - description : String
+    + logEvent(userId, eventType, entityId, description)
+}
+
+TestTypeCatalogBoundary ..> TestTypeCatalogControl : delegates catalog operations
+
+TestTypeCatalogControl --> TestType : manages
+TestTypeCatalogControl --> TestModality : validates modality
+TestTypeCatalogControl --> AuditLog : records changes
+
+TestType "0..*" --> "1" TestModality : belongs to
+
+@enduml

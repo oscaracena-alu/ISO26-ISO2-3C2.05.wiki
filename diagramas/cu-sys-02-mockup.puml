@@ -1,0 +1,52 @@
+@startsalt
+{+
+  <b>Hospital General - Servicio de Radiodiagnóstico</b>
+  ==
+  .
+  <b>Gestión del Catálogo de Tipos de Pruebas Diagnósticas</b>
+  .
+  <b>Datos de la prueba diagnóstica</b>
+  .
+  Nombre de la prueba:
+  "Tomografía Axial Computarizada (TAC)       "
+  .
+  Modalidad:
+  ^TAC (Tomografía)^
+  .
+  Duración estimada (minutos):
+  "30"
+  .
+  Requisitos de preparación:
+  "Ayuno de 6 horas. Retirar objetos metálicos."
+  .
+  ¿Requiere contraste?
+  ^Sí^
+  .
+  ¿Requiere consentimiento informado?
+  ^Sí^
+  .
+  {
+    [ Guardar ] | [ Limpiar ] | [ Cancelar ]
+  }
+  --
+  <b>Catálogo de pruebas registradas</b>
+  .
+  ^Buscar por nombre o modalidad...^
+  .
+  {
+    <b>Nombre</b> | <b>Modalidad</b> | <b>Duración</b> | <b>Estado</b>
+    Radiografía | RX | 15 min | Activa
+    TAC | TAC | 30 min | Activa
+    Resonancia Magnética | RM | 45 min | Activa
+    Ecografía | ECO | 20 min | Activa
+  }
+  .
+  {
+    [ Nueva prueba ] | [ Modificar ] | [ Desactivar ]
+  }
+  --
+  <color:green><b>[OK]</b> Tipo de prueba guardado correctamente.</color>
+  --
+  <color:gray>Acceso restringido · Administrador del Sistema · Registro de auditoría</color>
+}
+@endsalt
