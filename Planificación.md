@@ -33,15 +33,15 @@ Durante la Fase de Elaboración se ejecuta una **rebanada vertical (*vertical sl
 
 | Iteración | ID CU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Caso de Uso | Componente / Riesgo Crítico Mitigado | Justificación Arquitectónica |
 | :---: | :---: | :--- | :--- | :--- |
-| **It 01** | `CU-COM-01` | Iniciar sesión | Seguridad transversal | Valida la autenticación local segura, generación de tokens JWT y control de acceso (RBAC). |
-| **It 02** | `CU-ADM-01` | Dar de alta a paciente | Entidad central *Paciente* | Establece el modelo de persistencia relacional y el adaptador de sincronización con el censo hospitalario. |
-| **It 03** | `CU-SYS-02` | Gestionar catálogo de pruebas | Datos maestros y modalidades | Resuelve el bloqueo paramétrico: define modalidades (TAC, RM, Rx) y duraciones necesarias para prescribir y citar. |
-| **It 04** | `CU-SYS-03` | Gestionar roles y permisos | Mecanismo de autorización | Garantiza la seguridad granular en los controladores y endpoints de la API backend. |
-| **It 05** | `CU-ADM-10` | Buscar y consultar pacientes | Localización e identificación HIS | Punto de entrada asistencial: valida la búsqueda eficiente y concurrente en el censo central. |
-| **It 06** | `CU-MED-01` | Solicitar/prescribir prueba | Orden médica transaccional | Corazón del negocio clínico: modela la prescripción y el intercambio de mensajería interoperable (HL7/FHIR). |
-| **It 07** | `CU-ADM-04` | Asignar cita diagnóstica | Entidad *Cita* y concurrencia | Resuelve el algoritmo de reserva transaccional de huecos en agendas y salas evitando colisiones concurrentes. |
-| **It 08** | `CU-MED-05` | Registrar realización en sala | Telemetría y ciclo de prueba | Valida la realización técnica efectiva y genera el identificador de estudio radiológico requerido por el PACS. |
-| **It 09** | `CU-MED-07` | Consultar imágenes DICOM | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo:** consumo del protocolo DICOM/WADO, transferencia de archivos pesados y renderizado médico. |
+| **It 01** | [[CU-COM-01]] | Iniciar sesión | Seguridad transversal | Valida la autenticación local segura, generación de tokens JWT y control de acceso (RBAC). |
+| **It 02** | [[CU-ADM-01]] | Dar de alta a paciente | Entidad central *Paciente* | Establece el modelo de persistencia relacional y el adaptador de sincronización con el censo hospitalario. |
+| **It 03** | [[CU-SYS-02]] | Gestionar catálogo de pruebas | Datos maestros y modalidades | Resuelve el bloqueo paramétrico: define modalidades (TAC, RM, Rx) y duraciones necesarias para prescribir y citar. |
+| **It 04** | [[CU-SYS-03]] | Gestionar roles y permisos | Mecanismo de autorización | Garantiza la seguridad granular en los controladores y endpoints de la API backend. |
+| **It 05** | [[CU-ADM-10]] | Buscar y consultar pacientes | Localización e identificación HIS | Punto de entrada asistencial: valida la búsqueda eficiente y concurrente en el censo central. |
+| **It 06** | [[CU-MED-01]] | Solicitar/prescribir prueba | Orden médica transaccional | Corazón del negocio clínico: modela la prescripción y el intercambio de mensajería interoperable (HL7/FHIR). |
+| **It 07** | [[CU-ADM-04]] | Asignar cita diagnóstica | Entidad *Cita* y concurrencia | Resuelve el algoritmo de reserva transaccional de huecos en agendas y salas evitando colisiones concurrentes. |
+| **It 08** | [[CU-MED-05]] | Registrar realización en sala | Telemetría y ciclo de prueba | Valida la realización técnica efectiva y genera el identificador de estudio radiológico requerido por el PACS. |
+| **It 09** | [[CU-MED-07]] | Consultar imágenes DICOM | Adaptador PACS / Visor DICOM | **Riesgo tecnológico extremo:** consumo del protocolo DICOM/WADO, transferencia de archivos pesados y renderizado médico. |
 
 Superada la Ronda 3 (Iteración 09), la arquitectura queda plenamente estabilizada y contrastada, permitiendo abordar las **Iteraciones 10 a 45** (Construcción) con un riesgo de rediseño estructural mínimo.
 
@@ -88,28 +88,28 @@ La delegación de actividades en asistentes de IA se modula según el grado de s
 ### 4.1. Grafo de Dependencias de Dominio y Reglas de Secuenciación
 Los 45 casos de uso se organizan respetando el grafo acíclico dirigido (DAG) de dependencias del negocio clínico. El avance **no se produce por capas horizontales en cascada**, sino a medida que se completan las dependencias directas de cada caso (el árbol jerárquico visual y la matriz de precedencias pueden consultarse en [[Requisitos y casos de uso#matriz-de-dependencias-directas]]).
 
-* **Desacoplamiento en Ronda 1 (Mocks):** Para posibilitar que los sub-equipos 1 (`CU-ADM-01`) y 2 (`CU-SYS-02`) avancen en paralelo con el sub-equipo 3 (`CU-COM-01`), se emplean contratos de interfaz predefinidos y objetos simulados (*mocks* / tokens de prueba acordados en `D-013`). La integración con el middleware real se consolida al cierre de la iteración sobre la rama `develop`.
+* **Desacoplamiento en Ronda 1 (Mocks):** Para posibilitar que los sub-equipos 1 ([[CU-ADM-01]]) y 2 ([[CU-SYS-02]]) avancen en paralelo con el sub-equipo 3 ([[CU-COM-01]]), se emplean contratos de interfaz predefinidos y objetos simulados (*mocks* / tokens de prueba acordados en `D-013`). La integración con el middleware real se consolida al cierre de la iteración sobre la rama `develop`.
 * **Regla de Desempate por Prioridad:** Ante múltiples tareas desbloqueadas simultáneamente, el sub-equipo libre selecciona siempre aquella con el **menor valor numérico de prioridad** (escala de 1 a 10, acordada en `D-014`).
 
 ### 4.2. Matriz Maestra de Asignación por Rondas e Iteraciones
 
 | Ronda | Sub-equipo 1 (2p) | Sub-equipo 2 (2p) | Sub-equipo 3 (3p) | Fase PUD |
 | :---: | :--- | :--- | :--- | :---: |
-| **R01** | `It 02` · CU-ADM-01 · Alta paciente *(P1)* | `It 03` · CU-SYS-02 · Catálogo pruebas *(P1)* | `It 01` · [[CU-COM-01]] · Iniciar sesión *(P1)* | **Elaboración** |
-| **R02** | `It 04` · CU-SYS-03 · Roles y permisos *(P2)* | `It 05` · CU-ADM-10 · Buscar pacientes *(P2)* | `It 06` · CU-MED-01 · Prescribir prueba *(P2)* | **Elaboración** |
-| **R03** | `It 07` · CU-ADM-04 · Asignar cita *(P3)* | `It 08` · CU-MED-05 · Registro en sala *(P3)* | `It 09` · CU-MED-07 · Visor DICOM *(P3)* | **Elaboración** |
-| **R04** | `It 10` · CU-MED-06 · Redactar informe *(P4)* | `It 11` · CU-ADM-05 · Reprogramar cita *(P4)* | `It 12` · CU-PAC-01 · Consultar citas *(P4)* | Construcción |
-| **R05** | `It 14` · CU-ADM-06 · Cancelar cita *(P4)* | `It 13` · CU-MED-11 · Firmar informe *(P4)* | `It 15` · CU-PAC-02 · Gestionar cita *(P4)* | Construcción |
-| **R06** | `It 16` · CU-PAC-04 · Historial e informes *(P5)* | `It 17` · CU-MED-09 · Cancelar prescripción *(P5)* | `It 18` · CU-MED-03 · Estado solicitudes *(P5)* | Construcción |
-| **R07** | `It 19` · CU-SYS-01 · Parámetros sistema *(P6)* | `It 21` · CU-SYS-09 · Equipos técnicos *(P6)* | `It 20` · CU-SYS-08 · Salas diagnósticas *(P6)* | Construcción |
-| **R08** | `It 22` · CU-ADM-08 · Listas de espera *(P6)* | `It 23` · CU-ADM-07 · Agendas facultativo *(P6)* | `It 24` · CU-MED-02 · Seguimientos *(P6)* | Construcción |
-| **R09** | `It 26` · CU-MED-04 · Agendas de prueba *(P7)* | `It 27` · CU-MED-10 · Adjuntar informes *(P7)* | `It 25` · CU-PAC-07 · Seguimientos *(P7)* | Construcción |
-| **R10** | `It 29` · CU-ADM-03 · Baja de paciente *(P7)* | `It 28` · CU-ADM-02 · Modificar paciente *(P7)* | `It 30` · CU-COM-04 · Canal notificaciones *(P7)* | Construcción |
-| **R11** | `It 31` · CU-PAC-03 · Recordatorios *(P8)* | `It 32` · CU-MED-12 · Alertas médicas *(P8)* | `It 33` · CU-COM-02 · Cerrar sesión *(P8)* | Construcción |
-| **R12** | `It 34` · CU-COM-05 · Recuperar cuenta *(P8)* | `It 35` · CU-SYS-05 · Auditoría clínica *(P8)* | `It 36` · CU-COM-03 · Perfil personal *(P9)* | Construcción |
-| **R13** | `It 37` · CU-PAC-06 · Encuesta satisfacción *(P9)* | `It 39` · CU-PAC-05 · Incidencias *(P9)* | `It 38` · CU-COM-06 · Consentimientos RGPD *(P9)* | Construcción |
-| **R14** | `It 42` · CU-SYS-04 · Auditoría general *(P9)* | `It 40` · CU-ADM-09 · Informes actividad *(P9)* | `It 41` · CU-MED-08 · Estadísticas médico *(P9)* | Construcción |
-| **R15** | `It 45` · CU-SYS-10 · Salud del sistema *(P10)* | `It 44` · CU-SYS-07 · Estadísticas globales *(P10)* | `It 43` · CU-SYS-06 · Integraciones HIS *(P10)* | Construcción |
+| **R01** | `It 02` · [[CU-ADM-01]] · Alta paciente *(P1)* | `It 03` · [[CU-SYS-02]] · Catálogo pruebas *(P1)* | `It 01` · [[CU-COM-01]] · Iniciar sesión *(P1)* | **Elaboración** |
+| **R02** | `It 04` · [[CU-SYS-03]] · Roles y permisos *(P2)* | `It 05` · [[CU-ADM-10]] · Buscar pacientes *(P2)* | `It 06` · [[CU-MED-01]] · Prescribir prueba *(P2)* | **Elaboración** |
+| **R03** | `It 07` · [[CU-ADM-04]] · Asignar cita *(P3)* | `It 08` · [[CU-MED-05]] · Registro en sala *(P3)* | `It 09` · [[CU-MED-07]] · Visor DICOM *(P3)* | **Elaboración** |
+| **R04** | `It 10` · [[CU-MED-06]] · Redactar informe *(P4)* | `It 11` · [[CU-ADM-05]] · Reprogramar cita *(P4)* | `It 12` · [[CU-PAC-01]] · Consultar citas *(P4)* | Construcción |
+| **R05** | `It 14` · [[CU-ADM-06]] · Cancelar cita *(P4)* | `It 13` · [[CU-MED-11]] · Firmar informe *(P4)* | `It 15` · [[CU-PAC-02]] · Gestionar cita *(P4)* | Construcción |
+| **R06** | `It 16` · [[CU-PAC-04]] · Historial e informes *(P5)* | `It 17` · [[CU-MED-09]] · Cancelar prescripción *(P5)* | `It 18` · [[CU-MED-03]] · Estado solicitudes *(P5)* | Construcción |
+| **R07** | `It 19` · [[CU-SYS-01]] · Parámetros sistema *(P6)* | `It 21` · [[CU-SYS-09]] · Equipos técnicos *(P6)* | `It 20` · [[CU-SYS-08]] · Salas diagnósticas *(P6)* | Construcción |
+| **R08** | `It 22` · [[CU-ADM-08]] · Listas de espera *(P6)* | `It 23` · [[CU-ADM-07]] · Agendas facultativo *(P6)* | `It 24` · [[CU-MED-02]] · Seguimientos *(P6)* | Construcción |
+| **R09** | `It 26` · [[CU-MED-04]] · Agendas de prueba *(P7)* | `It 27` · [[CU-MED-10]] · Adjuntar informes *(P7)* | `It 25` · [[CU-PAC-07]] · Seguimientos *(P7)* | Construcción |
+| **R10** | `It 29` · [[CU-ADM-03]] · Baja de paciente *(P7)* | `It 28` · [[CU-ADM-02]] · Modificar paciente *(P7)* | `It 30` · [[CU-COM-04]] · Canal notificaciones *(P7)* | Construcción |
+| **R11** | `It 31` · [[CU-PAC-03]] · Recordatorios *(P8)* | `It 32` · [[CU-MED-12]] · Alertas médicas *(P8)* | `It 33` · [[CU-COM-02]] · Cerrar sesión *(P8)* | Construcción |
+| **R12** | `It 34` · [[CU-COM-05]] · Recuperar cuenta *(P8)* | `It 35` · [[CU-SYS-05]] · Auditoría clínica *(P8)* | `It 36` · [[CU-COM-03]] · Perfil personal *(P9)* | Construcción |
+| **R13** | `It 37` · [[CU-PAC-06]] · Encuesta satisfacción *(P9)* | `It 39` · [[CU-PAC-05]] · Incidencias *(P9)* | `It 38` · [[CU-COM-06]] · Consentimientos RGPD *(P9)* | Construcción |
+| **R14** | `It 42` · [[CU-SYS-04]] · Auditoría general *(P9)* | `It 40` · [[CU-ADM-09]] · Informes actividad *(P9)* | `It 41` · [[CU-MED-08]] · Estadísticas médico *(P9)* | Construcción |
+| **R15** | `It 45` · [[CU-SYS-10]] · Salud del sistema *(P10)* | `It 44` · [[CU-SYS-07]] · Estadísticas globales *(P10)* | `It 43` · [[CU-SYS-06]] · Integraciones HIS *(P10)* | Construcción |
 
 ---
 
