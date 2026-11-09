@@ -1,0 +1,66 @@
+@startuml cu-global-cliente-desktop
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+
+actor "Usuario" as usr
+actor "Personal\nAdministrativo" as adm
+actor "Médico /\nRadiólogo" as med
+actor "Administrador\ndel Sistema" as sys
+actor "Servidor API" as srv <<system>>
+
+usr <|-- adm
+usr <|-- med
+usr <|-- sys
+
+rectangle "Cliente Desktop (Estaciones de Trabajo Clínicas)" {
+  usecase "CU-COM-01\nIniciar sesión local" as UC_LOGIN
+  usecase "CU-COM-02\nCerrar sesión" as UC_LOGOUT
+
+  ' Admisión
+  usecase "CU-ADM-01 / CU-ADM-10\nCenso y búsqueda de pacientes" as UC_ADM_CENSO
+  usecase "CU-ADM-04 / CU-ADM-05 / CU-ADM-06\nAsignación y agenda de citas" as UC_ADM_CITAS
+  usecase "CU-ADM-08\nGestión de listas de espera" as UC_ADM_ESPERA
+
+  ' Médico / Radiólogo en estación
+  usecase "CU-MED-01 / CU-MED-02\nPrescribir pruebas diagnósticas" as UC_MED_PRESC
+  usecase "CU-MED-05\nRegistrar realización en sala" as UC_MED_SALA
+  usecase "CU-MED-06 / CU-MED-11\nRedactar y firmar informe clínico" as UC_MED_INFORME
+  usecase "CU-MED-07\nDiagnóstico sobre imagen PACS" as UC_MED_PACS
+
+  ' Administrador
+  usecase "CU-SYS-01 / CU-SYS-02\nParámetros y catálogo de pruebas" as UC_SYS_PARAM
+  usecase "CU-SYS-03\nAdministrar roles y permisos (RBAC)" as UC_SYS_RBAC
+  usecase "CU-SYS-04 / CU-SYS-05\nAuditoría y trazabilidad clínica" as UC_SYS_AUDIT
+}
+
+usr --> UC_LOGIN
+usr --> UC_LOGOUT
+
+adm --> UC_ADM_CENSO
+adm --> UC_ADM_CITAS
+adm --> UC_ADM_ESPERA
+
+med --> UC_MED_PRESC
+med --> UC_MED_SALA
+med --> UC_MED_INFORME
+med --> UC_MED_PACS
+
+sys --> UC_SYS_PARAM
+sys --> UC_SYS_RBAC
+sys --> UC_SYS_AUDIT
+
+' Salida hacia la API REST
+UC_LOGIN --> srv
+UC_ADM_CENSO --> srv
+UC_ADM_CITAS --> srv
+UC_ADM_ESPERA --> srv
+UC_MED_PRESC --> srv
+UC_MED_SALA --> srv
+UC_MED_INFORME --> srv
+UC_MED_PACS --> srv
+UC_SYS_PARAM --> srv
+UC_SYS_RBAC --> srv
+UC_SYS_AUDIT --> srv
+@enduml

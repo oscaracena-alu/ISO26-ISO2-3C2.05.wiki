@@ -4,14 +4,6 @@ skinparam packageStyle rect
 skinparam defaultFontName Arial
 skinparam shadowing false
 
-' Estilos generales
-skinparam usecase {
-    BackgroundColor #EBF3F9
-    BorderColor #2B6CB0
-    ArrowColor #4A5568
-    ActorBorderColor #2D3748
-}
-
 title Diagrama de Dependencias de Casos de Uso (Fase de Elaboración / Línea Base)
 
 ' Actores Principales del Núcleo

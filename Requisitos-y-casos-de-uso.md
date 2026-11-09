@@ -60,6 +60,44 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 | RNF-07 | Seguridad | Control de acceso basado en roles (RBAC) | Los privilegios de acceso y acción estarán estrictamente segmentados según el rol (Paciente, Médico, Personal Administrativo, Administrador). |
 | RNF-08 | Mantenibilidad | Modularidad y bajo acoplamiento | El sistema debe mantener una arquitectura modular orientada a contratos, con alta cohesión y dependencias mínimas entre componentes. |
 
+---
+
+## 🏗️ Diagramas Globales de Casos de Uso por Componente
+
+Conforme a la arquitectura desacoplada del sistema ([[Decisiones|D-005]], [[Decisiones|D-009]]) y las restricciones metodológicas (RES-01, RES-02), la especificación del comportamiento del software se descompone en diagramas de casos de uso delimitados por subsistema (*System Boundary*):
+
+<details open>
+<summary><b>🌐 1. Componente Cliente Web (Portal Paciente y Acceso en Movilidad)</b></summary>
+<br>
+
+Modela las interacciones directas del **Paciente** y del **Médico en movilidad** con la interfaz web responsive (HTML5/CSS3/JS modular), comunicándose de forma segura mediante HTTPS/REST con el Servidor API.
+
+![Diagrama CU Cliente Web](img/cu-global-cliente-web.png)
+
+</details>
+
+<details open>
+<summary><b>💻 2. Componente Cliente Desktop (Estaciones de Trabajo Clínicas y de Gestión)</b></summary>
+<br>
+
+Modela el alcance de los puestos fijos hospitalarios empleados por el **Personal Administrativo**, los **Médicos / Radiólogos** en salas de diagnóstico e informes, y el **Administrador del Sistema**, interactuando a través de la aplicación cliente (Java Swing) contra la API del backend.
+
+![Diagrama CU Cliente Desktop](img/cu-global-cliente-desktop.png)
+
+</details>
+
+<details open>
+<summary><b>⚙️ 3. Componente Servidor (Backend Spring Boot REST API)</b></summary>
+<br>
+
+Modela el catálogo de servicios de backend expuestos como API REST sin estado (JWT). Los actores primarios que lo consumen son las propias aplicaciones cliente (**Cliente Web**, **Cliente Desktop**) y el **Temporizador** para tareas automáticas de seguimiento. Los actores secundarios corresponden a los sistemas hospitalarios externos (**HIS / Admisión**, **HCE**, **RIS / PACS** y **PKI**).
+
+![Diagrama CU Servidor](img/cu-global-servidor.png)
+
+</details>
+
+---
+
 # Dependencias entre Casos de Uso y Línea Base de la Arquitectura
 
 ## Casos de Uso - Línea Base de la Arquitectura (Fase de Elaboración)

@@ -33,6 +33,7 @@
 \usepackage{longtable}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage[space]{grffile}
 \usepackage{pdfpages}
 \usepackage{xcolor}
@@ -157,7 +158,10 @@ de usuario identificados (pacientes, médicos, personal administrativo y adminis
 se han derivado formalmente un total de \textbf{45 Casos de Uso} independientes del negocio,
 que actúan como catálogo de base (véase la relación completa con su correspondencia $1:1$
 a requisitos y su prioridad clínica/técnica en el Anexo~\ref{anexo:catalogo-cu},
-Tabla~\ref{tab:catalogo-cu}).
+Tabla~\ref{tab:catalogo-cu}). Asimismo, para reflejar la arquitectura cliente/servidor
+desacoplada del proyecto, estos casos de uso se estructuran en diagramas globales
+específicos para cada componente físico del sistema (\texttt{servidor/}, \texttt{cliente-desktop/}
+y \texttt{cliente-web/}), recogidos formalmente en el Anexo~\ref{anexo:diagramas-componentes}.
 
 \subsection{Estructura del Equipo y Capacidad Operativa}
 El equipo de desarrollo está formado por \textbf{7 miembros}, estructurados en
@@ -774,7 +778,7 @@ Cualquier modificación del propio plan deberá registrarse y revisarse antes de
 % =========================================================================
 % SECCIÓN 7: PLAN DE GESTIÓN Y GARANTÍA DE LA CALIDAD DEL SOFTWARE (SQA · ISO/IEC 25010)
 % =========================================================================
-\section{Plan de Gestión y Garantía de la Calidad del Software (SQA · ISO/IEC 25010)}
+\section{Plan de Gestión y Garantía de la Calidad del Software (ISO/IEC 25010)}
 \label{sec:sqa}
 
 \subsection{Introducción y Objetivos del Plan SQA}
@@ -821,7 +825,7 @@ La subcaracterística de \textbf{Estética de la interfaz de usuario} evalúa en
     \item \textbf{Criterios de implantación en el proyecto:}
     \begin{itemize}[noitemsep,topsep=2pt]
         \item \textit{Cliente de Escritorio} (\texttt{cliente-desktop/}): Disposición ergonómica orientada a estaciones de trabajo hospitalarias con pantallas de alta resolución médica, paletas de colores oscuras/neutras que favorecen el contraste de imágenes radiológicas y consistencia tipográfica en todos los paneles.
-        \item \textit{Cliente Web} (\texttt{cliente-web/}): Diseño completamente responsivo (\textit{responsive design}) que asegura una visualización limpia, adaptativa y sin desbordamientos horizontales tanto en navegadores web de sobremesa como en pantallas táctiles de dispositivos móviles (smartphones y tablets Android e iOS), manteniendo una jerarquía visual clara y espaciados homogéneos.
+        \item \textit{Cliente Web} (\texttt{cliente-web/}): Diseño completamente \textit{responsive} que asegura una visualización limpia, adaptativa y sin desbordamientos horizontales tanto en navegadores web de sobremesa como en pantallas táctiles de dispositivos móviles (smartphones y tablets Android e iOS), manteniendo una jerarquía visual clara y espaciados homogéneos.
     \end{itemize}
 \end{itemize}
 
@@ -1030,7 +1034,44 @@ especificación funcional del sistema y sus prioridades de negocio previas a la 
 \end{longtable}
 \end{small}
 
-\newpage
+\clearpage
+\subsection{Diagramas Globales de Casos de Uso por Componente}
+\label{anexo:diagramas-componentes}
+
+Conforme a la arquitectura desacoplada multicapa del proyecto y el principio de separación de responsabilidades entre clientes y servidor, el comportamiento del sistema se delimita mediante diagramas de casos de uso específicos para cada subsistema ejecutable (\textit{system boundary}):
+
+\begin{enumerate}
+    \item \textbf{Componente Cliente Web (\texttt{cliente-web/}):} Modela la interacción de los pacientes y los médicos en movilidad mediante una aplicación web con diseño \textit{responsive} (HTML5/CSS3/JS modular), comunicándose de forma segura mediante HTTPS/REST con el backend (véase la Figura~\ref{fig:cu-cliente-web}).
+    \item \textbf{Componente Cliente Desktop (\texttt{cliente-desktop/}):} Modela las estaciones de trabajo clínicas hospitalarias para el personal de admisión, médicos/radiólogos en salas de diagnóstico e informes, y el administrador del sistema (Java Swing), consumiendo los servicios del backend (véase la Figura~\ref{fig:cu-cliente-desktop}).
+    \item \textbf{Componente Servidor (\texttt{servidor/}):} Modela los servicios expuestos por la API REST en Spring Boot bajo autenticación JWT sin estado. Sus actores primarios son las propias aplicaciones cliente y el temporizador en segundo plano, interactuando con los sistemas hospitalarios externos (HIS, HCE, RIS/PACS y PKI) como actores secundarios (véase la Figura~\ref{fig:cu-servidor}).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{../img/cu-global-cliente-web.png}
+    \caption{Diagrama global de casos de uso del componente Cliente Web.}
+    \label{fig:cu-cliente-web}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{../img/cu-global-cliente-desktop.png}
+    \caption{Diagrama global de casos de uso del componente Cliente Desktop.}
+    \label{fig:cu-cliente-desktop}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{../img/cu-global-servidor.png}
+    \caption{Diagrama global de casos de uso del componente Servidor (API REST).}
+    \label{fig:cu-servidor}
+\end{figure}
+
+\clearpage
 \section{Matrices Formales de Estimación RADIT}
 \label{anexo:estimacion-radit}
 

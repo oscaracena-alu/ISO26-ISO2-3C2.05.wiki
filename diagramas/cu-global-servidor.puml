@@ -1,0 +1,57 @@
+@startuml cu-global-servidor
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+
+' Clientes y temporizadores como actores primarios
+actor "Cliente Web" as c_web <<system>>
+actor "Cliente Desktop" as c_desk <<system>>
+actor "Temporizador" as timer <<clock>>
+
+' Sistemas externos como actores secundarios
+actor "HIS / Admisión\nHospitalaria" as his <<system>>
+actor "Historia Clínica\n(HCE)" as hce <<system>>
+actor "RIS / PACS\n(DICOM)" as pacs <<system>>
+actor "PKI / Firma\nDigital" as pki <<system>>
+
+rectangle "Servidor Backend (Spring Boot REST API)" {
+  usecase "CU-COM-01\nAutenticar credenciales y expedir JWT" as UC_AUTH
+  usecase "CU-ADM-01 / CU-ADM-10\nGestionar censo y sincronizar pacientes" as UC_SRV_PAC
+  usecase "CU-ADM-04 / CU-ADM-05 / CU-ADM-06\nGestionar agendas, citas y asignación" as UC_SRV_CITAS
+  usecase "CU-MED-01 / CU-MED-02\nProcesar y almacenar prescripciones" as UC_SRV_PRESC
+  usecase "CU-MED-05\nRegistrar realización e incidencias en sala" as UC_SRV_SALA
+  usecase "CU-MED-06 / CU-MED-11\nGestionar ciclo de vida de informes clínicos" as UC_SRV_INF
+  usecase "CU-MED-07\nServir metadatos y streaming de imágenes DICOM" as UC_SRV_DICOM
+  usecase "CU-MED-02\nGenerar citas de seguimiento periódico" as UC_SRV_BATCH
+  usecase "CU-SYS-03 / CU-SYS-04 / CU-SYS-05\nValidar RBAC y registrar auditoría" as UC_SRV_RBAC
+  usecase "CU-SYS-01 / CU-SYS-02\nMantener catálogos maestros y configuración" as UC_SRV_CAT
+}
+
+' Consumo por parte de clientes
+c_web --> UC_AUTH
+c_web --> UC_SRV_CITAS
+c_web --> UC_SRV_INF
+c_web --> UC_SRV_DICOM
+
+c_desk --> UC_AUTH
+c_desk --> UC_SRV_PAC
+c_desk --> UC_SRV_CITAS
+c_desk --> UC_SRV_PRESC
+c_desk --> UC_SRV_SALA
+c_desk --> UC_SRV_INF
+c_desk --> UC_SRV_DICOM
+c_desk --> UC_SRV_CAT
+c_desk --> UC_SRV_RBAC
+
+timer --> UC_SRV_BATCH
+
+' Interacción con sistemas externos
+UC_SRV_PAC --> his
+UC_SRV_CITAS --> his
+UC_SRV_PRESC --> hce
+UC_SRV_INF --> hce
+UC_SRV_INF --> pki
+UC_SRV_SALA --> pacs
+UC_SRV_DICOM --> pacs
+@enduml

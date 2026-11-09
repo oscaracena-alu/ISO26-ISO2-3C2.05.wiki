@@ -1,0 +1,58 @@
+@startuml cu-global-cliente-web
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+
+actor "Usuario\n(Autenticado)" as usr
+actor "Paciente" as pac
+actor "Médico\n(Móvil)" as med
+actor "Servidor API" as srv <<system>>
+
+usr <|-- pac
+usr <|-- med
+
+rectangle "Cliente Web (Responsive)" {
+  ' Casos de uso comunes
+  usecase "CU-COM-01\nIniciar sesión" as UC_LOGIN
+  usecase "CU-COM-02\nCerrar sesión" as UC_LOGOUT
+  usecase "CU-COM-03\nGestionar perfil y notificaciones" as UC_PERFIL
+
+  ' Casos de uso paciente
+  usecase "CU-PAC-01\nConsultar citas programadas" as UC_PAC_CITAS
+  usecase "CU-PAC-02\nConfirmar o solicitar cambio de cita" as UC_PAC_GEST_CITA
+  usecase "CU-PAC-04\nConsultar historial e informes" as UC_PAC_HIST
+  usecase "CU-PAC-06\nCumplimentar encuesta satisfacción" as UC_PAC_ENCUESTA
+  usecase "CU-PAC-07\nConsultar seguimiento periódico" as UC_PAC_SEGUIM
+
+  ' Casos de uso médico (movilidad)
+  usecase "CU-MED-03\nConsultar estado de prescripciones" as UC_MED_SOLIC
+  usecase "CU-MED-07\nVisualizar informe y visor DICOM web" as UC_MED_DICOM
+}
+
+' Interacciones con actores humanos
+usr --> UC_LOGIN
+usr --> UC_LOGOUT
+usr --> UC_PERFIL
+
+pac --> UC_PAC_CITAS
+pac --> UC_PAC_GEST_CITA
+pac --> UC_PAC_HIST
+pac --> UC_PAC_ENCUESTA
+pac --> UC_PAC_SEGUIM
+
+med --> UC_MED_SOLIC
+med --> UC_MED_DICOM
+
+' Conexiones hacia el Servidor Backend
+UC_LOGIN --> srv
+UC_LOGOUT --> srv
+UC_PERFIL --> srv
+UC_PAC_CITAS --> srv
+UC_PAC_GEST_CITA --> srv
+UC_PAC_HIST --> srv
+UC_PAC_ENCUESTA --> srv
+UC_PAC_SEGUIM --> srv
+UC_MED_SOLIC --> srv
+UC_MED_DICOM --> srv
+@enduml
