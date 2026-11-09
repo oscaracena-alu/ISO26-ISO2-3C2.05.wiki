@@ -17,7 +17,7 @@
 
 | ID RF &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Requisito Funcional | ID CU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Caso de Uso | Actor Principal | Actores Secundarios / Externos | Descripción del Caso de Uso |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **RF-ADM-01** | Dar de alta a un paciente | **CU-ADM-01** | Dar de alta a paciente | Personal Administrativo | Servidor, Admisión / HIS | Registrar nuevos pacientes en el sistema validando unicidad identificativa (DNI/SIP) y registrando sus datos demográficos y de contacto. |
+| **RF-ADM-01** | Dar de alta a un paciente | [[CU-ADM-01]] | Dar de alta a paciente | Personal Administrativo | Servidor, Admisión / HIS | Registrar nuevos pacientes en el sistema validando unicidad identificativa (DNI/SIP) y registrando sus datos demográficos y de contacto. |
 | **RF-ADM-02** | Modificar datos de un paciente | **CU-ADM-02** | Modificar datos de paciente | Personal Administrativo | Servidor, Admisión / HIS | Actualizar la información de filiación, cobertura administrativa o canales de contacto de un paciente existente. |
 | **RF-ADM-03** | Dar de baja a un paciente | **CU-ADM-03** | Dar de baja a paciente | Personal Administrativo | Servidor, Admisión / HIS | Tramitar la baja o desactivación lógica de un paciente en el censo activo del sistema. |
 | **RF-ADM-04** | Asignar cita para prueba solicitada | **CU-ADM-04** | Asignar cita diagnóstica | Personal Administrativo | Servidor, Admisión / HIS | Programar fecha, hora y sala diagnóstica para peticiones prescritas por facultativos, validando agendas y evitando solapamientos. |
