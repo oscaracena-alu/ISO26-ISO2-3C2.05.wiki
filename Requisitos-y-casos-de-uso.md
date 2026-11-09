@@ -64,7 +64,7 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 
 ## 🏗️ Diagramas Globales de Casos de Uso por Componente
 
-Conforme a la arquitectura desacoplada del sistema ([[Decisiones|D-005]], [[Decisiones|D-009]]) y las restricciones metodológicas (RES-01, RES-02), la especificación del comportamiento del software se descompone en diagramas de casos de uso delimitados por subsistema (*System Boundary*):
+Conforme a la arquitectura desacoplada del sistema (decisiones `D-005` y `D-009`) y las restricciones metodológicas (`RES-01` y `RES-02`), la especificación del comportamiento del software se descompone en diagramas de casos de uso delimitados por subsistema (*System Boundary*):
 
 <details open>
 <summary><b>🌐 1. Componente Cliente Web (Portal Paciente y Acceso en Movilidad)</b></summary>
