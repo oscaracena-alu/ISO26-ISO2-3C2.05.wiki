@@ -1,0 +1,121 @@
+@startuml cu-global-sintetico
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontSize 11
+skinparam usecaseFontSize 10
+skinparam actorFontSize 11
+skinparam ranksep 45
+skinparam nodesep 18
+
+actor "Usuario\n(Autenticado)" as usr
+actor "Paciente" as pac
+actor "Personal\nAdministrativo" as adm
+actor "Médico /\nRadiólogo" as med
+actor "Administrador\ndel Sistema" as sys
+actor "Temporizador" as timer <<clock>>
+
+usr <|-- pac
+usr <|-- adm
+usr <|-- med
+usr <|-- sys
+
+actor "HIS / Admisión\nHospitalaria" as his <<system>>
+actor "Historia Clínica\n(HCE)" as hce <<system>>
+actor "RIS / PACS\n(DICOM)" as pacs <<system>>
+actor "PKI / Firma\nDigital" as pki <<system>>
+
+rectangle "Sistema Integral de Gestión de Radiodiagnóstico (RIS SESCAM) [Vista Sintética]" {
+
+  ' COLUMNA 1 (IZQUIERDA)
+  package "Servicios Transversales y Seguridad" as pkg_com {
+    usecase "CU-COM-01 / CU-COM-02\nAutenticación y sesiones (JWT)\n[Web / Desktop]" as UC_LOGIN
+    usecase "CU-COM-03 a CU-COM-06\nGestión de perfil, avisos y RGPD\n[Web]" as UC_PERFIL
+  }
+
+  package "Portal del Paciente" as pkg_pac {
+    usecase "CU-PAC-01 / CU-PAC-02\nConsultar y gestionar citas\n[Web]" as UC_PAC_CITAS
+    usecase "CU-PAC-04\nConsultar historial e informes\n[Web]" as UC_PAC_HIST
+    usecase "CU-PAC-05 / CU-PAC-06\nIncidencias y encuestas de calidad\n[Web]" as UC_PAC_ENCUESTA
+    usecase "CU-PAC-07\nConsultar seguimiento periódico\n[Web]" as UC_PAC_SEGUIM
+  }
+
+  package "Admisión y Gestión de Citas" as pkg_adm {
+    usecase "CU-ADM-01 a CU-ADM-03 / CU-ADM-10\nCenso, filiación y búsqueda de pacientes\n[Desktop]" as UC_ADM_CENSO
+    usecase "CU-ADM-04 a CU-ADM-07\nAsignación, reprogramación y agendas\n[Desktop]" as UC_ADM_CITAS
+    usecase "CU-ADM-08 / CU-ADM-09\nGestión de listas de espera y reportes\n[Desktop]" as UC_ADM_ESPERA
+  }
+
+  ' COLUMNA 2 (DERECHA)
+  package "Área Clínica y Diagnóstico" as pkg_med {
+    usecase "CU-MED-01 / CU-MED-02 / CU-MED-09 / CU-MED-10\nPrescripción diagnóstica y seguimiento\n[Desktop]" as UC_MED_PRESC
+    usecase "CU-MED-03 / CU-MED-04 / CU-MED-12\nMonitorización, agendas y alertas críticas\n[Web / Desktop]" as UC_MED_SOLIC
+    usecase "CU-MED-05\nRegistrar realización en sala e incidencias\n[Desktop]" as UC_MED_SALA
+    usecase "CU-MED-06 / CU-MED-11\nDictamen clínico y firma digital (PKI)\n[Desktop]" as UC_MED_INFORME
+    usecase "CU-MED-07\nDiagnóstico sobre imagen médica PACS/DICOM\n[Web / Desktop]" as UC_MED_PACS
+    usecase "CU-MED-02 (Batch)\nGeneración desatendida de citas periódicas\n[Servicio Backend]" as UC_MED_BATCH
+  }
+
+  package "Administración y Auditoría" as pkg_sys {
+    usecase "CU-SYS-01 / CU-SYS-02\nParámetros globales y catálogo de pruebas\n[Desktop]" as UC_SYS_PARAM
+    usecase "CU-SYS-03\nAdministrar roles y permisos (RBAC)\n[Desktop]" as UC_SYS_RBAC
+    usecase "CU-SYS-04 / CU-SYS-05\nAuditoría transaccional y accesos clínicos\n[Desktop]" as UC_SYS_AUDIT
+    usecase "CU-SYS-06 a CU-SYS-10\nIntegraciones, recursos técnicos y monitorización\n[Desktop]" as UC_SYS_SALAS
+  }
+
+}
+
+' ALINEACIÓN EN 2 COLUMNAS HORIZONTALES
+pkg_com -[hidden]down-> pkg_pac
+pkg_pac -[hidden]down-> pkg_adm
+
+pkg_med -[hidden]down-> pkg_sys
+
+pkg_com -[hidden]right-> pkg_med
+pkg_adm -[hidden]right-> pkg_sys
+
+usr --> UC_LOGIN
+usr --> UC_PERFIL
+
+pac --> UC_PAC_CITAS
+pac --> UC_PAC_HIST
+pac --> UC_PAC_ENCUESTA
+pac --> UC_PAC_SEGUIM
+
+adm --> UC_ADM_CENSO
+adm --> UC_ADM_CITAS
+adm --> UC_ADM_ESPERA
+
+med --> UC_MED_PRESC
+med --> UC_MED_SOLIC
+med --> UC_MED_SALA
+med --> UC_MED_INFORME
+med --> UC_MED_PACS
+
+sys --> UC_SYS_PARAM
+sys --> UC_SYS_RBAC
+sys --> UC_SYS_AUDIT
+sys --> UC_SYS_SALAS
+
+timer --> UC_MED_BATCH
+
+UC_ADM_CENSO --> his
+UC_ADM_CITAS --> his
+UC_PAC_CITAS --> his
+
+UC_MED_PRESC --> hce
+UC_MED_INFORME --> hce
+UC_PAC_HIST --> hce
+
+UC_MED_INFORME --> pki
+
+UC_MED_SALA --> pacs
+UC_MED_PACS --> pacs
+
+UC_SYS_SALAS --> his
+UC_SYS_SALAS --> hce
+UC_SYS_SALAS --> pacs
+UC_SYS_SALAS --> pki
+
+@enduml

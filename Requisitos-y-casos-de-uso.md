@@ -4,14 +4,14 @@ En esta sección se detallan los actores identificados, el catálogo de requisit
 
 ## Actores del Sistema
 
-### Actores Humanos 
+### Actores Humanos
 * **Usuario del Sistema (Abstracto):** Actor base del que heredan todos los perfiles. Agrupa la autenticación local segura, logout y gestión básica de perfil.
 * **Paciente:** Usuario asistencial que consulta y gestiona sus citas, revisa su histórico de pruebas, recibe avisos y comunica incidencias.
 * **Médico:** Facultativo clínico que prescribe pruebas diagnósticas y de seguimiento, consulta agendas de realización, emite informes y visualiza imágenes médicas. Hereda las funcionalidades personales del Paciente.
 * **Personal Administrativo / Admisión:** Gestiona el censo de pacientes, asigna y reprograma citas, administra las agendas diarias de facultativos y gestiona listas de espera.
 * **Administrador del Sistema:** Responsable de la configuración de parámetros globales, catálogo de tipos de prueba, gestión de roles/permisos (RBAC), auditoría e infraestructura.
 
-### Actores Sistema / Temporizadores 
+### Actores Sistema / Temporizadores
 * **Aplicación Cliente:** Cliente de escritorio o cliente web (con diseño responsive multidispositivo) que consume los servicios de la API del servidor.
 * **SSO Corporativo (Evolución Futura):** Proveedor de identidad federada del hospital/SESCAM. Según la decisión `D-006`, la integración con SSO queda pospuesta como evolución futura, empleando el sistema autenticación local segura en base de datos para la versión actual.
 * **Historia Clínica Electrónica (HCE):** Sistema externo para consulta y sincronización de antecedentes y datos clínicos.
@@ -59,6 +59,22 @@ En esta sección se detallan los requisitos funcionales y su correspondencia con
 | RNF-06 | Seguridad | Trazabilidad y auditoría de datos clínicos | El sistema debe registrar un histórico inmutable y auditable de accesos y modificaciones sobre informes, pruebas y datos médicos. |
 | RNF-07 | Seguridad | Control de acceso basado en roles (RBAC) | Los privilegios de acceso y acción estarán estrictamente segmentados según el rol (Paciente, Médico, Personal Administrativo, Administrador). |
 | RNF-08 | Mantenibilidad | Modularidad y bajo acoplamiento | El sistema debe mantener una arquitectura modular orientada a contratos, con alta cohesión y dependencias mínimas entre componentes. |
+
+---
+
+## 🗺️ Diagrama Global de Casos de Uso del Sistema (End-to-End)
+
+Como síntesis arquitectural y funcional de extremo a extremo, este diagrama consolida los **45 Casos de Uso** del catálogo bajo un único límite del sistema (*System Boundary*), estructurado en los 5 paquetes modulares del proyecto. Modela la interacción unificada con los actores primarios (humanos y temporizador) y los sistemas externos hospitalarios (HIS, HCE, RIS/PACS y PKI), identificando además los canales de acceso mediante los que se prestan las funcionalidades (`[Web]`, `[Desktop]` o `[Web / Desktop]`):
+
+<details open>
+<summary><b>📐 Diagrama de Casos de Uso Global (Catálogo Completo de 45 Casos de Uso)</b></summary>
+<br>
+
+![Diagrama Global de Casos de Uso](img/cu-global-sintetico.png)
+
+*Archivos fuente PlantUML: [`diagramas/cu-global.puml`](diagramas/cu-global.puml) (exhaustivo con los 45 casos de uso 1:1) y [`diagramas/cu-global-sintetico.puml`](diagramas/cu-global-sintetico.puml) (vista sintética/ejecutiva).*
+
+</details>
 
 ---
 

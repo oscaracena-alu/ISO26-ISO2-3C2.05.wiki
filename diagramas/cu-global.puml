@@ -1,0 +1,218 @@
+@startuml cu-global
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontSize 11
+skinparam usecaseFontSize 10
+skinparam actorFontSize 11
+skinparam ranksep 50
+skinparam nodesep 16
+
+' ============================================================================
+' ACTORES PRIMARIOS (HUMANOS Y TEMPORIZADOR)
+' ============================================================================
+actor "Usuario\n(Autenticado)" as usr
+actor "Paciente" as pac
+actor "Personal\nAdministrativo" as adm
+actor "Médico /\nRadiólogo" as med
+actor "Administrador\ndel Sistema" as sys
+actor "Temporizador" as timer <<clock>>
+
+usr <|-- pac
+usr <|-- adm
+usr <|-- med
+usr <|-- sys
+
+' ============================================================================
+' ACTORES SECUNDARIOS (SISTEMAS EXTERNOS HOSPITALARIOS)
+' ============================================================================
+actor "HIS / Admisión\nHospitalaria" as his <<system>>
+actor "Historia Clínica\n(HCE)" as hce <<system>>
+actor "RIS / PACS\n(DICOM)" as pacs <<system>>
+actor "PKI / Firma\nDigital" as pki <<system>>
+
+' ============================================================================
+' LÍMITE DEL SISTEMA: CATÁLOGO COMPLETO DE LOS 45 CASOS DE USO (RIS SESCAM)
+' Organizado en 2 columnas maestras para aprovechamiento horizontal
+' ============================================================================
+rectangle "Sistema Integral de Gestión de Radiodiagnóstico (RIS SESCAM)" {
+
+  ' ==========================================================================
+  ' COLUMNA 1 (IZQUIERDA): MÓDULOS TRANSVERSAL, PACIENTE Y ADMISIÓN (23 CUs)
+  ' ==========================================================================
+  package "Módulo Común (Servicios Transversales)" as pkg_com {
+    usecase "CU-COM-01\nAutenticación / Inicio de sesión\n[Web / Desktop]" as UC_COM_01
+    usecase "CU-COM-02\nCierre de sesión (Logout)\n[Web / Desktop]" as UC_COM_02
+    usecase "CU-COM-03\nConsultar y gestionar perfil\n[Web]" as UC_COM_03
+    usecase "CU-COM-04\nConfigurar canal notificaciones\n[Web]" as UC_COM_04
+    usecase "CU-COM-05\nRecuperar credenciales\n[Web]" as UC_COM_05
+    usecase "CU-COM-06\nConsentimientos y RGPD\n[Web]" as UC_COM_06
+  }
+
+  package "Módulo Portal Paciente" as pkg_pac {
+    usecase "CU-PAC-01\nConsultar citas programadas\n[Web]" as UC_PAC_01
+    usecase "CU-PAC-02\nGestionar cita (confirmar/cambiar/cancelar)\n[Web]" as UC_PAC_02
+    usecase "CU-PAC-03\nRecibir avisos y recordatorios\n[Web]" as UC_PAC_03
+    usecase "CU-PAC-04\nConsultar historial e informes\n[Web]" as UC_PAC_04
+    usecase "CU-PAC-05\nComunicar incidencias / reclamaciones\n[Web]" as UC_PAC_05
+    usecase "CU-PAC-06\nCumplimentar encuesta satisfacción\n[Web]" as UC_PAC_06
+    usecase "CU-PAC-07\nConsultar seguimiento periódico\n[Web]" as UC_PAC_07
+  }
+
+  package "Módulo Personal Administrativo / Admisión" as pkg_adm {
+    usecase "CU-ADM-01\nDar de alta a un paciente\n[Desktop]" as UC_ADM_01
+    usecase "CU-ADM-02\nModificar datos demográficos\n[Desktop]" as UC_ADM_02
+    usecase "CU-ADM-03\nBaja / desactivación lógica paciente\n[Desktop]" as UC_ADM_03
+    usecase "CU-ADM-04\nAsignar cita para prueba\n[Desktop]" as UC_ADM_04
+    usecase "CU-ADM-05\nReprogramar cita diagnóstica\n[Desktop]" as UC_ADM_05
+    usecase "CU-ADM-06\nCancelar cita agendada\n[Desktop]" as UC_ADM_06
+    usecase "CU-ADM-07\nGestionar agendas de facultativos\n[Desktop]" as UC_ADM_07
+    usecase "CU-ADM-08\nGestionar listas de espera y huecos\n[Desktop]" as UC_ADM_08
+    usecase "CU-ADM-09\nGenerar informes operativos\n[Desktop]" as UC_ADM_09
+    usecase "CU-ADM-10\nBuscar y consultar expedientes\n[Desktop]" as UC_ADM_10
+  }
+
+  ' ==========================================================================
+  ' COLUMNA 2 (DERECHA): MÓDULOS ASISTENCIAL/MÉDICO Y ADMINISTRADOR (22 CUs)
+  ' ==========================================================================
+  package "Módulo Médico y Radiológico" as pkg_med {
+    usecase "CU-MED-01\nSolicitar / prescribir prueba\n[Desktop]" as UC_MED_01
+    usecase "CU-MED-02\nPrescribir seguimiento periódico\n[Desktop / Batch]" as UC_MED_02
+    usecase "CU-MED-03\nMonitorizar estado solicitudes\n[Web]" as UC_MED_03
+    usecase "CU-MED-04\nConsultar disponibilidad salas/agendas\n[Desktop]" as UC_MED_04
+    usecase "CU-MED-05\nRegistrar realización en sala\n[Desktop]" as UC_MED_05
+    usecase "CU-MED-06\nRedactar y emitir dictamen\n[Desktop]" as UC_MED_06
+    usecase "CU-MED-07\nConsultar informes e imágenes DICOM\n[Web / Desktop]" as UC_MED_07
+    usecase "CU-MED-08\nConsultar estadísticas asistenciales\n[Desktop]" as UC_MED_08
+    usecase "CU-MED-09\nModificar/cancelar prescripción\n[Desktop]" as UC_MED_09
+    usecase "CU-MED-10\nAdjuntar documentación clínica\n[Desktop]" as UC_MED_10
+    usecase "CU-MED-11\nFirmar digitalmente informe\n[Desktop]" as UC_MED_11
+    usecase "CU-MED-12\nRecibir alertas e incidencias críticas\n[Desktop]" as UC_MED_12
+  }
+
+  package "Módulo Administrador del Sistema" as pkg_sys {
+    usecase "CU-SYS-01\nConfigurar parámetros globales\n[Desktop]" as UC_SYS_01
+    usecase "CU-SYS-02\nGestionar catálogo tipos de prueba\n[Desktop]" as UC_SYS_02
+    usecase "CU-SYS-03\nGestionar roles y permisos (RBAC)\n[Desktop]" as UC_SYS_03
+    usecase "CU-SYS-04\nAuditar operaciones del sistema\n[Desktop]" as UC_SYS_04
+    usecase "CU-SYS-05\nAuditar accesos clínicos y DICOM\n[Desktop]" as UC_SYS_05
+    usecase "CU-SYS-06\nConfigurar integraciones externas\n[Desktop]" as UC_SYS_06
+    usecase "CU-SYS-07\nGenerar estadísticas y reportes de uso\n[Desktop]" as UC_SYS_07
+    usecase "CU-SYS-08\nGestionar salas y espacios\n[Desktop]" as UC_SYS_08
+    usecase "CU-SYS-09\nGestionar equipos y recursos\n[Desktop]" as UC_SYS_09
+    usecase "CU-SYS-10\nMonitorizar salud de la plataforma\n[Desktop]" as UC_SYS_10
+  }
+
+}
+
+' ============================================================================
+' ALINEACIÓN HORIZONTAL EN DOS COLUMNAS MAESTRAS (BALANCE 23 vs 22 CUs)
+' ============================================================================
+pkg_com -[hidden]down-> pkg_pac
+pkg_pac -[hidden]down-> pkg_adm
+
+pkg_med -[hidden]down-> pkg_sys
+
+pkg_com -[hidden]right-> pkg_med
+pkg_adm -[hidden]right-> pkg_sys
+
+' ============================================================================
+' ENLACES DE ACTORES PRIMARIOS
+' ============================================================================
+' Usuario (Transversales)
+usr --> UC_COM_01
+usr --> UC_COM_02
+usr --> UC_COM_03
+usr --> UC_COM_04
+usr --> UC_COM_05
+usr --> UC_COM_06
+
+' Paciente
+pac --> UC_PAC_01
+pac --> UC_PAC_02
+pac --> UC_PAC_03
+pac --> UC_PAC_04
+pac --> UC_PAC_05
+pac --> UC_PAC_06
+pac --> UC_PAC_07
+
+' Personal Administrativo
+adm --> UC_ADM_01
+adm --> UC_ADM_02
+adm --> UC_ADM_03
+adm --> UC_ADM_04
+adm --> UC_ADM_05
+adm --> UC_ADM_06
+adm --> UC_ADM_07
+adm --> UC_ADM_08
+adm --> UC_ADM_09
+adm --> UC_ADM_10
+
+' Médico / Radiólogo
+med --> UC_MED_01
+med --> UC_MED_02
+med --> UC_MED_03
+med --> UC_MED_04
+med --> UC_MED_05
+med --> UC_MED_06
+med --> UC_MED_07
+med --> UC_MED_08
+med --> UC_MED_09
+med --> UC_MED_10
+med --> UC_MED_11
+med --> UC_MED_12
+
+' Administrador del Sistema
+sys --> UC_SYS_01
+sys --> UC_SYS_02
+sys --> UC_SYS_03
+sys --> UC_SYS_04
+sys --> UC_SYS_05
+sys --> UC_SYS_06
+sys --> UC_SYS_07
+sys --> UC_SYS_08
+sys --> UC_SYS_09
+sys --> UC_SYS_10
+
+' Temporizador
+timer --> UC_MED_02
+
+' ============================================================================
+' ENLACES A SISTEMAS EXTERNOS HOSPITALARIOS
+' ============================================================================
+' HIS / Admisión Hospitalaria
+UC_ADM_01 --> his
+UC_ADM_02 --> his
+UC_ADM_03 --> his
+UC_ADM_04 --> his
+UC_ADM_05 --> his
+UC_ADM_06 --> his
+UC_ADM_07 --> his
+UC_ADM_10 --> his
+UC_PAC_01 --> his
+UC_PAC_02 --> his
+
+' Historia Clínica Electrónica (HCE)
+UC_MED_01 --> hce
+UC_MED_02 --> hce
+UC_MED_06 --> hce
+UC_MED_09 --> hce
+UC_MED_10 --> hce
+UC_MED_11 --> hce
+UC_PAC_04 --> hce
+
+' RIS / PACS (DICOM)
+UC_MED_05 --> pacs
+UC_MED_07 --> pacs
+
+' PKI / Firma Digital
+UC_MED_11 --> pki
+
+' Configurador de integraciones
+UC_SYS_06 --> his
+UC_SYS_06 --> hce
+UC_SYS_06 --> pacs
+UC_SYS_06 --> pki
+
+@enduml

@@ -1035,6 +1035,26 @@ especificación funcional del sistema y sus prioridades de negocio previas a la 
 \end{small}
 
 \clearpage
+\subsection{Diagrama de Casos de Uso Global del Sistema}
+\label{anexo:diagrama-global}
+
+Como visión unificada de extremo a extremo (\textit{end-to-end}), el Diagrama Global de Casos de Uso (Figura~\ref{fig:cu-global}) consolida los \textbf{45 Casos de Uso} del catálogo dentro de una única frontera del sistema (\textit{System Boundary}), articulados en torno a los cinco módulos funcionales: \textit{Módulo Común}, \textit{Módulo Paciente}, \textit{Módulo Personal de Admisión}, \textit{Módulo Médico y Radiológico} y \textit{Módulo Administrador del Sistema}.
+
+En dicho modelo:
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item Los actores primarios humanos heredan del actor abstracto \textbf{Usuario (Autenticado)}, consumiendo las capacidades del sistema a través de sus respectivos canales de despliegue (\texttt{[Web]}, \texttt{[Desktop]} o \texttt{[Web/Desktop]}).
+    \item El actor \textbf{Temporizador} (\texttt{<<clock>>}) activa de forma autónoma las tareas desatendidas en segundo plano asociadas al seguimiento periódico (\texttt{CU-MED-02}).
+    \item Los actores secundarios representan los sistemas hospitalarios externos del SESCAM (\textbf{HIS / Admisión Hospitalaria}, \textbf{Historia Clínica Electrónica [HCE]}, \textbf{RIS/PACS [DICOM]} y \textbf{PKI / Firma Digital}), delimitando formalmente las fronteras de interoperabilidad.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../img/cu-global-sintetico.png}
+    \caption{Diagrama global de casos de uso del Sistema Integral de Radiodiagnóstico (SESCAM).}
+    \label{fig:cu-global}
+\end{figure}
+
+\clearpage
 \subsection{Diagramas Globales de Casos de Uso por Componente}
 \label{anexo:diagramas-componentes}
 
