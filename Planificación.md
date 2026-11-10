@@ -141,7 +141,7 @@ Conforme al acuerdo **`D-019`** (formalizado en el [[Acta 04]]), el **06/11/2026
 * **Cómputo en el Gantt:** **37 días** (indexados del Día 0 al Día 36). Al iniciarse el calendario activo en el Día 1, supone una duración de **36 días laborables** de desarrollo activo, integración y cierre (~7,2 semanas lectivas):
   * **Fase de Elaboración (It 01--09):** 7,3 días (Días 1 a 8) → *Arranque el 06/11/2026 con la Iteración 1*.
   * **Fase de Construcción (It 10--45):** 27,0 días (Días 8 a 34) → *El desarrollo de todos los casos de uso concluye en el Día 34*.
-  * **Fase de Transición (It N):** 1,4 días (Días 35 y 36) → *Pruebas de aceptación, empaquetado Maven y manuales tras el periodo de vacaciones (cerrando el 13 de enero de 2027)*.
+  * **Fase de Transición (It N):** 1,4 días (Días 35 y 36) → *Pruebas de aceptación, empaquetado Maven y manuales tras el periodo de vacaciones (cerrando el 12 de enero de 2027)*.
 
 <details open>
 <summary><b>📊 Ver Diagrama de Gantt y Cronograma de Barras - Escenario B (10 h/sem · 37 días)</b></summary>
@@ -155,7 +155,7 @@ Conforme al acuerdo **`D-019`** (formalizado en el [[Acta 04]]), el **06/11/2026
 
 ### 5.3. Agenda Operativa Real y Calendario de Entregas (Escenario B)
 
-Dado que la Fase de Inicio (It 0) se completó con anterioridad, el acuerdo **`D-019`** (formalizado en [[Acta 04]]) sitúa el **06/11/2026 como el Día 1 de la Iteración 1** (Ronda 1 de Elaboración). Los **36 días laborables** de desarrollo activo se proyectan sobre el calendario académico real, descontando fines de semana, los festivos del **Puente de la Constitución e Inmaculada (7 y 8 de diciembre)** y el **receso por vacaciones (del 24 de diciembre al 6 de enero)**:
+Dado que la Fase de Inicio (It 0) se completó con anterioridad, el acuerdo **`D-019`** (formalizado en [[Acta 04]]) sitúa el **06/11/2026 como el Día 1 de la Iteración 1** (Ronda 1 de Elaboración). Los **36 días laborables** de desarrollo activo se proyectan sobre el calendario académico real, descontando fines de semana, el festivo de la **Inmaculada Concepción (8 de diciembre)** y el **receso por vacaciones (del 24 de diciembre al 6 de enero)**:
 
 | Semana | Fechas Reales | Días Lab. | Rondas / Actividad Operativa | Hito SemVer / Release |
 | :---: | :---: | :---: | :--- | :---: |
@@ -163,12 +163,12 @@ Dado que la Fase de Inicio (It 0) se completó con anterioridad, el acuerdo **`D
 | **Semana 2** | 16/11 al 20/11 | Días 7 a 11 | **Ronda 02 (cierre):** Prescripción médica.<br>**Ronda 03:** Cita diagnóstica, Registro en sala y Visor DICOM.<br>**Ronda 04 (inicio):** Redacción informe y Reprogramar cita. | 🏛️ **`v0.3.0-alpha`**<br>*(Mar 17/11 · **Línea Base**)* |
 | **Semana 3** | 23/11 al 27/11 | Días 12 a 16 | **Fase de Construcción:**<br>Cierre R04, **Ronda 05** (Firma digital, Anulación cita) y **Ronda 06** (Historial paciente, Cancelación prescripción). | 🚀 **`v0.6.0-beta`**<br>*(Jue 26/11 · Flujo Clínico)* |
 | **Semana 4** | 30/11 al 04/12 | Días 17 a 21 | **Rondas 07 y 08:** Parámetros sistema, Salas diagnósticas, Equipos técnicos, Listas de espera y Agendas de facultativo. | — |
-| **Semana 5** | 07/12 al 11/12<br>*(Festivos 7 y 8)* | Días 22 a 24 | **Rondas 09 y 10:** Documentación clínica, Baja de paciente, Modificaciones censales y Canal notificaciones. | 🚀 **`v0.10.0-beta`**<br>*(Mié 09/12 · Gestión Censal)* |
-| **Semana 6** | 14/12 al 18/12 | Días 25 a 29 | **Rondas 11 y 12:** Alertas médicas, Recordatorios de citas, Auditoría clínica y accesos DICOM. | — |
-| **Semana 7** | 21/12 al 23/12 | Días 30 a 32 | **Ronda 13:** Encuestas de satisfacción, Incidencias y Gestión de consentimientos RGPD. | *(Cierre de periodo)* |
+| **Semana 5** | 07/12 al 11/12<br>*(Festivo 8)* | Días 22 a 25 | **Rondas 09 y 10:** Documentación clínica, Baja de paciente, Modificaciones censales y Canal notificaciones. | 🚀 **`v0.10.0-beta`**<br>*(Mié 09/12 · Gestión Censal)* |
+| **Semana 6** | 14/12 al 18/12 | Días 26 a 30 | **Rondas 11 y 12:** Alertas médicas, Recordatorios de citas, Auditoría clínica y accesos DICOM. | — |
+| **Semana 7** | 21/12 al 23/12 | Días 31 a 33 | **Ronda 13:** Encuestas de satisfacción, Incidencias y Gestión de consentimientos RGPD. | *(Cierre de periodo)* |
 | *Vacaciones* | *24/12 al 06/01* | — | *Receso por vacaciones y descanso lectivo.* | — |
-| **Semana 8** | 07/01 al 08/01/2027 | Días 33 a 34 | **Reanudación:** Rondas 14 y 15 (Salud sistema, integraciones HIS y estadísticas globales). | 🎯 **`v0.15.0-rc`**<br>*(Vie 08/01 · Fin CUs)* |
-| **Semana 9** | 11/01 al 13/01/2027 | Días 35 a 36 | **Fase de Transición (It N):** Pruebas de aceptación, empaquetado Maven y manuales. | 📦 **`v1.0.0`**<br>*(Mié 13/01 · **Producción**)* |
+| **Semana 8** | 07/01 al 08/01/2027 | Días 34 a 35 | **Reanudación:** Rondas 14 y 15 (Salud sistema, integraciones HIS y estadísticas globales). Inicio Transición. | 🎯 **`v0.15.0-rc`**<br>*(Jue 07/01 · Fin CUs)* |
+| **Semana 9** | 11/01 al 12/01/2027 | Días 35 a 36 | **Fase de Transición (It N):** Pruebas de aceptación, empaquetado Maven y manuales. | 📦 **`v1.0.0`**<br>*(Mar 12/01 · **Producción**)* |
 
 ---
 
@@ -182,5 +182,5 @@ El ciclo de entregas continuas e integraciones sobre la rama `develop` se estruc
 | **`v0.3.0-alpha`** | R03 (Elaboración) | **17/11/2026** | **Línea Base de la Arquitectura consolidada:** prescripción médica, agendas y visor PACS/DICOM. |
 | **`v0.6.0-beta`** | R06 (Construcción) | **26/11/2026** | Flujo asistencial central: redacción y firma digital de dictámenes, consultas de paciente. |
 | **`v0.10.0-beta`** | R10 (Construcción) | **09/12/2026** | Listas de espera hospitalarias, salas de exploración y ciclo censal completo. |
-| **`v0.15.0-rc`** | R15 (Construcción) | **11/01/2027** | **Release Candidate:** telemetría, seguridad perimetral, auditorías y portal de satisfacción. |
-| **`v1.0.0`** | ItN (Transición) | **13/01/2027** | **Producto Final de Producción:** sistema integrado, suite de pruebas validada y empaquetado Maven. |
+| **`v0.15.0-rc`** | R15 (Construcción) | **07/01/2027** | **Release Candidate:** telemetría, seguridad perimetral, auditorías y portal de satisfacción (Día 34). |
+| **`v1.0.0`** | ItN (Transición) | **12/01/2027** | **Producto Final de Producción:** sistema integrado, suite de pruebas validada y empaquetado Maven. |
