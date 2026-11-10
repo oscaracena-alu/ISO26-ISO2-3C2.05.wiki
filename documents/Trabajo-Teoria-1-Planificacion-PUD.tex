@@ -879,7 +879,7 @@ Para evitar evaluaciones subjetivas, el plan SQA define un marco de medición cu
         \midrule
         Eficiencia & Carga DICOM ($T_{\text{DICOM}}$) & Tiempo de apertura y renderizado interactivo de una serie de cortes radiológicos en pantalla. & $< 3{,}0\text{ s}$ & DevTools / Profiler \\
         \midrule
-        Eficiencia & Cobertura tests ($C_{\text{code}}$) & Porcentaje de líneas de código cubiertas por la suite de pruebas unitarias en servicios de negocio: $C = \frac{\text{Líneas cubiertas}}{\text{Líneas totales}} \times 100\%$ & $\ge 75\%$ & JaCoCo / Maven \\
+        Eficiencia & Cobertura tests ($C_{\text{code}}$) & Porcentaje de líneas de código cubiertas por la suite de pruebas unitarias en servicios de negocio: $C = \frac{\text{Líneas cubiertas}}{\text{Líneas totales}} \times 100\%$ & $\ge 80\%$ & JaCoCo / Maven \\
         \midrule
         Autenticidad & Verificación JWT ($T_{\text{auth}}$) & Porcentaje de peticiones hacia endpoints protegidos con firma criptográfica válida: $T_{\text{auth}} = \frac{R_{\text{val}}}{R_{\text{prot}}} \times 100\%$ & $100\%$ & Tests de seguridad (JUnit) \\
         \midrule
@@ -915,7 +915,7 @@ Cada vez que un desarrollador publica cambios en una rama de características (\
 \begin{enumerate}[noitemsep,topsep=2pt]
     \item \textbf{Puerta 1: Compilación Determinista:} El proyecto debe compilar limpiamente en todos sus módulos (\texttt{mvn clean compile}) sin errores ni fallos de dependencias.
     \item \textbf{Puerta 2: Batería de Pruebas Automatizadas:} El $100\%$ de las pruebas unitarias y de integración debe ejecutarse con resultado exitoso (\texttt{mvn test}). Un solo test fallido bloquea de forma inmediata el proceso.
-    \item \textbf{Puerta 3: Umbral de Cobertura de Código:} El plugin \textit{JaCoCo} analiza el porcentaje de código ejercitado por las pruebas; si la cobertura global en la capa de servicios se sitúa por debajo del $75\%$, la compilación se marca como fallida.
+    \item \textbf{Puerta 3: Umbral de Cobertura de Código:} El plugin \textit{JaCoCo} analiza el porcentaje de código ejercitado por las pruebas; si la cobertura global en la capa de servicios se sitúa por debajo del $80\%$, la compilación se marca como fallida.
 \end{enumerate}
 
 Si alguna de estas puertas no es superada, el sistema impide técnicamente la fusión del \textit{Pull Request}, protegiendo la rama \texttt{develop} contra cualquier posible regresión funcional o degradación de calidad.
