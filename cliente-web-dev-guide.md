@@ -7,18 +7,23 @@ Esta guía establece los estándares de arquitectura, diseño visual y buenas pr
 ## 1. Organización del Módulo y Despliegue
 
 * **Ecosistema Maven:** `cliente-web` es un módulo Maven empaquetado en formato JAR (`packaging: jar`).
-* **Servicio de estáticos (`D-022`):** Los archivos estáticos residen en `src/main/resources/static/` para ser servidos directamente por el servidor Spring Boot en `http://localhost:8080/`. Esto simplifica la infraestructura de desarrollo y evita problemas de CORS.
+* **Servicio de estáticos (`D-022`) y Arquitectura MPA (`D-024`):** Los archivos estáticos residen en `src/main/resources/static/` para ser servidos directamente por el servidor Spring Boot en `http://localhost:8080/`. Se sigue una arquitectura multi-página (MPA) desacoplada donde cada vista principal (`index.html`, `dashboard.html`) posee su propio HTML, CSS y script de entrada, compartiendo sesión mediante `sessionStorage`.
 * **Estructura recomendada de directorios:**
   ```text
   cliente-web/src/main/resources/static/
   ├── assets/
   │   └── fonts/             <-- Fuentes e iconografía local
-  ├── css/                   <-- Hojas de estilo desacopladas
+  ├── css/
+  │   ├── login.css          <-- Estilos de la vista de login
+  │   └── dashboard.css      <-- Estilos del panel principal
   ├── js/
-  │   ├── views/             <-- Clases de Vista (manipulación del DOM y eventos UI)
-  │   ├── controllers/       <-- Clases de Controlador (orquestación y peticiones API)
-  │   └── app.js             <-- Punto de entrada / bootstrap
-  └── index.html             <-- Vistas y plantillas HTML
+  │   ├── models/            <-- Modelos frontend (ej. UserRole.js)
+  │   ├── views/             <-- Clases de Vista (LoginView.js, DashboardView.js)
+  │   ├── controllers/       <-- Clases de Controlador (LoginController.js, DashboardController.js)
+  │   ├── login.js           <-- Bootstrap de la vista de login
+  │   └── dashboard.js       <-- Bootstrap del dashboard
+  ├── index.html             <-- Vista de acceso / login
+  └── dashboard.html         <-- Vista principal / dashboard post-autenticación
   ```
 
 ---

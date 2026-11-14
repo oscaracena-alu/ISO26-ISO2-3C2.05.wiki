@@ -24,6 +24,7 @@ Resumen del proceso a seguir para abordar las disciplinas RADIT en cada Caso de 
     - [Distribución de responsabilidades en el proyecto](#distribución-de-responsabilidades-en-el-proyecto)
   - [4. DTO (Data Transfer Object) y Contratos de Interfaz](#4-dto-data-transfer-object-y-contratos-de-interfaz)
   - [5. Definición de Hecho (Definition of Done - DoD)](#5-definición-de-hecho-definition-of-done---dod)
+  - [6. Fundamentos y Técnicas de Gestión de Pruebas (Tema 04)](#6-fundamentos-y-técnicas-de-gestión-de-pruebas-tema-04)
 
 ---
 
@@ -177,17 +178,27 @@ Para cada Caso de Uso (ej. CU-COM-01), el equipo completará ordenadamente las s
 
 ### Fase 5: Disciplina de Pruebas (Verificación y Calidad)
 
-*Ref: Metodologías de Desarrollo (T.01.02), p. 48; diapositivas de arranque (It0), diapositiva 10.*
+*Ref: Metodologías de Desarrollo (T.01.02), p. 48; Tema 04: Gestión de Pruebas (T.04.01 a T.04.07); diapositivas de arranque (It0), diapositiva 10.*
 
-* **Objetivo:** Validar que el caso de uso cumple con los requisitos y que no se introducen regresiones.
+* **Objetivo:** Detección rigurosa y destructiva de defectos y fallos antes del paso a producción (no asumir ingenuamente que el software funciona bien). Se persigue la función **MINIMAX**: maximizar la eficacia (número de defectos detectados) minimizando el tiempo y el número de casos de prueba requeridos.
 * **Actividades:**
-  1. Escribir pruebas unitarias para la lógica de negocio (servicios y entidades).
-  2. Escribir pruebas de integración para los contratos de API y persistencia.
-  3. Ejecutar los plugins de validación y cobertura (*Surefire* y *JaCoCo*) (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 10).
-  4. Comprobar que se cumplen todos los criterios de la *Definition of Done* (DoD).
+  1. **Diseño de Valores de Prueba (Caja Negra - T.04.04):**
+     * **Clases de Equivalencia:** Dividir el dominio de entrada y salida en particiones disjuntas (válidas e inválidas).
+     * **Valores Límite:** Seleccionar valores en las fronteras de las clases (variante ligera: límites y adyacentes; variante pesada: incluye el valor inmediatamente inferior dentro de la clase).
+     * **Conjetura de Errores (*Error-Guessing*):** Incorporar valores atípicos, nulos, vacíos o extremos donde se intuye comportamiento erróneo.
+     * **Salidas y Excepciones:** Diseñar casos para forzar todas las respuestas posibles (éxito, códigos HTTP 400, 401, 403, 404, 500 y eventos asíncronos).
+  2. **Estrategia Combinatoria (T.04.05):** Aplicar *Each choice* (cada valor de interés en al menos un test) o *Pairwise* (cobertura de todos los pares) para evitar la explosión combinatoria cartesiana.
+  3. **Niveles de Prueba (Modelo en V - T.04.02):**
+     * **Pruebas Unitarias (Caja Blanca):** Sobre la unidad de prueba (clases y métodos) con scripts automatizados (JUnit 5 en Java y `node:test` en JS).
+     * **Pruebas de Integración:** Validar la interacción entre módulos, capas arquitecturales, persistencia H2 y contratos REST / DTO.
+     * **Pruebas de Sistema:** Comprobar el comportamiento con el entorno e ISO 25010 (seguridad RBAC, recuperación, rendimiento).
+  4. **Oráculos y Cobertura (T.04.01 y T.04.03):**
+     * Todo caso de prueba debe contar con un **oráculo** explícito (`assert*`) que emita el veredicto de "paso" o "fallo".
+     * Medir y vigilar el umbral de cobertura (sentencias y decisiones/ramas) mediante JaCoCo y reportes de test.
+  5. **Criterios de Aceptación:** Formular los escenarios de validación bajo el patrón BDD (*Given-When-Then*).
 * **Artefactos a generar y ubicación:**
-  * **Código de pruebas unitarias/integración:** En `[módulo]/src/test/java/...`
-  * **Informes de cobertura:** Generados por Maven en `[módulo]/target/site/jacoco/` y `target/surefire-reports/`.
+  * **Código de pruebas unitarias/integración:** En `[módulo]/src/test/java/...` y `[módulo]/src/test/js/...`
+  * **Informes de cobertura y ejecución:** Generados por Maven en `[módulo]/target/site/jacoco/` y `target/surefire-reports/`.
 
 ---
 
@@ -198,8 +209,9 @@ Antes de solicitar la aprobación de un Pull Request a develop, el desarrollador
 - [ ] ¿El código pertenece estrictamente a una rama `feature/CUxx-...`?
 - [ ] ¿Los diagramas de Requisitos, Análisis y Diseño están en `docs/diagramas/` (.puml) y sus imágenes en `docs/wiki/img/`?
 - [ ] ¿Los contratos de interfaz (REST/DTO) coinciden entre el cliente y el servidor?
-- [ ] ¿Se han incluido los tests unitarios correspondientes en `src/test/java/`?
-- [ ] ¿Compila limpiamente con `mvn clean test` sin errores de compilación ni fallos en pruebas?
+- [ ] ¿Los tests unitarios/integración cubren clases de equivalencia, valores límite y excepciones esperadas?
+- [ ] ¿Cada test cuenta con un oráculo explícito que valide el resultado esperado frente al obtenido?
+- [ ] ¿Compila limpiamente con `mvn clean test` sin errores ni fallos en pruebas en ningún módulo?
 - [ ] ¿El PR contiene en su descripción la etiqueta de cierre del issue (ej. `Closes #18`)?
 - [ ] ¿Se ha solicitado revisión a un compañero de equipo distinto al autor?
 
@@ -311,3 +323,64 @@ La **Definition of Done (DoD)** es el conjunto de criterios formales que debe cu
 6. **Trazabilidad y Cierre:**
    * Horas reales dedicadas imputadas en el issue padre.
    * El issue padre se cierra únicamente cuando se han cerrado todos sus sub-issues asociados (*arranque-proyecto-It0-ISO2v.1.0.pdf*, diapositiva 9).
+
+---
+
+### 6. Fundamentos y Técnicas de Gestión de Pruebas (Tema 04)
+
+*Ref: Material docente ISO2 - Tema 04: Gestión de Pruebas (v1.15).*
+
+#### A. Cadena Causal: Error, Defecto y Fallo
+* **Error:** Equivocación cometida por una persona (el desarrollador al programar o diseñar).
+* **Defecto o Falta (*Fault*):** Manifestación del error en un artefacto de software (código fuente, modelo, script) identificable durante la inspección o el testing.
+* **Fallo (*Failure*):** Desvío del comportamiento observable del sistema respecto a los requisitos esperados durante su ejecución (detectado por el usuario o las pruebas).
+
+#### B. Principio MINIMAX y Naturaleza Destructiva
+Las pruebas exhaustivas (probar todas las combinaciones y estados) son matemáticamente inviables. El objetivo del testing debe ser **destructivo: encontrar defectos antes del paso a producción**. Se aplica el principio **MINIMAX**:
+* **Máxima eficacia:** Encontrar el mayor número de defectos posible.
+* **Mínimo esfuerzo:** Diseñar el menor conjunto de casos de prueba que represente la mayor variedad de escenarios.
+
+#### C. Estructura de un Caso de Prueba y Oráculo
+Todo caso de prueba formal se compone de:
+1. **Identificador único y Requisito asociado.**
+2. **Precondiciones de ejecución** (estado inicial, datos en base de datos o mocks).
+3. **Valores de entrada** (parámetros explícitos e implícitos como `this`).
+4. **Acciones o pasos a ejecutar.**
+5. **Resultado esperado / Oráculo:** Mecanismo (humano o automatizado con aserciones) que compara la salida real con la esperada y emite un veredicto de *"Paso"* o *"Fallo"*.
+6. **Postcondiciones de ejecución** (estado resultante en persistencia o memoria).
+
+#### D. Niveles de Prueba (Modelo en V)
+* **Pruebas Unitarias (Caja Blanca):** Validan la unidad mínima (método o clase) analizando la estructura interna del código.
+* **Pruebas de Integración (Caja Negra / Blanca):** Comprueban que las unidades cooperan correctamente a través de interfaces, DTOs y adaptadores arquitecturales.
+* **Pruebas de Sistema (Caja Negra):** Comprueban el sistema completo integrado en su entorno operativo, validando requisitos de calidad ISO/IEC 25010 (Seguridad, Recuperación, Rendimiento y Resistencia/Estrés).
+* **Pruebas de Aceptación (Caja Negra):** Validan los criterios de negocio definidos por o para el cliente al cierre del incremento.
+
+#### E. Técnicas de Selección de Valores de Prueba (Caja Negra)
+1. **Particiones o Clases de Equivalencia:** División del dominio de entrada de cada parámetro en subconjuntos disjuntos. Se asume que el sistema se comportará de forma homogénea para cualquier valor de la misma clase (ej. saldos $\le 0$, saldos entre $1$ y $300$, saldos $> 300$).
+2. **Análisis de Valores Límite (*Boundary Value Analysis*):**
+   * **Variante ligera:** Se seleccionan el valor límite exacto y los valores inmediatamente adyacentes de las clases vecinas (ej. para límite en 300: 299, 300 y 301).
+   * **Variante pesada:** Añade además el valor inmediatamente interior al límite dentro de la misma clase.
+3. **Conjetura de Errores (*Error-Guessing*):** Selección basada en la intuición y experiencia sobre fallos comunes (cadenas vacías, cadenas de longitud excesiva $> 255$, caracteres especiales, referencias nulas, duplicados).
+4. **Conjunto de Salidas y Eventos Asíncronos:** Las técnicas deben aplicarse tanto a las entradas como a las salidas, diseñando casos que fuercen cada posible resultado esperado (incluidas excepciones como `ImporteNegativoException`, `SQLException` o códigos HTTP 400/401/403/404/500).
+
+#### F. Estrategias de Combinación de Parámetros
+* **Cada elección (*Each choice / Each use*):** Cada valor interesante de cada parámetro se utiliza al menos en un caso de prueba.
+* **Todos los pares (*Pairwise*):** Garantiza que todas las combinaciones de pares de valores entre cualquier pareja de parámetros son visitadas al menos una vez (evitando el producto cartesiano masivo de *n-wise*).
+
+#### G. Criterios de Cobertura de Código Fuente (Caja Blanca)
+Jerarquía de rigurosidad en la cobertura estructural:
+1. **Cobertura de Sentencias:** Porcentaje de líneas o instrucciones ejecutadas (mínimo exigido en CI).
+2. **Cobertura de Decisiones / Ramas:** Cada bifurcación (`if`, `switch`, `while`) se evalúa a `true` y a `false` al menos una vez.
+3. **Cobertura de Condiciones:** Cada condición booleana atómica dentro de una decisión se evalúa a `true` y a `false`.
+4. **Cobertura de Condiciones/Decisiones (DCC):** Satisface condiciones y decisiones simultáneamente.
+5. **Cobertura Modificada de Condiciones/Decisiones (MC/DC):** Cada condición demuestra afectar de forma independiente al resultado de la decisión (empleada en software crítico).
+
+#### H. Metodologías Basadas en Pruebas
+* **TDD (*Test-Driven Development*):** Ciclo iterativo continuo:
+  1. *Rojo:* Escribir un test unitario automatizado que falla.
+  2. *Verde:* Escribir el código mínimo para que el test pase.
+  3. *Refactor:* Limpiar el código y eliminar redundancia sin romper los tests.
+* **BDD (*Behaviour-Driven Development*) y ABDD:** Especificación del comportamiento a nivel de usuario/negocio mediante el patrón legible **Given - When - Then**:
+  * **Given (Dado):** Contexto y precondición inicial.
+  * **When (Cuando):** Evento o acción realizada.
+  * **Then (Entonces):** Resultado esperado u oráculo verificable.
