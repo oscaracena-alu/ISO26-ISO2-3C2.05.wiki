@@ -20,3 +20,4 @@
 * [[Autoevaluación y Experiencia]]
 * [[Guía de Implementación de CDU]]
 * [[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]
+* [[Guía de Diseño de diagramas en PlantUML|DIAGRAM_STYLE]]
