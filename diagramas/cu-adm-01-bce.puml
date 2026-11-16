@@ -3,17 +3,13 @@ title CU-ADM-01 · Dar de alta a un paciente\nDiagrama de clases de análisis (B
 skinparam classAttributeIconSize 0
 hide empty members
 
-class "Personal de Admisión" as Admision << actor >>
+class "Personal de Admisión" as ActorPrincipal << actor >>
 
 class PatientBoundary << (B,#9ecbff) boundary >> {
   capturePatientData()
   showValidationErrors()
   showDuplicateWarning()
   showConfirmation()
-}
-
-class AdaptadorHIS << (B,#9ecbff) boundary >> {
-  syncCensus()
 }
 
 class PatientRegistrationControl << (C,#ffd59e) control >> {
@@ -44,7 +40,11 @@ class AuditLog << (E,#b8e6b8) entity >> {
   action
 }
 
-Admision --> PatientBoundary
+class AdaptadorHIS << (B,#9ecbff) boundary >> {
+  syncCensus()
+}
+
+ActorPrincipal --> PatientBoundary
 PatientBoundary --> PatientRegistrationControl
 PatientRegistrationControl --> Patient
 PatientRegistrationControl --> AuditLog
