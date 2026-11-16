@@ -11,6 +11,7 @@
 * [[Decisiones]]
 * [[Planificación]]
 * [[Informe de imputación de horas]]
+* [[Informe de cobertura de pruebas]]
 * [[Actas de reuniones]]
   * [[Acta 01]]
   * [[Acta 02]]
