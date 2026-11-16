@@ -1,5 +1,7 @@
 @startuml cu-global-cliente-web
+title Casos de Uso del Subsistema Cliente Web\nDiagrama de alcance de interfaz
 left to right direction
+skinparam backgroundColor white
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam roundcorner 8
@@ -7,7 +9,7 @@ skinparam roundcorner 8
 actor "Usuario\n(Autenticado)" as usr
 actor "Paciente" as pac
 actor "Médico\n(Móvil)" as med
-actor "Servidor API" as srv <<system>>
+actor "Servidor API" as srv << Sistema >>
 
 usr <|-- pac
 usr <|-- med
@@ -55,4 +57,5 @@ UC_PAC_ENCUESTA --> srv
 UC_PAC_SEGUIM --> srv
 UC_MED_SOLIC --> srv
 UC_MED_DICOM --> srv
+
 @enduml

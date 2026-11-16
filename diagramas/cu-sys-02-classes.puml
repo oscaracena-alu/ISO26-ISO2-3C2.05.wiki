@@ -1,174 +1,174 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-SYS-02 · Gestionar catálogo de tipos de prueba\nDiagrama de clases de diseño
 skinparam classAttributeIconSize 0
-skinparam packageStyle rectangle
+hide empty members
 
-title CU-SYS-02: Architecture Design Class Diagram (MVC & REST)
-
-package "Client Application (Frontend)" {
-
-    class TestTypeCatalogView <<View>> {
-        + renderCatalog()
-        + renderTestTypeForm()
-        + onSaveSubmit()
-        + showTestTypes(testTypes : List<TestTypeResponse>)
-        + showSuccessMessage(message : String)
-        + showErrorMessage(message : String)
-    }
-
-    class TestTypeCatalogController <<Controller>> {
-        + handleCreateTestType(data : TestTypeRequest)
-        + handleUpdateTestType(id : Integer, data : TestTypeRequest)
-        + handleDeactivateTestType(id : Integer)
-        + loadTestTypes(filters : TestTypeFilter)
-    }
-
-    TestTypeCatalogView --> TestTypeCatalogController : sends user input
+package "cliente-web" {
+  class TestTypeCatalogView {
+    +renderCatalog()
+    +renderTestTypeForm()
+    +showTestTypes(testTypes : List<TestTypeResponse>)
+    +showSuccessMessage(message : String)
+    +showErrorMessage(message : String)
+  }
+  class TestTypeCatalogController {
+    +handleCreateTestType(data : TestTypeRequest)
+    +handleUpdateTestType(id : Integer, data : TestTypeRequest)
+    +handleDeactivateTestType(id : Integer)
+    +loadTestTypes(filters : TestTypeFilter)
+  }
 }
 
-package "Server Application (Backend MVC)" {
-
-    package "API & DTOs (REST Layer)" {
-
-        class TestTypeRequest <<DTO>> {
-            + name : String
-            + modalityId : Integer
-            + estimatedDuration : Integer
-            + preparationRequirements : String
-            + requiresContrast : Boolean
-            + requiresInformedConsent : Boolean
-        }
-
-        class TestTypeResponse <<DTO>> {
-            + id : Integer
-            + name : String
-            + modality : String
-            + estimatedDuration : Integer
-            + preparationRequirements : String
-            + requiresContrast : Boolean
-            + requiresInformedConsent : Boolean
-            + active : Boolean
-        }
-
-        class TestTypeFilter <<DTO>> {
-            + name : String
-            + modalityId : Integer
-            + active : Boolean
-        }
-
-        interface TestTypeServiceContract <<Interface>> {
-            + createTestType(request : TestTypeRequest) : TestTypeResponse
-            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
-            + deactivateTestType(id : Integer) : TestTypeResponse
-            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
-        }
-
-        class TestTypeRestController <<REST Controller>> {
-            + createTestType(request : TestTypeRequest) : TestTypeResponse
-            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
-            + deactivateTestType(id : Integer) : TestTypeResponse
-            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
-        }
-
-        TestTypeRestController ..> TestTypeRequest : consumes JSON body
-        TestTypeRestController ..> TestTypeResponse : produces JSON body
-        TestTypeRestController ..> TestTypeFilter : consumes query filters
-        TestTypeRestController --> TestTypeServiceContract : delegates
-    }
-
-    package "Domain & Services (Business Layer)" {
-
-        class TestTypeService <<Service>> {
-            + createTestType(request : TestTypeRequest) : TestTypeResponse
-            + updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
-            + deactivateTestType(id : Integer) : TestTypeResponse
-            + getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
-            - validateTestType(request : TestTypeRequest) : Boolean
-            - checkDuplicate(name : String) : Boolean
-            - checkDuplicateForUpdate(name : String, id : Integer) : Boolean
-            - validateModality(modalityId : Integer) : Boolean
-        }
-
-        class AuditService <<Service>> {
-            + logEvent(userId : Integer, eventType : String, entityId : Integer, description : String)
-        }
-
-        TestTypeService ..|> TestTypeServiceContract : implements
-    }
-
-    package "Persistence (Data Access Layer)" {
-
-        interface TestTypeRepository <<Repository>> {
-            + findAll(filters : TestTypeFilter) : List<TestType>
-            + findById(id : Integer) : TestType
-            + existsByName(name : String) : Boolean
-            + existsByNameAndIdNot(name : String, id : Integer) : Boolean
-            + save(testType : TestType) : TestType
-        }
-
-        interface TestModalityRepository <<Repository>> {
-            + findById(id : Integer) : TestModality
-        }
-
-        interface AuditLogRepository <<Repository>> {
-            + save(auditLog : AuditLog) : AuditLog
-        }
-
-        class TestType <<Entity>> {
-            - id : Integer
-            - name : String
-            - estimatedDuration : Integer
-            - preparationRequirements : String
-            - requiresContrast : Boolean
-            - requiresInformedConsent : Boolean
-            - active : Boolean
-            - createdAt : DateTime
-            - updatedAt : DateTime
-            + updateDetails(data : TestTypeRequest)
-            + activate()
-            + deactivate()
-            + isActive() : Boolean
-        }
-
-        class TestModality <<Entity>> {
-            - id : Integer
-            - name : String
-            - description : String
-            - active : Boolean
-            + isActive() : Boolean
-        }
-
-        class AuditLog <<Entity>> {
-            - id : Integer
-            - timestamp : DateTime
-            - userId : Integer
-            - eventType : String
-            - entityId : Integer
-            - description : String
-        }
-
-        TestTypeRepository ..> TestType : manages
-        TestModalityRepository ..> TestModality : manages
-        AuditLogRepository ..> AuditLog : manages
-
-        TestType "0..*" --> "1" TestModality : belongs to
-    }
-
-    TestTypeService --> TestTypeRepository : queries & updates tests
-    TestTypeService --> TestModalityRepository : validates modality
-    TestTypeService --> AuditService : records catalog changes
-    AuditService --> AuditLogRepository : persists audit event
+package "cliente-desktop" {
+  class TestTypeCatalogDialog {
+    +renderCatalog()
+    +showTestTypes(testTypes : List<TestTypeResponse>)
+    +showSuccessMessage(message : String)
+    +showErrorMessage(message : String)
+  }
+  class TestTypeCatalogDesktopController {
+    +handleCreateTestType(data : TestTypeRequest)
+    +handleUpdateTestType(id : Integer, data : TestTypeRequest)
+    +handleDeactivateTestType(id : Integer)
+    +loadTestTypes(filters : TestTypeFilter)
+  }
 }
 
-' Comunicación cliente-servidor mediante HTTP REST
+package "servidor" {
+  class TestTypeRestController << RestController >> {
+    +createTestType(request : TestTypeRequest) : TestTypeResponse
+    +updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+    +deactivateTestType(id : Integer) : TestTypeResponse
+    +getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+  }
 
-TestTypeCatalogController ..> TestTypeRestController : <<HTTP POST /api/v1/test-types>>\n(JSON payload)
+  interface ITestTypeService {
+    +createTestType(request : TestTypeRequest) : TestTypeResponse
+    +updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+    +deactivateTestType(id : Integer) : TestTypeResponse
+    +getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+  }
 
-TestTypeCatalogController ..> TestTypeRestController : <<HTTP GET /api/v1/test-types>>\n(Query filters)
+  class TestTypeService << Service >> {
+    +createTestType(request : TestTypeRequest) : TestTypeResponse
+    +updateTestType(id : Integer, request : TestTypeRequest) : TestTypeResponse
+    +deactivateTestType(id : Integer) : TestTypeResponse
+    +getTestTypes(filters : TestTypeFilter) : List<TestTypeResponse>
+    -validateTestType(request : TestTypeRequest) : Boolean
+    -checkDuplicate(name : String) : Boolean
+    -validateModality(modalityId : Integer) : Boolean
+  }
 
-TestTypeCatalogController ..> TestTypeRestController : <<HTTP PUT /api/v1/test-types/{id}>>\n(JSON payload)
+  interface TestTypeRepository << Repository >> {
+    +findAll(filters : TestTypeFilter) : List<TestType>
+    +findById(id : Integer) : Optional<TestType>
+    +existsByName(name : String) : Boolean
+    +save(testType : TestType) : TestType
+  }
 
-TestTypeCatalogController ..> TestTypeRestController : <<HTTP PATCH /api/v1/test-types/{id}/status>>\n(Deactivate)
+  interface TestModalityRepository << Repository >> {
+    +findById(id : Integer) : Optional<TestModality>
+  }
 
+  interface AuditLogRepository << Repository >> {
+    +save(auditLog : AuditLog) : AuditLog
+  }
+
+  class TestTypeRequest << DTO >> {
+    -name : String
+    -modalityId : Integer
+    -estimatedDuration : Integer
+    -preparationRequirements : String
+    -requiresContrast : Boolean
+    -requiresInformedConsent : Boolean
+  }
+
+  class TestTypeResponse << DTO >> {
+    -id : Integer
+    -name : String
+    -modality : String
+    -estimatedDuration : Integer
+    -preparationRequirements : String
+    -requiresContrast : Boolean
+    -requiresInformedConsent : Boolean
+    -active : Boolean
+  }
+
+  class TestTypeFilter << DTO >> {
+    -name : String
+    -modalityId : Integer
+    -active : Boolean
+  }
+
+  class TestType << Entity >> {
+    -id : Integer
+    -name : String
+    -estimatedDuration : Integer
+    -preparationRequirements : String
+    -requiresContrast : Boolean
+    -requiresInformedConsent : Boolean
+    -active : Boolean
+    -createdAt : Instant
+    -updatedAt : Instant
+    +updateDetails(data : TestTypeRequest)
+    +activate()
+    +deactivate()
+  }
+
+  class TestModality << Entity >> {
+    -id : Integer
+    -name : String
+    -description : String
+    -active : Boolean
+  }
+
+  class AuditLog << Entity >> {
+    -id : Integer
+    -timestamp : Instant
+    -userId : Integer
+    -eventType : String
+    -entityId : Integer
+    -description : String
+  }
+
+  class TestTypeNotFoundException
+  class DuplicateTestTypeNameException
+}
+
+note right of TestTypeRequest
+  Validación con @Valid:
+  @NotBlank name
+  @NotNull modalityId
+  @Min(1) estimatedDuration
+end note
+
+note bottom of TestTypeRestController
+  Endpoints:
+  POST   /api/v1/test-types
+  GET    /api/v1/test-types
+  PUT    /api/v1/test-types/{id}
+  PATCH  /api/v1/test-types/{id}/status
+  Respuestas: 200, 201, 400, 401/403, 404, 409
+end note
+
+TestTypeCatalogController ..> TestTypeRestController : REST
+TestTypeCatalogDesktopController ..> TestTypeRestController : REST
+TestTypeCatalogController --> TestTypeCatalogView
+TestTypeCatalogDesktopController --> TestTypeCatalogDialog
+
+TestTypeRestController ..> ITestTypeService
+TestTypeRestController ..> TestTypeRequest
+TestTypeRestController ..> TestTypeResponse
+TestTypeRestController ..> TestTypeFilter
+TestTypeService ..|> ITestTypeService
+TestTypeService ..> TestTypeRepository
+TestTypeService ..> TestModalityRepository
+TestTypeService ..> AuditLogRepository
+TestTypeService ..> TestTypeNotFoundException
+TestTypeService ..> DuplicateTestTypeNameException
+
+TestTypeRepository ..> TestType
+TestModalityRepository ..> TestModality
+AuditLogRepository ..> AuditLog
+TestType "0..*" --> "1" TestModality : modalidad
 @enduml

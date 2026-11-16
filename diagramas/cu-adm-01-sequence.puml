@@ -9,23 +9,23 @@ entity AuditLog
 boundary AdaptadorHIS
 
 Admision -> PatientBoundary : introduce los datos del paciente
-PatientBoundary -> PatientRegistrationControl : registerPatient(datos)
-PatientRegistrationControl -> PatientRegistrationControl : validateData(datos)
+PatientBoundary -> PatientRegistrationControl : registerPatient(patientData)
+PatientRegistrationControl -> PatientRegistrationControl : validateData(patientData)
 
 alt datos inválidos
-  PatientRegistrationControl --> PatientBoundary : errores de validación
+  PatientRegistrationControl --> PatientBoundary : validationErrors
   PatientBoundary --> Admision : muestra los campos erróneos
 else datos válidos
-  PatientRegistrationControl -> Patient : existe(dni, sip)
-  Patient --> PatientRegistrationControl : resultado
+  PatientRegistrationControl -> Patient : existsByDniOrSip(dni, sip)
+  Patient --> PatientRegistrationControl : existsResult
   alt paciente ya registrado
-    PatientRegistrationControl --> PatientBoundary : paciente duplicado
+    PatientRegistrationControl --> PatientBoundary : duplicateWarning
     PatientBoundary --> Admision : avisa de que ya está registrado
   else paciente nuevo
-    PatientRegistrationControl -> Patient : crear(datos)
-    PatientRegistrationControl -> AdaptadorHIS : syncCensus(paciente)
-    PatientRegistrationControl -> AuditLog : registrar(alta)
-    PatientRegistrationControl --> PatientBoundary : alta confirmada
+    PatientRegistrationControl -> Patient : create(patientData)
+    PatientRegistrationControl -> AdaptadorHIS : syncCensus(patient)
+    PatientRegistrationControl -> AuditLog : logAudit(registration)
+    PatientRegistrationControl --> PatientBoundary : registrationConfirmed
     PatientBoundary --> Admision : muestra la confirmación y reinicia el formulario
   end
 end

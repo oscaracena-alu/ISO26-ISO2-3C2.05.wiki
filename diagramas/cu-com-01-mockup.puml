@@ -1,22 +1,15 @@
 @startsalt
+' CU-COM-01 - Boceto de la pantalla de inicio de sesión
 {+
-  <b>Hospital General - Servicio de Radiodiagnóstico</b>
-  ==
-  .
-  <b>Iniciar Sesión en el Sistema</b>
-  .
-  Username:
-  "doctor.garcia                                   "
-  .
-  Password:
-  "••••••••••••                                    "
-  .
-  [   Iniciar Sesión   ]
-  .
-  <color:blue><u>¿Olvidó su contraseña? (Restablecer acceso)</u></color>
-  --
-  <color:red><b>[!] Error:</b> Credenciales no válidas. Compruebe usuario y contraseña.</color>
-  --
-  <color:gray>Canal seguro SSL/TLS · Autenticación RBAC (Pacientes, Médicos, Admisión, Administradores)</color>
+  <b>Iniciar sesión · Servicio de Radiodiagnóstico
+  ..
+  {
+    Usuario    | "doctor.garcia                         "
+    Contraseña | "••••••••••••                          "
+  }
+  ..
+  Aviso (ejemplo de error): credenciales no válidas. Compruebe usuario y contraseña.
+  ..
+  { [Iniciar sesión] | [¿Olvidó su contraseña?] }
 }
 @endsalt

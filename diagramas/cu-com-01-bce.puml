@@ -1,55 +1,49 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-COM-01 · Iniciar sesión\nDiagrama de clases de análisis (BCE)
 skinparam classAttributeIconSize 0
+hide empty members
 
-title CU-COM-01: Analysis Class Diagram (BCE)
+class "Usuario" as Usuario << actor >>
 
-class LoginBoundary <<boundary>> {
-    + renderLoginForm()
-    + login(username, password)
-    + showErrorMessage(message)
-    + showAccountBlocked(message)
-    + redirectByRole(role, token)
+class LoginBoundary << (B,#9ecbff) boundary >> {
+  renderLoginForm()
+  login(username, password)
+  showErrorMessage(message)
+  showAccountBlocked(message)
+  redirectByRole(role, token)
 }
 
-class AuthenticationControl <<control>> {
-    + login(username, password)
-    - validateFormat(username, password) : boolean
-    - generateToken(user) : SessionToken
+class AuthenticationControl << (C,#ffd59e) control >> {
+  login(username, password)
+  validateFormat(username, password)
+  generateToken(user)
 }
 
-class User <<entity>> {
-    - username : String
-    - passwordHash : String
-    - accountStatus : UserStatus
-    - role : UserRole
-    - failedAttempts : int
-    + validateCredentials(password) : boolean
-    + isActive() : boolean
-    + incrementFailedAttempts()
-    + resetFailedAttempts()
-    + getRole() : UserRole
+class User << (E,#b8e6b8) entity >> {
+  username
+  passwordHash
+  accountStatus
+  role
+  failedAttempts
 }
 
-class AuditLog <<entity>> {
-    - timestamp : DateTime
-    - username : String
-    - eventType : AccessEventType
-    - sourceIp : String
-    - success : boolean
-    + logAccessEvent(username, eventType, success)
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  username
+  eventType
+  sourceIp
+  success
 }
 
-class SessionToken <<entity>> {
-    - token : String
-    - expiration : DateTime
-    - role : UserRole
+class SessionToken << (E,#b8e6b8) entity >> {
+  token
+  expiration
+  role
 }
 
-LoginBoundary ..> AuthenticationControl : delegates authentication
-AuthenticationControl --> User : queries and validates
-AuthenticationControl --> AuditLog : logs access event
-AuthenticationControl ..> SessionToken : generates
-
+Usuario --> LoginBoundary
+LoginBoundary --> AuthenticationControl
+AuthenticationControl --> User
+AuthenticationControl --> AuditLog
+AuthenticationControl --> SessionToken
 @enduml

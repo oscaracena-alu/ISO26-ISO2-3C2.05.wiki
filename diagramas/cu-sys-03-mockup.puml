@@ -1,44 +1,36 @@
 @startsalt
+' CU-SYS-03 - Boceto de gestión de roles y permisos (RBAC)
 {+
-  <b>Hospital General - Servicio de Radiodiagnóstico · Consola de Administración</b>
-  ==
-  .
-  <b>CU-SYS-03: Gestión de Roles y Permisos (RBAC)</b>
-  .
+  <b>Gestión de roles y permisos (RBAC)
+  ..
   {
-    Filtrar por estado: ^Todos^ | Buscar por nombre: "ROLE_                    " | [ Buscar ] | [ + Crear Nuevo Rol ]
+    Buscar por nombre | "ROLE_                              " | [Buscar] | [Crear nuevo rol]
   }
-  .
+  ..
   {#
-    <b>ID</b> | <b>Nombre del Rol</b> | <b>Descripción</b> | <b>Estado</b> | <b>Protegido</b> | <b>Acciones</b>
-    1  | ROLE_ADMIN          | Administrador del sistema con control total | <color:green>Activo</color>   | <color:blue>Sí</color> | [ Ver Permisos ]
-    2  | ROLE_MEDICO         | Facultativo clínico y radiólogo             | <color:green>Activo</color>   | No                     | [ Editar ] [ Permisos ]
-    3  | ROLE_ADMINISTRATIVO | Personal de admisión, agendas y citas       | <color:green>Activo</color>   | No                     | [ Editar ] [ Permisos ]
-    4  | ROLE_PACIENTE       | Usuario paciente asistencial                | <color:green>Activo</color>   | No                     | [ Editar ] [ Permisos ]
-    5  | ROLE_TECNICO_SALA   | Operador técnico de equipos y salas         | <color:green>Activo</color>   | No                     | [ Editar ] [ Eliminar ]
+    <b>ID</b> | <b>Nombre del rol</b> | <b>Descripción</b>                     | <b>Estado</b> | <b>Protegido</b>
+    1         | ROLE_ADMIN            | Administrador del sistema con control total | Activo        | Sí
+    2         | ROLE_MEDICO           | Facultativo clínico y radiólogo             | Activo        | No
+    3         | ROLE_ADMINISTRATIVO   | Personal de admisión, agendas y citas       | Activo        | No
+    4         | ROLE_PACIENTE         | Usuario paciente asistencial                | Activo        | No
+    5         | ROLE_TECNICO_SALA     | Operador técnico de equipos y salas         | Activo        | No
   }
-  .
-  --
-  <b>Edición / Detalle de Rol: ROLE_TECNICO_SALA</b>
-  .
+  ..
+  <b>Detalle y permisos del rol seleccionado: ROLE_TECNICO_SALA
+  ..
   {
-    Nombre:      | "ROLE_TECNICO_SALA                                 "
-    Descripción: | "Operador técnico de equipos de radiodiagnóstico    "
-    Estado:      | (X) Activo  () Inactivo
+    Nombre      | "ROLE_TECNICO_SALA                  "
+    Descripción | "Operador técnico de salas y equipos "
+    Estado      | (X) Activo  () Inactivo
   }
-  .
-  <b>Catálogo de Permisos Asignados (RBAC):</b>
+  ..
+  <b>Permisos asignados:
   {
-    [X] SALA_REGISTRO (Registrar ejecución en sala) | [X] INCIDENCIA_CREAR (Registrar incidencias en sala)
-    [X] DICOM_ESTUDIO_CREAR (Generar ID DICOM)      | [ ] ROLES_GESTION (Administrar roles y permisos)
-    [ ] PARAM_CONFIG (Configurar parámetros)        | [ ] PRESCRIPCION_CREAR (Prescribir pruebas)
-    [ ] INFORME_FIRMAR (Firma digital de dictamen)  | [ ] PACIENTE_ALTA (Dar de alta pacientes)
+    [X] SALA_REGISTRO (Ejecución en sala)     | [X] INCIDENCIA_CREAR (Incidencias)
+    [X] DICOM_ESTUDIO_CREAR (ID DICOM)        | [ ] ROLES_GESTION (Administrar roles)
+    [ ] PARAM_CONFIG (Configurar parámetros)  | [ ] PRESCRIPCION_CREAR (Prescribir)
   }
-  .
-  {
-    [  Guardar Cambios  ] | [ Cancelar ] | [ Asignar Rol a Usuario... ]
-  }
-  --
-  <color:gray>Sesión: admin (ID: 1) · Nivel de acceso: ROLE_ADMIN · Autenticación JWT sin estado (D-020)</color>
+  ..
+  { [Guardar cambios] | [Cancelar] | [Asignar rol a usuario] }
 }
 @endsalt

@@ -1,85 +1,80 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-SYS-03 · Gestionar roles y permisos\nDiagrama de clases de análisis (BCE)
 skinparam classAttributeIconSize 0
+hide empty members
 
-title CU-SYS-03: Analysis Class Diagram (BCE)
+class "Administrador" as Admin << actor >>
 
-class RoleManagementBoundary <<boundary>> {
-    + renderRoleList(roles : List<Role>)
-    + renderPermissionCatalog(permissions : List<Permission>)
-    + submitCreateRole(name : String, description : String, permissionIds : List<Long>)
-    + submitUpdateRole(id : Long, description : String, active : boolean, permissionIds : List<Long>)
-    + submitDeleteRole(id : Long)
-    + submitAssignRole(userId : Long, roleId : Long)
-    + showSuccessMessage(message : String)
-    + showErrorMessage(message : String)
-    + showConflictError(message : String)
+class RoleManagementBoundary << (B,#9ecbff) boundary >> {
+  renderRoleList(roles)
+  renderPermissionCatalog(permissions)
+  submitCreateRole(data)
+  submitUpdateRole(id, data)
+  submitDeleteRole(id)
+  submitAssignRole(userId, roleId)
+  showSuccessMessage(message)
+  showErrorMessage(message)
+  showConflictError(message)
 }
 
-class RoleManagementControl <<control>> {
-    + listRoles(active : Boolean) : List<Role>
-    + getRole(id : Long) : Role
-    + createRole(name : String, description : String, permissionIds : List<Long>) : Role
-    + updateRole(id : Long, description : String, active : boolean, permissionIds : List<Long>) : Role
-    + deleteRole(id : Long)
-    + listPermissions() : List<Permission>
-    + assignRoleToUser(userId : Long, roleId : Long)
-    - validateFormat(name : String, description : String, permissionIds : List<Long>) : boolean
-    - checkNameUniqueness(name : String) : boolean
-    - checkProtectedRole(id : Long) : boolean
-    - checkRoleInUse(id : Long) : boolean
+class RoleManagementControl << (C,#ffd59e) control >> {
+  listRoles(active)
+  getRole(id)
+  createRole(data)
+  updateRole(id, data)
+  deleteRole(id)
+  listPermissions()
+  assignRoleToUser(userId, roleId)
+  validateFormat(data)
+  checkNameUniqueness(name)
+  checkProtectedRole(id)
+  checkRoleInUse(id)
+  logAudit()
 }
 
-class Role <<entity>> {
-    - id : Long
-    - name : String
-    - description : String
-    - active : boolean
-    - isProtected : boolean
-    + assignPermissions(permissions : List<Permission>)
-    + removePermissions()
-    + deactivate()
-    + activate()
-    + canBeDeleted() : boolean
-    + isProtected() : boolean
-    + getPermissions() : List<Permission>
+class Role << (E,#b8e6b8) entity >> {
+  id
+  name
+  description
+  active
+  isProtected
+  assignPermissions()
+  removePermissions()
+  deactivate()
+  activate()
+  canBeDeleted()
+  isProtected()
 }
 
-class Permission <<entity>> {
-    - id : Long
-    - key : String
-    - name : String
-    - module : String
-    + getKey() : String
-    + getName() : String
-    + getModule() : String
+class Permission << (E,#b8e6b8) entity >> {
+  id
+  key
+  name
+  module
 }
 
-class User <<entity>> {
-    - id : Long
-    - username : String
-    - status : UserStatus
-    - currentRole : Role
-    + setRole(newRole : Role)
-    + getRole() : Role
-    + isActive() : boolean
+class User << (E,#b8e6b8) entity >> {
+  id
+  username
+  email
+  active
+  roles
 }
 
-class AuditLog <<entity>> {
-    - timestamp : DateTime
-    - operator : String
-    - action : SecurityAction
-    - details : String
-    - success : boolean
-    + logSecurityEvent(operator : String, action : SecurityAction, details : String, success : boolean)
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  userId
+  action
+  details
+  ipAddress
 }
 
-RoleManagementBoundary ..> RoleManagementControl : delegates user actions
-RoleManagementControl --> Role : manages lifecycle and queries
-RoleManagementControl --> Permission : queries catalog
-RoleManagementControl --> User : updates assigned role
-RoleManagementControl --> AuditLog : logs security events
-Role "many" o-- "many" Permission : associates
-
+Admin --> RoleManagementBoundary
+RoleManagementBoundary --> RoleManagementControl
+RoleManagementControl --> Role
+RoleManagementControl --> Permission
+RoleManagementControl --> User
+RoleManagementControl --> AuditLog
+Role "1" o-- "*" Permission
+User "*" o-- "*" Role
 @enduml

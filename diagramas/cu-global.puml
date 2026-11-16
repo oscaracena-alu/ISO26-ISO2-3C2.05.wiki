@@ -1,5 +1,7 @@
 @startuml cu-global
+title Catálogo Completo de Casos de Uso (RIS SESCAM)\nDiagrama global del sistema
 left to right direction
+skinparam backgroundColor white
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam roundcorner 8
@@ -17,7 +19,7 @@ actor "Paciente" as pac
 actor "Personal\nAdministrativo" as adm
 actor "Médico /\nRadiólogo" as med
 actor "Administrador\ndel Sistema" as sys
-actor "Temporizador" as timer <<clock>>
+actor "Temporizador" as timer << Temporizador >>
 
 usr <|-- pac
 usr <|-- adm
@@ -27,10 +29,10 @@ usr <|-- sys
 ' ============================================================================
 ' ACTORES SECUNDARIOS (SISTEMAS EXTERNOS HOSPITALARIOS)
 ' ============================================================================
-actor "HIS / Admisión\nHospitalaria" as his <<system>>
-actor "Historia Clínica\n(HCE)" as hce <<system>>
-actor "RIS / PACS\n(DICOM)" as pacs <<system>>
-actor "PKI / Firma\nDigital" as pki <<system>>
+actor "HIS / Admisión\nHospitalaria" as his << Sistema >>
+actor "Historia Clínica\n(HCE)" as hce << Sistema >>
+actor "RIS / PACS\n(DICOM)" as pacs << Sistema >>
+actor "PKI / Firma\nDigital" as pki << Sistema >>
 
 ' ============================================================================
 ' LÍMITE DEL SISTEMA: CATÁLOGO COMPLETO DE LOS 45 CASOS DE USO (RIS SESCAM)

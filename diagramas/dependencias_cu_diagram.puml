@@ -1,10 +1,10 @@
 @startuml
+title Dependencias entre Casos de Uso (Línea Base)\nDiagrama de dependencias arquitectónicas
+skinparam backgroundColor white
 skinparam handwritten false
-skinparam packageStyle rect
+skinparam packageStyle rectangle
 skinparam defaultFontName Arial
 skinparam shadowing false
-
-title Diagrama de Dependencias de Casos de Uso (Fase de Elaboración / Línea Base)
 
 ' Actores Principales del Núcleo
 actor "Administrador" as Admin
