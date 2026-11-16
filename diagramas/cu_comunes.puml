@@ -1,4 +1,5 @@
 @startuml cu-comunes
+title Módulo Común del Sistema\nDiagrama de casos de uso
 left to right direction
 skinparam backgroundColor white
 skinparam packageStyle rectangle

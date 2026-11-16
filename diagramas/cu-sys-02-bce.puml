@@ -1,70 +1,62 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-SYS-02 · Gestionar catálogo de tipos de prueba\nDiagrama de clases de análisis (BCE)
 skinparam classAttributeIconSize 0
+hide empty members
 
-title CU-SYS-02: Analysis Class Diagram (BCE)
+class "Administrador" as Admin << actor >>
 
-class TestTypeCatalogBoundary <<boundary>> {
-    + renderCatalog()
-    + showTestTypeForm()
-    + submitTestType(data)
-    + requestTestTypeList(filters)
-    + showTestTypeList(testTypes)
-    + showSuccessMessage(message)
-    + showErrorMessage(message)
+class TestTypeCatalogBoundary << (B,#9ecbff) boundary >> {
+  renderCatalog()
+  showTestTypeForm()
+  submitTestType(data)
+  requestTestTypeList(filters)
+  showTestTypeList(testTypes)
+  showSuccessMessage(message)
+  showErrorMessage(message)
 }
 
-class TestTypeCatalogControl <<control>> {
-    + createTestType(data)
-    + updateTestType(id, data)
-    + deactivateTestType(id)
-    + getTestTypes(filters)
-    - validateTestType(data) : boolean
-    - validateDuration(duration) : boolean
-    - checkDuplicate(name) : boolean
+class TestTypeCatalogControl << (C,#ffd59e) control >> {
+  createTestType(data)
+  updateTestType(id, data)
+  deactivateTestType(id)
+  getTestTypes(filters)
+  validateTestType(data)
+  validateDuration(duration)
+  checkDuplicate(name)
+  logAudit()
 }
 
-class TestType <<entity>> {
-    - id : int
-    - name : String
-    - estimatedDuration : int
-    - preparationRequirements : String
-    - requiresContrast : boolean
-    - requiresInformedConsent : boolean
-    - active : boolean
-    - createdAt : DateTime
-    - updatedAt : DateTime
-    + updateDetails(data)
-    + activate()
-    + deactivate()
-    + isActive() : boolean
+class TestType << (E,#b8e6b8) entity >> {
+  id
+  name
+  estimatedDuration
+  preparationRequirements
+  requiresContrast
+  requiresInformedConsent
+  active
+  createdAt
+  updatedAt
 }
 
-class TestModality <<entity>> {
-    - id : int
-    - name : String
-    - description : String
-    - active : boolean
-    + activate()
-    + deactivate()
+class TestModality << (E,#b8e6b8) entity >> {
+  id
+  name
+  description
+  active
 }
 
-class AuditLog <<entity>> {
-    - timestamp : DateTime
-    - userId : int
-    - eventType : String
-    - entityId : int
-    - description : String
-    + logEvent(userId, eventType, entityId, description)
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  userId
+  eventType
+  entityId
+  description
 }
 
-TestTypeCatalogBoundary ..> TestTypeCatalogControl : delegates catalog operations
-
-TestTypeCatalogControl --> TestType : manages
-TestTypeCatalogControl --> TestModality : validates modality
-TestTypeCatalogControl --> AuditLog : records changes
-
-TestType "0..*" --> "1" TestModality : belongs to
-
+Admin --> TestTypeCatalogBoundary
+TestTypeCatalogBoundary --> TestTypeCatalogControl
+TestTypeCatalogControl --> TestType
+TestTypeCatalogControl --> TestModality
+TestTypeCatalogControl --> AuditLog
+TestType --> TestModality
 @enduml

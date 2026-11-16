@@ -1,104 +1,144 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-COM-01 · Iniciar sesión\nDiagrama de clases de diseño
 skinparam classAttributeIconSize 0
+hide empty members
 
-title CU-COM-01: Architecture Design Class Diagram (MVC & REST)
-
-package "Client Application (Frontend)" {
-    class LoginView <<View>> {
-        + render()
-        + onLoginSubmit()
-        + showErrorMessage(message : String)
-        + showBlockedMessage(message : String)
-        + navigateTo(route : String)
-    }
-
-    class LoginController <<Controller>> {
-        + handleLogin(username : String, password : String)
-        + storeSession(token : String, role : String)
-    }
-
-    LoginView --> LoginController : sends user input
+package "cliente-web" {
+  class LoginView {
+    +render()
+    +showErrorMessage(message : String)
+    +showBlockedMessage(message : String)
+    +navigateTo(route : String)
+  }
+  class LoginController {
+    +handleLogin(username, password)
+    +storeSession(token, role)
+  }
 }
 
-package "Server Application (Backend MVC)" {
-
-    package "API & DTOs (REST Layer)" {
-        class LoginRequest <<DTO>> {
-            + username : String
-            + password : String
-        }
-
-        class AuthResponse <<DTO>> {
-            + token : String
-            + role : String
-            + name : String
-        }
-
-        interface AuthServiceContract <<Interface>> {
-            + login(request : LoginRequest) : AuthResponse
-        }
-
-        class AuthRestController <<REST Controller>> {
-            + login(request : LoginRequest) : AuthResponse
-        }
-
-        AuthRestController ..> LoginRequest : consumes JSON body
-        AuthRestController ..> AuthResponse : produces JSON body
-        AuthRestController --> AuthServiceContract : delegates
-    }
-
-    package "Domain & Services (Business Layer)" {
-        class AuthService <<Service>> {
-            + login(request : LoginRequest) : AuthResponse
-            - verifyPasswordHash(plainPassword : String, passwordHash : String) : Boolean
-            - createJwtToken(user : User) : String
-        }
-
-        AuthService ..|> AuthServiceContract : implements
-    }
-
-    package "Persistence (Data Access Layer)" {
-        interface UserRepository <<Repository>> {
-            + findByUsername(username : String) : User
-            + save(user : User) : User
-        }
-
-        interface AuditLogRepository <<Repository>> {
-            + save(auditLog : AuditLog) : AuditLog
-        }
-
-        class User <<Entity>> {
-            - id : Integer
-            - username : String
-            - passwordHash : String
-            - role : String
-            - accountStatus : String
-            - failedAttempts : Integer
-            + validatePassword(plainPassword : String) : Boolean
-            + isAccountActive() : Boolean
-            + incrementFailedAttempts()
-            + resetFailedAttempts()
-        }
-
-        class AuditLog <<Entity>> {
-            - id : Integer
-            - timestamp : DateTime
-            - username : String
-            - eventType : String
-            - success : Boolean
-        }
-
-        UserRepository ..> User : manages
-        AuditLogRepository ..> AuditLog : manages
-    }
-
-    AuthService --> UserRepository : queries & updates user
-    AuthService --> AuditLogRepository : persists audit event
+package "cliente-desktop" {
+  interface LoginView {
+    +displayError(message : String)
+    +displayAccountBlocked(message : String)
+    +getUsername() : String
+    +getPassword() : String
+  }
+  class SwingLoginView {
+    -txtUsername : JTextField
+    -txtPassword : JPasswordField
+    -btnLogin : JButton
+  }
+  class LoginController {
+    -view : LoginView
+    -authApiClient : AuthApiClient
+    -tokenStore : TokenStore
+    +login()
+  }
+  class HttpAuthApiClient {
+    -baseUrl : String
+    +login(request : LoginRequest) : AuthResponse
+  }
+  SwingLoginView ..|> LoginView
+  LoginController --> LoginView
+  LoginController --> HttpAuthApiClient
 }
 
-' Comunicación cliente-servidor a través de la red (HTTP REST)
-LoginController ..> AuthRestController : <<HTTP POST /api/v1/auth/login>>\n(JSON payload)
+package "servidor" {
+  class AuthRestController << RestController >> {
+    +login(request : LoginRequest) : ResponseEntity<AuthResponse>
+  }
 
+  interface IAuthService {
+    +login(request : LoginRequest) : AuthResponse
+  }
+
+  class AuthService << Service >> {
+    -userRepository : UserRepository
+    -auditLogRepository : AuditLogRepository
+    -passwordEncoder : PasswordEncoder
+    -jwtTokenProvider : JwtTokenProvider
+    +login(request : LoginRequest) : AuthResponse
+  }
+
+  interface UserRepository << Repository >> {
+    +findByUsername(username : String) : Optional<User>
+    +save(user : User) : User
+  }
+
+  interface AuditLogRepository << Repository >> {
+    +save(log : AuditLog) : AuditLog
+  }
+
+  class LoginRequest << DTO >> {
+    -username : String
+    -password : String
+    +getUsername() : String
+    +getPassword() : String
+  }
+
+  class AuthResponse << DTO >> {
+    -token : String
+    -role : String
+    -name : String
+    +getToken() : String
+    +getRole() : String
+    +getName() : String
+  }
+
+  class User << Entity >> {
+    -id : Long
+    -username : String
+    -passwordHash : String
+    -role : UserRole
+    -accountStatus : UserStatus
+    -failedAttempts : int
+    +isAccountActive() : boolean
+    +incrementFailedAttempts()
+    +resetFailedAttempts()
+  }
+
+  class AuditLog << Entity >> {
+    -id : Long
+    -timestamp : Instant
+    -username : String
+    -eventType : String
+    -sourceIp : String
+    -success : boolean
+    -description : String
+  }
+
+  class BadCredentialsException
+  class AccountLockedException
+}
+
+note right of LoginRequest
+  Validación con @Valid:
+  @NotBlank username
+  @NotBlank password
+end note
+
+note bottom of AuthRestController
+  POST /api/v1/auth/login
+  Autenticación pública (sin token previo)
+  Respuestas: 200 (OK), 400 (Bad Request), 401 (Unauthorized), 403 (Locked)
+end note
+
+note bottom of User
+  Índice único en username
+  Contraseña encriptada con BCrypt
+end note
+
+LoginController ..> AuthRestController : POST /api/v1/auth/login
+HttpAuthApiClient ..> AuthRestController : POST /api/v1/auth/login
+
+AuthRestController ..> IAuthService
+AuthRestController ..> LoginRequest
+AuthRestController ..> AuthResponse
+AuthService ..|> IAuthService
+AuthService ..> UserRepository
+AuthService ..> AuditLogRepository
+AuthService ..> BadCredentialsException
+AuthService ..> AccountLockedException
+UserRepository ..> User
+AuditLogRepository ..> AuditLog
 @enduml

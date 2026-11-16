@@ -1,65 +1,40 @@
 @startuml
-skinparam style strictuml
-skinparam sequenceMessageAlign center
-skinparam shadowing false
-skinparam BoxPadding 10
-skinparam maxMessageSize 50
+title CU-SYS-02 · Gestionar catálogo de tipos de prueba\nDiagrama de secuencia de análisis
 
-title CU-SYS-02: Analysis Realization - Sequence Diagram (BCE)
+actor "Administrador" as Admin
+boundary TestTypeCatalogBoundary
+control TestTypeCatalogControl
+entity TestModality
+entity TestType
+entity AuditLog
 
-actor "Administrador del Sistema" as Actor
-boundary "TestTypeCatalogBoundary" as Boundary <<boundary>>
-control "TestTypeCatalogControl" as Control <<control>>
-entity "TestModality" as Modality <<entity>>
-entity "TestType" as TT <<entity>>
-entity "AuditLog" as Audit <<entity>>
+Admin -> TestTypeCatalogBoundary : introduce datos del tipo de prueba
+TestTypeCatalogBoundary -> TestTypeCatalogControl : createTestType(testTypeData)
+TestTypeCatalogControl -> TestTypeCatalogControl : validateTestType(testTypeData)
 
-Actor -> Boundary : submitTestType(data)
-activate Boundary
+alt datos obligatorios o duración no válidos
+  TestTypeCatalogControl --> TestTypeCatalogBoundary : validationError
+  TestTypeCatalogBoundary --> Admin : muestra mensaje de error en los campos
+else datos válidos
+  TestTypeCatalogControl -> TestTypeCatalogControl : checkDuplicate(name)
 
-Boundary -> Control : createTestType(data)
-activate Control
+  alt tipo de prueba duplicado
+    TestTypeCatalogControl --> TestTypeCatalogBoundary : duplicateError
+    TestTypeCatalogBoundary --> Admin : avisa de que el nombre ya está registrado
+  else tipo de prueba no duplicado
+    TestTypeCatalogControl -> TestModality : isActive()
+    TestModality --> TestTypeCatalogControl : isModalityActive
 
-Control -> Control : validateTestType(data)
-
-alt Datos obligatorios o duración no válidos
-    Control --> Boundary : validationError(message)
-    Boundary --> Actor : showErrorMessage(message)
-
-else Datos válidos
-    Control -> Control : checkDuplicate(name)
-
-    alt Tipo de prueba duplicado
-        Control --> Boundary : duplicateError(message)
-        Boundary --> Actor : showErrorMessage("Ya existe este tipo de prueba")
-
-    else Tipo de prueba no duplicado
-        Control -> Modality : isActive()
-        activate Modality
-        Modality --> Control : modalityAvailable
-        deactivate Modality
-
-        alt Modalidad inactiva
-            Control --> Boundary : modalityError(message)
-            Boundary --> Actor : showErrorMessage("La modalidad seleccionada no está disponible")
-
-        else Modalidad activa
-            Control -> TT : create(data)
-            activate TT
-            TT --> Control : testTypeCreated
-            deactivate TT
-
-            Control -> Audit : logEvent(userId, CREATE, entityId, description)
-            activate Audit
-            deactivate Audit
-
-            Control --> Boundary : creationSuccess(testType)
-            Boundary --> Actor : showSuccessMessage("Tipo de prueba guardado correctamente")
-        end
+    alt modalidad inactiva
+      TestTypeCatalogControl --> TestTypeCatalogBoundary : modalityUnavailable
+      TestTypeCatalogBoundary --> Admin : avisa de que la modalidad no está activa
+    else modalidad activa
+      TestTypeCatalogControl -> TestType : create(testTypeData)
+      TestType --> TestTypeCatalogControl : testTypeCreated
+      TestTypeCatalogControl -> AuditLog : logEvent(userId, CREATE, entityId, description)
+      TestTypeCatalogControl --> TestTypeCatalogBoundary : creationConfirmed
+      TestTypeCatalogBoundary --> Admin : muestra confirmación y actualiza el catálogo
     end
+  end
 end
-
-deactivate Control
-deactivate Boundary
-
 @enduml

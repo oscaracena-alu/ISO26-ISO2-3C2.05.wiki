@@ -11,6 +11,7 @@
 * [[Decisiones]]
 * [[Planificación]]
 * [[Informe de imputación de horas]]
+* [[Informe de cobertura de pruebas]]
 * [[Actas de reuniones]]
   * [[Acta 01]]
   * [[Acta 02]]
@@ -19,3 +20,4 @@
 * [[Autoevaluación y Experiencia]]
 * [[Guía de Implementación de CDU]]
 * [[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]
+* [[Guía de Diseño de diagramas en PlantUML|DIAGRAM_STYLE]]

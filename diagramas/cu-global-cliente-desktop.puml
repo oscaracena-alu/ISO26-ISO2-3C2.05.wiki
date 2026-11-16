@@ -1,5 +1,7 @@
 @startuml cu-global-cliente-desktop
+title Casos de Uso del Subsistema Cliente Desktop\nDiagrama de alcance de estación de trabajo
 left to right direction
+skinparam backgroundColor white
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam roundcorner 8
@@ -8,7 +10,7 @@ actor "Usuario" as usr
 actor "Personal\nAdministrativo" as adm
 actor "Médico /\nRadiólogo" as med
 actor "Administrador\ndel Sistema" as sys
-actor "Servidor API" as srv <<system>>
+actor "Servidor API" as srv << Sistema >>
 
 usr <|-- adm
 usr <|-- med
@@ -51,8 +53,9 @@ sys --> UC_SYS_PARAM
 sys --> UC_SYS_RBAC
 sys --> UC_SYS_AUDIT
 
-' Salida hacia la API REST
+' Conexiones de servicio hacia Backend REST
 UC_LOGIN --> srv
+UC_LOGOUT --> srv
 UC_ADM_CENSO --> srv
 UC_ADM_CITAS --> srv
 UC_ADM_ESPERA --> srv
@@ -63,4 +66,5 @@ UC_MED_PACS --> srv
 UC_SYS_PARAM --> srv
 UC_SYS_RBAC --> srv
 UC_SYS_AUDIT --> srv
+
 @enduml

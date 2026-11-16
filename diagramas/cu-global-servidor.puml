@@ -1,19 +1,21 @@
 @startuml cu-global-servidor
+title Casos de Uso del Subsistema Servidor Backend\nDiagrama de alcance arquitectónico
 left to right direction
+skinparam backgroundColor white
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam roundcorner 8
 
 ' Clientes y temporizadores como actores primarios
-actor "Cliente Web" as c_web <<system>>
-actor "Cliente Desktop" as c_desk <<system>>
-actor "Temporizador" as timer <<clock>>
+actor "Cliente Web" as c_web << Sistema >>
+actor "Cliente Desktop" as c_desk << Sistema >>
+actor "Temporizador" as timer << Temporizador >>
 
 ' Sistemas externos como actores secundarios
-actor "HIS / Admisión\nHospitalaria" as his <<system>>
-actor "Historia Clínica\n(HCE)" as hce <<system>>
-actor "RIS / PACS\n(DICOM)" as pacs <<system>>
-actor "PKI / Firma\nDigital" as pki <<system>>
+actor "HIS / Admisión\nHospitalaria" as his << Sistema >>
+actor "Historia Clínica\n(HCE)" as hce << Sistema >>
+actor "RIS / PACS\n(DICOM)" as pacs << Sistema >>
+actor "PKI / Firma\nDigital" as pki << Sistema >>
 
 rectangle "Servidor Backend (Spring Boot REST API)" {
   usecase "CU-COM-01\nAutenticar credenciales y expedir JWT" as UC_AUTH
@@ -50,8 +52,10 @@ timer --> UC_SRV_BATCH
 UC_SRV_PAC --> his
 UC_SRV_CITAS --> his
 UC_SRV_PRESC --> hce
+UC_SRV_SALA --> pacs
 UC_SRV_INF --> hce
 UC_SRV_INF --> pki
-UC_SRV_SALA --> pacs
 UC_SRV_DICOM --> pacs
+UC_SRV_CAT --> pacs
+
 @enduml

@@ -1,234 +1,200 @@
 @startuml
-skinparam style strictuml
-skinparam shadowing false
+title CU-SYS-03 · Gestionar roles y permisos\nDiagrama de clases de diseño
 skinparam classAttributeIconSize 0
+hide empty members
 
-title CU-SYS-03: Design Class Diagram (MVC Architecture & REST Contracts)
-
-package "servidor (Backend Spring Boot 3)" {
-
-    package "Controllers & Security" {
-        class RoleController <<RestController>> {
-            - roleService : IRoleService
-            + listRoles(active : Boolean) : ResponseEntity<List<RoleResponseDTO>>
-            + getRoleById(id : Long) : ResponseEntity<RoleResponseDTO>
-            + createRole(request : RoleCreateRequestDTO) : ResponseEntity<RoleResponseDTO>
-            + updateRole(id : Long, request : RoleUpdateRequestDTO) : ResponseEntity<RoleResponseDTO>
-            + deleteRole(id : Long) : ResponseEntity<Void>
-            + assignRoleToUser(userId : Long, request : AssignRoleRequestDTO) : ResponseEntity<Void>
-        }
-
-        class PermissionController <<RestController>> {
-            - roleService : IRoleService
-            + listPermissions() : ResponseEntity<List<PermissionResponseDTO>>
-        }
-    }
-
-    package "Service Layer" {
-        interface IRoleService <<interface>> {
-            + getAllRoles(active : Boolean) : List<RoleResponseDTO>
-            + getRoleById(id : Long) : RoleResponseDTO
-            + createRole(dto : RoleCreateRequestDTO) : RoleResponseDTO
-            + updateRole(id : Long, dto : RoleUpdateRequestDTO) : RoleResponseDTO
-            + deleteRole(id : Long) : void
-            + getAllPermissions() : List<PermissionResponseDTO>
-            + assignRoleToUser(userId : Long, roleId : Long) : void
-        }
-
-        class RoleServiceImpl <<Service>> {
-            - roleRepository : RoleRepository
-            - permissionRepository : PermissionRepository
-            - userRepository : UserRepository
-            + getAllRoles(active : Boolean) : List<RoleResponseDTO>
-            + getRoleById(id : Long) : RoleResponseDTO
-            + createRole(dto : RoleCreateRequestDTO) : RoleResponseDTO
-            + updateRole(id : Long, dto : RoleUpdateRequestDTO) : RoleResponseDTO
-            + deleteRole(id : Long) : void
-            + getAllPermissions() : List<PermissionResponseDTO>
-            + assignRoleToUser(userId : Long, roleId : Long) : void
-            - validateBusinessRules(dto : RoleCreateRequestDTO) : void
-            - toDTO(entity : RoleEntity) : RoleResponseDTO
-        }
-    }
-
-    package "DTOs" {
-        class RoleCreateRequestDTO {
-            - name : String
-            - description : String
-            - permissionIds : List<Long>
-            + getName() : String
-            + getDescription() : String
-            + getPermissionIds() : List<Long>
-        }
-
-        class RoleUpdateRequestDTO {
-            - description : String
-            - active : Boolean
-            - permissionIds : List<Long>
-            + getDescription() : String
-            + getActive() : Boolean
-            + getPermissionIds() : List<Long>
-        }
-
-        class RoleResponseDTO {
-            - id : Long
-            - name : String
-            - description : String
-            - active : boolean
-            - isProtected : boolean
-            - permissions : List<PermissionResponseDTO>
-            + getId() : Long
-            + getName() : String
-            + getDescription() : String
-            + isActive() : boolean
-            + isProtected() : boolean
-            + getPermissions() : List<PermissionResponseDTO>
-        }
-
-        class PermissionResponseDTO {
-            - id : Long
-            - key : String
-            - name : String
-            - module : String
-            + getId() : Long
-            + getKey() : String
-            + getName() : String
-            + getModule() : String
-        }
-
-        class AssignRoleRequestDTO {
-            - roleId : Long
-            + getRoleId() : Long
-        }
-    }
-
-    package "Persistence & Entities" {
-        interface RoleRepository <<Repository>> {
-            + findByName(name : String) : Optional<RoleEntity>
-            + findByActive(active : boolean) : List<RoleEntity>
-            + existsByName(name : String) : boolean
-        }
-
-        interface PermissionRepository <<Repository>> {
-            + findAllById(ids : Iterable<Long>) : List<PermissionEntity>
-        }
-
-        class RoleEntity <<Entity>> {
-            - id : Long
-            - name : String
-            - description : String
-            - active : boolean
-            - isProtected : boolean
-            - permissions : Set<PermissionEntity>
-            + getId() : Long
-            + getName() : String
-            + getPermissions() : Set<PermissionEntity>
-            + setPermissions(perms : Set<PermissionEntity>) : void
-        }
-
-        class PermissionEntity <<Entity>> {
-            - id : Long
-            - key : String
-            - name : String
-            - module : String
-            + getId() : Long
-            + getKey() : String
-            + getName() : String
-            + getModule() : String
-        }
-    }
+package "cliente-web (Previsto)" {
+  class RoleManagementWebView {
+    +renderRoles(roles : List<RoleResponseDTO>)
+    +renderPermissions(permissions : List<PermissionResponseDTO>)
+    +showSuccess(message : String)
+    +showError(message : String)
+  }
+  class RoleManagementWebController {
+    +loadRoles()
+    +loadPermissions()
+    +handleCreateRole(form : RoleForm)
+    +handleUpdateRole(id : Long, form : RoleForm)
+    +handleDeleteRole(id : Long)
+  }
 }
 
-package "cliente-desktop (Java Swing)" {
-    class RoleManagementView <<View>> {
-        - tableRoles : JTable
-        - panelPermissions : JPanel
-        - txtRoleName : JTextField
-        - txtRoleDescription : JTextField
-        - btnCreate : JButton
-        - btnUpdate : JButton
-        - btnDelete : JButton
-        + getSelectedRole() : RoleModel
-        + getSelectedPermissionIds() : List<Long>
-        + displayRoles(roles : List<RoleModel>) : void
-        + displayPermissions(perms : List<PermissionModel>) : void
-        + showFeedback(message : String, isError : boolean) : void
-    }
-
-    class RoleManagementController <<Controller>> {
-        - view : RoleManagementView
-        - apiClient : RoleApiClient
-        + initView() : void
-        + handleCreateRole() : void
-        + handleUpdateRole() : void
-        + handleDeleteRole() : void
-        + handleRoleSelection(roleId : Long) : void
-    }
-
-    class RoleApiClient <<HttpClient>> {
-        - baseUrl : String
-        - sessionToken : String
-        + fetchRoles(active : Boolean) : CompletableFuture<List<RoleModel>>
-        + fetchPermissions() : CompletableFuture<List<PermissionModel>>
-        + postRole(request : RoleCreateRequestDTO) : CompletableFuture<RoleModel>
-        + putRole(id : Long, request : RoleUpdateRequestDTO) : CompletableFuture<RoleModel>
-        + deleteRole(id : Long) : CompletableFuture<Void>
-    }
+package "cliente-desktop (Previsto)" {
+  class RoleManagementDialog {
+    +displayRoles(roles : List<RoleResponseDTO>)
+    +displayPermissions(permissions : List<PermissionResponseDTO>)
+    +showSuccess(message : String)
+    +showError(message : String)
+  }
+  class RoleManagementDesktopController {
+    +loadRoles()
+    +loadPermissions()
+    +handleCreateRole()
+    +handleUpdateRole()
+    +handleDeleteRole()
+  }
 }
 
-package "cliente-web (HTML5 / ES6 Vanilla MPA)" {
-    class "roles.html" as RolesHtml <<View>> {
-        + table#roles-table
-        + form#role-form
-        + div#permissions-container
-        + div#alert-container
-    }
+package "servidor (Implementado)" {
+  class RoleController << RestController >> {
+    +listRoles(active : Boolean) : ResponseEntity<List<RoleResponseDTO>>
+    +getRoleById(id : Long) : ResponseEntity<RoleResponseDTO>
+    +createRole(request : RoleCreateRequestDTO) : ResponseEntity<RoleResponseDTO>
+    +updateRole(id : Long, request : RoleUpdateRequestDTO) : ResponseEntity<RoleResponseDTO>
+    +deleteRole(id : Long) : ResponseEntity<Void>
+    +assignRoleToUser(userId : Long, request : AssignRoleRequestDTO) : ResponseEntity<Void>
+  }
 
-    class "RoleManagementController.js" as WebRoleController <<Controller>> {
-        - apiClient : WebRoleApiClient
-        + init() : void
-        + loadRoles() : Promise<void>
-        + loadPermissions() : Promise<void>
-        + onCreateRole(event : Event) : Promise<void>
-        + onUpdateRole(id : Long, event : Event) : Promise<void>
-        + onDeleteRole(id : Long) : Promise<void>
-        + renderRoles(roles : Array) : void
-        + renderAlert(message : String, type : String) : void
-    }
+  class PermissionController << RestController >> {
+    +listPermissions() : ResponseEntity<List<PermissionResponseDTO>>
+  }
 
-    class "RoleApiClient.js" as WebRoleApiClient <<HttpClient>> {
-        - token : String
-        + getRoles(active : Boolean) : Promise<Array>
-        + getPermissions() : Promise<Array>
-        + createRole(payload : Object) : Promise<Object>
-        + updateRole(id : Long, payload : Object) : Promise<Object>
-        + deleteRole(id : Long) : Promise<void>
-    }
+  interface IRoleService {
+    +getAllRoles(active : Boolean) : List<RoleResponseDTO>
+    +getRoleById(id : Long) : RoleResponseDTO
+    +createRole(dto : RoleCreateRequestDTO) : RoleResponseDTO
+    +updateRole(id : Long, dto : RoleUpdateRequestDTO) : RoleResponseDTO
+    +deleteRole(id : Long) : void
+    +getAllPermissions() : List<PermissionResponseDTO>
+    +assignRoleToUser(userId : Long, roleId : Long) : void
+  }
+
+  class RoleServiceImpl << Service >> {
+    -roleRepository : RoleRepository
+    -permissionRepository : PermissionRepository
+    -userRepository : UserRepository
+    +getAllRoles(active : Boolean) : List<RoleResponseDTO>
+    +getRoleById(id : Long) : RoleResponseDTO
+    +createRole(dto : RoleCreateRequestDTO) : RoleResponseDTO
+    +updateRole(id : Long, dto : RoleUpdateRequestDTO) : RoleResponseDTO
+    +deleteRole(id : Long) : void
+    +getAllPermissions() : List<PermissionResponseDTO>
+    +assignRoleToUser(userId : Long, roleId : Long) : void
+  }
+
+  interface RoleRepository << Repository >> {
+    +findByName(name : String) : Optional<RoleEntity>
+    +findByActive(active : boolean) : List<RoleEntity>
+    +existsByName(name : String) : boolean
+  }
+
+  interface PermissionRepository << Repository >> {
+    +findAllById(ids : Iterable<Long>) : List<PermissionEntity>
+    +findAll() : List<PermissionEntity>
+  }
+
+  class RoleCreateRequestDTO << DTO >> {
+    -name : String
+    -description : String
+    -permissionIds : List<Long>
+    +getName() : String
+    +getDescription() : String
+    +getPermissionIds() : List<Long>
+  }
+
+  class RoleUpdateRequestDTO << DTO >> {
+    -description : String
+    -active : Boolean
+    -permissionIds : List<Long>
+    +getDescription() : String
+    +getActive() : Boolean
+    +getPermissionIds() : List<Long>
+  }
+
+  class RoleResponseDTO << DTO >> {
+    -id : Long
+    -name : String
+    -description : String
+    -active : boolean
+    -isProtected : boolean
+    -permissions : List<PermissionResponseDTO>
+    +getId() : Long
+    +getName() : String
+    +getDescription() : String
+    +isActive() : boolean
+    +isProtected() : boolean
+    +getPermissions() : List<PermissionResponseDTO>
+  }
+
+  class PermissionResponseDTO << DTO >> {
+    -id : Long
+    -key : String
+    -name : String
+    -module : String
+    +getId() : Long
+    +getKey() : String
+    +getName() : String
+    +getModule() : String
+  }
+
+  class AssignRoleRequestDTO << DTO >> {
+    -roleId : Long
+    +getRoleId() : Long
+  }
+
+  class RoleEntity << Entity >> {
+    -id : Long
+    -name : String
+    -description : String
+    -active : boolean
+    -isProtected : boolean
+    -permissions : Set<PermissionEntity>
+    +getId() : Long
+    +getName() : String
+    +getPermissions() : Set<PermissionEntity>
+    +setPermissions(perms : Set<PermissionEntity>)
+  }
+
+  class PermissionEntity << Entity >> {
+    -id : Long
+    -key : String
+    -name : String
+    -module : String
+    +getId() : Long
+    +getKey() : String
+    +getName() : String
+  }
+
+  class ResourceNotFoundException
+  class RoleAlreadyExistsException
+  class ProtectedRoleException
+  class RoleInUseException
 }
 
-' Server Internal Wiring
-RoleController --> IRoleService : delegates to
-PermissionController --> IRoleService : delegates to
-RoleServiceImpl ..|> IRoleService : implements
-RoleServiceImpl --> RoleRepository : accesses
-RoleServiceImpl --> PermissionRepository : accesses
-RoleServiceImpl ..> RoleEntity : manages
-RoleServiceImpl ..> PermissionEntity : manages
-RoleServiceImpl ..> RoleCreateRequestDTO : consumes
-RoleServiceImpl ..> RoleUpdateRequestDTO : consumes
-RoleServiceImpl ..> RoleResponseDTO : produces
-RoleEntity "many" o-- "many" PermissionEntity : @ManyToMany\n(role_permissions)
+note right of RoleCreateRequestDTO
+  Validación con @Valid:
+  @NotBlank name (3-50 chars)
+  @NotEmpty permissionIds
+end note
 
-' Client Desktop Wiring
-RoleManagementController --> RoleManagementView : binds events & updates
-RoleManagementController --> RoleApiClient : executes network calls
+note bottom of RoleController
+  Endpoints:
+  GET    /api/v1/roles
+  POST   /api/v1/roles
+  GET    /api/v1/roles/{id}
+  PUT    /api/v1/roles/{id}
+  DELETE /api/v1/roles/{id}
+  POST   /api/v1/users/{userId}/roles
+  Cabecera Authorization: Bearer <token>
+  Respuestas: 200, 201, 204, 400, 401/403, 404, 409
+end note
 
-' Client Web Wiring
-WebRoleController --> RolesHtml : binds DOM & renders
-WebRoleController --> WebRoleApiClient : executes fetch calls
+RoleManagementWebController ..> RoleController : REST
+RoleManagementDesktopController ..> RoleController : REST
 
-' REST Boundary Calls
-RoleApiClient ..> RoleController : HTTP /api/v1/roles (Bearer JWT)
-WebRoleApiClient ..> RoleController : HTTP /api/v1/roles (Bearer JWT)
+RoleController ..> IRoleService
+RoleController ..> RoleCreateRequestDTO
+RoleController ..> RoleResponseDTO
+PermissionController ..> IRoleService
+RoleServiceImpl ..|> IRoleService
+RoleServiceImpl ..> RoleRepository
+RoleServiceImpl ..> PermissionRepository
+RoleServiceImpl ..> ResourceNotFoundException
+RoleServiceImpl ..> RoleAlreadyExistsException
+RoleServiceImpl ..> ProtectedRoleException
+RoleServiceImpl ..> RoleInUseException
 
+RoleRepository ..> RoleEntity
+PermissionRepository ..> PermissionEntity
+RoleEntity "many" o-- "many" PermissionEntity : @ManyToMany
 @enduml

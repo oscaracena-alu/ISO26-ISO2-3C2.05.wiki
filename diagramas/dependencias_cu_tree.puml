@@ -1,10 +1,10 @@
 @startuml
+title Jerarquía y Niveles de Dependencia de Casos de Uso\nÁrbol de dependencias arquitectónicas
+skinparam backgroundColor white
 skinparam handwritten false
 skinparam direction top to bottom
 skinparam defaultFontName Arial
 skinparam shadowing false
-
-' Estilos de los bloques por niveles
 skinparam rectangle {
     BackgroundColor<<L0>> #F7FAFC
     BorderColor<<L0>> #E2E8F0
