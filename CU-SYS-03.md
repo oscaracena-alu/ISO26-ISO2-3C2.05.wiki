@@ -130,9 +130,76 @@ Siguiendo la disciplina de Análisis del Proceso Unificado (PUD), se modelan los
 ---
 
 ## 8. Modelo de Diseño (Arquitectura MVC y Contratos REST)
-*(A consolidar en la disciplina de Diseño mediante `diagramas/cu-sys-03-classes.puml` y contratos REST)*
+
+### Diagrama de Clases de Diseño
+* Archivo fuente: [cu-sys-03-classes.puml](diagramas/cu-sys-03-classes.puml)
+
+![Diagrama de Clases de Diseño](img/cu-sys-03-classes.png)
 
 * **Endpoints API REST:** `/api/v1/roles`, `/api/v1/permissions`, `/api/v1/users/{id}/role`.
 * **Seguridad:** Autorización basada en claims JWT sin estado (`D-020`) con `@PreAuthorize("hasRole('ADMIN')")`.
-* **Persistencia:** JPA/Hibernate sobre H2 embebida (`D-021`), tablas relacionales `roles`, `permissions` y relación `@ManyToMany` en `role_permissions`.
 * **Servicio e Interfaces:** `IRoleService`, `RoleServiceImpl`, `RoleController`, `RoleRepository`, `PermissionRepository`.
+
+### Esquema Relacional de Persistencia (JPA / H2)
+
+Conforme a la decisión de arquitectura `D-021`, la persistencia se gestiona mediante Spring Data JPA sobre base de datos relacional H2. El modelo relacional consta de las siguientes tablas y restricciones:
+
+```sql
+-- Catálogo de roles
+CREATE TABLE IF NOT EXISTS roles (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    description VARCHAR(255),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    is_protected BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+-- Catálogo granular de permisos del sistema
+CREATE TABLE IF NOT EXISTS permissions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    key VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    module VARCHAR(50) NOT NULL
+);
+
+-- Tabla intermedia de asociación muchos a muchos (@ManyToMany)
+CREATE TABLE IF NOT EXISTS role_permissions (
+    role_id BIGINT NOT NULL,
+    permission_id BIGINT NOT NULL,
+    PRIMARY KEY (role_id, permission_id),
+    CONSTRAINT fk_rp_role FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE,
+    CONSTRAINT fk_rp_permission FOREIGN KEY (permission_id) REFERENCES permissions(id) ON DELETE CASCADE
+);
+```
+
+#### Catálogo Semilla de Datos Iniciales (DML)
+
+```sql
+-- Inserción de permisos iniciales del sistema
+INSERT INTO permissions (id, key, name, module) VALUES
+  (1, 'ROLES_GESTION', 'Gestión de roles y permisos del sistema', 'SISTEMA'),
+  (2, 'PARAM_CONFIG', 'Configuración de parámetros globales', 'SISTEMA'),
+  (3, 'AUDIT_VIEW', 'Consulta de logs de auditoría', 'SISTEMA'),
+  (4, 'PACIENTE_CENSO', 'Gestión y consulta del censo de pacientes', 'ADMISION'),
+  (5, 'CITA_ASIGNAR', 'Asignación y reprogramación de citas', 'ADMISION'),
+  (6, 'PRESCRIPCION_CREAR', 'Prescripción de pruebas diagnósticas', 'CLINICO'),
+  (7, 'INFORME_FIRMAR', 'Firma digital de dictámenes e informes clínicos', 'CLINICO'),
+  (8, 'SALA_REGISTRO', 'Registro de ejecución de prueba en sala', 'ASISTENCIAL'),
+  (9, 'INCIDENCIA_CREAR', 'Registro de incidencias operativas de sala', 'ASISTENCIAL'),
+  (10, 'DICOM_VIEW', 'Visualización de imágenes médicas DICOM', 'IMAGEN');
+
+-- Inserción del rol protegido de administración y roles por defecto
+INSERT INTO roles (id, name, description, active, is_protected) VALUES
+  (1, 'ROLE_ADMIN', 'Administrador total del sistema radiológico', TRUE, TRUE),
+  (2, 'ROLE_MEDICO', 'Facultativo clínico y radiólogo', TRUE, FALSE),
+  (3, 'ROLE_ADMINISTRATIVO', 'Personal de admisiones y citaciones', TRUE, FALSE),
+  (4, 'ROLE_PACIENTE', 'Usuario asistencial y portal de citas', TRUE, FALSE);
+
+-- Asignación de todos los permisos administrativos al rol base ROLE_ADMIN
+INSERT INTO role_permissions (role_id, permission_id) VALUES
+  (1, 1), (1, 2), (1, 3);
+
+-- Asignación de permisos al rol facultativo ROLE_MEDICO
+INSERT INTO role_permissions (role_id, permission_id) VALUES
+  (2, 6), (2, 7), (2, 10);
+```
