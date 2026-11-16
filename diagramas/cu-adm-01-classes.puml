@@ -1,0 +1,143 @@
+@startuml
+title CU-ADM-01 · Dar de alta a un paciente\nDiagrama de clases de diseño
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "cliente-web" {
+  class PatientRegistrationView {
+    +render()
+    +showErrors(errors)
+    +showSuccess()
+  }
+  class PatientRegistrationController {
+    +submit(form)
+  }
+}
+
+package "cliente-desktop" {
+  class PatientRegistrationDialog {
+    +showErrors(errors)
+    +showSuccess()
+  }
+  class PatientRegistrationDesktopController {
+    +submit(form)
+  }
+}
+
+package "servidor" {
+  class PatientController << RestController >> {
+    +createPatient(request : CreatePatientRequest) : PatientResponse
+  }
+
+  interface IPatientService {
+    +createPatient(request : CreatePatientRequest) : PatientResponse
+  }
+
+  class PatientService << Service >> {
+    +createPatient(request : CreatePatientRequest) : PatientResponse
+  }
+
+  interface IHisAdapter {
+    +syncCensus(patient : Patient)
+  }
+
+  class SimulatedHisAdapter {
+    +syncCensus(patient : Patient)
+  }
+
+  interface PatientRepository << Repository >> {
+    +existsByDni(dni : String) : boolean
+    +existsBySip(sip : String) : boolean
+    +save(patient : Patient) : Patient
+  }
+
+  interface AuditLogRepository << Repository >> {
+    +save(log : AuditLog) : AuditLog
+  }
+
+  class CreatePatientRequest << DTO >> {
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -email : String
+    -address : String
+  }
+
+  class PatientResponse << DTO >> {
+    -id : Long
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -email : String
+    -address : String
+    -active : boolean
+    -createdAt : Instant
+  }
+
+  class Patient << Entity >> {
+    -id : Long
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -email : String
+    -address : String
+    -active : boolean
+    -createdAt : Instant
+  }
+
+  class AuditLog << Entity >> {
+    -id : Long
+    -timestamp : Instant
+    -username : String
+    -action : String
+  }
+
+  class PatientAlreadyExistsException
+  class ValidationException
+}
+
+note right of CreatePatientRequest
+  Validación con @Valid:
+  @NotBlank, @Pattern, @Email, @Past
+end note
+
+note bottom of PatientController
+  POST /api/v1/patients
+  Cabecera Authorization: Bearer <token>
+  Respuestas: 201, 400, 401/403, 409, 500
+end note
+
+note bottom of Patient
+  Índices únicos en dni y sip
+end note
+
+PatientRegistrationController ..> PatientController : POST /api/v1/patients
+PatientRegistrationDesktopController ..> PatientController : POST /api/v1/patients
+PatientRegistrationController --> PatientRegistrationView
+PatientRegistrationDesktopController --> PatientRegistrationDialog
+
+PatientController ..> IPatientService
+PatientController ..> CreatePatientRequest
+PatientController ..> PatientResponse
+PatientService ..|> IPatientService
+PatientService ..> PatientRepository
+PatientService ..> AuditLogRepository
+PatientService ..> IHisAdapter
+PatientService ..> PatientAlreadyExistsException
+PatientService ..> ValidationException
+SimulatedHisAdapter ..|> IHisAdapter
+PatientRepository ..> Patient
+AuditLogRepository ..> AuditLog
+@enduml

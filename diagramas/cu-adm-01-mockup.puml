@@ -1,0 +1,22 @@
+@startsalt
+' CU-ADM-01 - Boceto del formulario de alta de paciente
+{+
+  <b>Alta de paciente
+  ..
+  {
+    DNI | "                              "
+    SIP | "                              "
+    Nombre | "                              "
+    Apellidos | "                              "
+    Fecha de nacimiento | "AAAA-MM-DD                    "
+    Género | ^Seleccione género^
+    Teléfono | "                              "
+    Email | "                              "
+    Dirección | "                              "
+  }
+  ..
+  Aviso (ejemplo de error en línea): el DNI no tiene un formato válido
+  ..
+  { [Registrar paciente] | [Limpiar] }
+}
+@endsalt

@@ -1,0 +1,52 @@
+@startuml
+title CU-ADM-01 · Dar de alta a un paciente\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Personal de Admisión" as Admision << actor >>
+
+class PatientBoundary << (B,#9ecbff) boundary >> {
+  capturePatientData()
+  showValidationErrors()
+  showDuplicateWarning()
+  showConfirmation()
+}
+
+class AdaptadorHIS << (B,#9ecbff) boundary >> {
+  syncCensus()
+}
+
+class PatientRegistrationControl << (C,#ffd59e) control >> {
+  registerPatient()
+  validateData()
+  checkDuplicate()
+  syncCensus()
+  logAudit()
+}
+
+class Patient << (E,#b8e6b8) entity >> {
+  dni
+  sip
+  firstName
+  lastName
+  birthDate
+  gender
+  phone
+  email
+  address
+  active
+  createdAt
+}
+
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  username
+  action
+}
+
+Admision --> PatientBoundary
+PatientBoundary --> PatientRegistrationControl
+PatientRegistrationControl --> Patient
+PatientRegistrationControl --> AuditLog
+PatientRegistrationControl --> AdaptadorHIS
+@enduml

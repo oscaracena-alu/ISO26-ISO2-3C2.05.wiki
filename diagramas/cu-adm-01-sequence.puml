@@ -1,0 +1,32 @@
+@startuml
+title CU-ADM-01 · Dar de alta a un paciente\nDiagrama de secuencia de análisis
+
+actor "Personal de Admisión" as Admision
+boundary PatientBoundary
+control PatientRegistrationControl
+entity Patient
+entity AuditLog
+boundary AdaptadorHIS
+
+Admision -> PatientBoundary : introduce los datos del paciente
+PatientBoundary -> PatientRegistrationControl : registerPatient(datos)
+PatientRegistrationControl -> PatientRegistrationControl : validateData(datos)
+
+alt datos inválidos
+  PatientRegistrationControl --> PatientBoundary : errores de validación
+  PatientBoundary --> Admision : muestra los campos erróneos
+else datos válidos
+  PatientRegistrationControl -> Patient : existe(dni, sip)
+  Patient --> PatientRegistrationControl : resultado
+  alt paciente ya registrado
+    PatientRegistrationControl --> PatientBoundary : paciente duplicado
+    PatientBoundary --> Admision : avisa de que ya está registrado
+  else paciente nuevo
+    PatientRegistrationControl -> Patient : crear(datos)
+    PatientRegistrationControl -> AdaptadorHIS : syncCensus(paciente)
+    PatientRegistrationControl -> AuditLog : registrar(alta)
+    PatientRegistrationControl --> PatientBoundary : alta confirmada
+    PatientBoundary --> Admision : muestra la confirmación y reinicia el formulario
+  end
+end
+@enduml
