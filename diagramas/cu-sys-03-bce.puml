@@ -1,0 +1,85 @@
+@startuml
+skinparam style strictuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title CU-SYS-03: Analysis Class Diagram (BCE)
+
+class RoleManagementBoundary <<boundary>> {
+    + renderRoleList(roles : List<Role>)
+    + renderPermissionCatalog(permissions : List<Permission>)
+    + submitCreateRole(name : String, description : String, permissionIds : List<Long>)
+    + submitUpdateRole(id : Long, description : String, active : boolean, permissionIds : List<Long>)
+    + submitDeleteRole(id : Long)
+    + submitAssignRole(userId : Long, roleId : Long)
+    + showSuccessMessage(message : String)
+    + showErrorMessage(message : String)
+    + showConflictError(message : String)
+}
+
+class RoleManagementControl <<control>> {
+    + listRoles(active : Boolean) : List<Role>
+    + getRole(id : Long) : Role
+    + createRole(name : String, description : String, permissionIds : List<Long>) : Role
+    + updateRole(id : Long, description : String, active : boolean, permissionIds : List<Long>) : Role
+    + deleteRole(id : Long)
+    + listPermissions() : List<Permission>
+    + assignRoleToUser(userId : Long, roleId : Long)
+    - validateFormat(name : String, description : String, permissionIds : List<Long>) : boolean
+    - checkNameUniqueness(name : String) : boolean
+    - checkProtectedRole(id : Long) : boolean
+    - checkRoleInUse(id : Long) : boolean
+}
+
+class Role <<entity>> {
+    - id : Long
+    - name : String
+    - description : String
+    - active : boolean
+    - isProtected : boolean
+    + assignPermissions(permissions : List<Permission>)
+    + removePermissions()
+    + deactivate()
+    + activate()
+    + canBeDeleted() : boolean
+    + isProtected() : boolean
+    + getPermissions() : List<Permission>
+}
+
+class Permission <<entity>> {
+    - id : Long
+    - key : String
+    - name : String
+    - module : String
+    + getKey() : String
+    + getName() : String
+    + getModule() : String
+}
+
+class User <<entity>> {
+    - id : Long
+    - username : String
+    - status : UserStatus
+    - currentRole : Role
+    + setRole(newRole : Role)
+    + getRole() : Role
+    + isActive() : boolean
+}
+
+class AuditLog <<entity>> {
+    - timestamp : DateTime
+    - operator : String
+    - action : SecurityAction
+    - details : String
+    - success : boolean
+    + logSecurityEvent(operator : String, action : SecurityAction, details : String, success : boolean)
+}
+
+RoleManagementBoundary ..> RoleManagementControl : delegates user actions
+RoleManagementControl --> Role : manages lifecycle and queries
+RoleManagementControl --> Permission : queries catalog
+RoleManagementControl --> User : updates assigned role
+RoleManagementControl --> AuditLog : logs security events
+Role "many" o-- "many" Permission : associates
+
+@enduml

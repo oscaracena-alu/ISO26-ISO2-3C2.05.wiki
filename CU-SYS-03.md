@@ -40,14 +40,14 @@ Permite al Administrador del Sistema definir, consultar, modificar y dar de baja
 
 ### Flujo Principal (Creación de un nuevo rol con permisos)
 1. El **Administrador** accede a la sección de "Gestión de Roles y Permisos" desde la consola de administración.
-2. La **Aplicación Cliente** realiza una petición `GET /api/v1/roles` y `GET /api/v1/permisos` al servidor enviando el token Bearer JWT.
+2. La **Aplicación Cliente** realiza una petición `GET /api/v1/roles` y `GET /api/v1/permissions` al servidor enviando el token Bearer JWT.
 3. El **Servidor** valida el token, comprueba la autoridad `ROLE_ADMIN`, recupera el listado de roles y el catálogo de permisos, y devuelve la respuesta con código `200 OK`.
 4. La **Aplicación Cliente** muestra la tabla de roles y el panel de permisos disponibles.
 5. El **Administrador** pulsa el botón "Crear Nuevo Rol", introduce el nombre del rol (ej. `ROLE_TECNICO_SALA`), una descripción y selecciona los permisos deseados mediante los checkboxes.
 6. El **Administrador** pulsa "Guardar".
 7. La **Aplicación Cliente** valida en local que el nombre cumpla el formato `ROLE_[A-Z0-9_]+` (longitud entre 3 y 50 caracteres) y que haya al menos un permiso seleccionado, enviando una petición `POST /api/v1/roles` al servidor.
 8. El **Servidor** valida el DTO (`@Valid`), comprueba que el nombre no exista previamente en la base de datos y que los identificadores de permisos sean válidos.
-9. El **Servidor** persiste la nueva entidad `Rol` junto a sus relaciones en la tabla intermedia `rol_permiso` dentro de una transacción.
+9. El **Servidor** persiste la nueva entidad `Role` junto a sus relaciones en la tabla intermedia `role_permissions` dentro de una transacción.
 10. El **Servidor** responde con código HTTP `201 Created`, cabecera `Location` y el payload JSON del rol generado.
 11. La **Aplicación Cliente** muestra un mensaje de confirmación de éxito y actualiza reactivamente la tabla de roles.
 
@@ -80,7 +80,7 @@ Permite al Administrador del Sistema definir, consultar, modificar y dar de baja
 
 * **8c. Intento de eliminar un rol asignado a usuarios activos:**
   * Si el rol cuenta con usuarios activos asociados en la base de datos:
-    1. El servidor intercepta la violación de integridad y responde con `409 Conflict` (`ROL_EN_USO`).
+    1. El servidor intercepta la violación de integridad y responde con `409 Conflict` (`ROLE_IN_USE`).
     2. El cliente muestra un mensaje informando de que debe reasignarse a los usuarios antes de poder dar de baja el rol.
 
 * **Token expirado o no autorizado (401 / 403):**
@@ -106,20 +106,33 @@ Permite al Administrador del Sistema definir, consultar, modificar y dar de baja
 ---
 
 ## 7. Modelo de Análisis (Patrón BCE)
-*(A desarrollar en la disciplina de Análisis mediante `diagramas/cu-sys-03-bce.puml` y `diagramas/cu-sys-03-sequence.puml`)*
 
-* **Frontera (`<<boundary>>`):** `GestionRolesBoundary` — Captura de comandos administrativos, renderizado de roles y permisos y gestión de diálogos modales.
-* **Control (`<<control>>`):** `GestionRolesControl` — Orquestación de validaciones de unicidad, reglas de protección de roles base y transacciones de asignación.
+Siguiendo la disciplina de Análisis del Proceso Unificado (PUD), se modelan los conceptos del dominio independientes de la tecnología mediante el patrón BCE (*Boundary - Control - Entity*):
+
+* **Frontera (`<<boundary>>`):** `RoleManagementBoundary` — Captura de comandos administrativos, renderizado de roles y permisos y gestión de diálogos modales.
+* **Control (`<<control>>`):** `RoleManagementControl` — Orquestación de validaciones de unicidad, reglas de protección de roles base y transacciones de asignación.
 * **Entidades (`<<entity>>`):**
-  * `Rol` — Modelo conceptual del rol (nombre, descripción, activo, protegido).
-  * `Permiso` — Privilegio atómico de acceso sobre recursos o funciones del sistema.
-  * `Usuario` — Asociación entre la cuenta y el perfil de acceso concedido.
+  * `Role` — Modelo conceptual del rol (`id`, `name`, `description`, `active`, `isProtected`).
+  * `Permission` — Privilegio atómico de acceso sobre recursos o funciones del sistema (`id`, `key`, `name`, `module`).
+  * `User` — Asociación entre la cuenta y el perfil de acceso concedido (`id`, `username`, `currentRole`, `status`).
+  * `AuditLog` — Registro inmutable de operaciones administrativas y cambios de privilegios.
+
+### Diagrama de Clases de Análisis (BCE)
+* Archivo fuente: [cu-sys-03-bce.puml](diagramas/cu-sys-03-bce.puml)
+
+![Diagrama de Clases de Análisis](img/cu-sys-03-bce.png)
+
+### Realización del Caso de Uso (Diagrama de Secuencia de Análisis)
+* Archivo fuente: [cu-sys-03-sequence.puml](diagramas/cu-sys-03-sequence.puml)
+
+![Diagrama de Secuencia de Análisis](img/cu-sys-03-sequence.png)
 
 ---
 
 ## 8. Modelo de Diseño (Arquitectura MVC y Contratos REST)
 *(A consolidar en la disciplina de Diseño mediante `diagramas/cu-sys-03-classes.puml` y contratos REST)*
 
-* **Endpoints API REST:** `/api/v1/roles`, `/api/v1/permisos`, `/api/v1/usuarios/{id}/rol`.
+* **Endpoints API REST:** `/api/v1/roles`, `/api/v1/permissions`, `/api/v1/users/{id}/role`.
 * **Seguridad:** Autorización basada en claims JWT sin estado (`D-020`) con `@PreAuthorize("hasRole('ADMIN')")`.
-* **Persistencia:** JPA/Hibernate sobre H2 embebida (`D-021`), tabla relacional `roles`, `permisos` y relación `@ManyToMany` en `rol_permiso`.
+* **Persistencia:** JPA/Hibernate sobre H2 embebida (`D-021`), tablas relacionales `roles`, `permissions` y relación `@ManyToMany` en `role_permissions`.
+* **Servicio e Interfaces:** `IRoleService`, `RoleServiceImpl`, `RoleController`, `RoleRepository`, `PermissionRepository`.

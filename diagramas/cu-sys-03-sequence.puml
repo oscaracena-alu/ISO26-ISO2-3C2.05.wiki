@@ -1,0 +1,67 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+
+title CU-SYS-03: Analysis Realization - Sequence Diagram (BCE)
+
+actor "SystemAdministrator" as Actor
+boundary "RoleManagementBoundary" as Boundary <<boundary>>
+control "RoleManagementControl" as Control <<control>>
+entity "Role" as RoleEntity <<entity>>
+entity "Permission" as PermEntity <<entity>>
+entity "AuditLog" as Audit <<entity>>
+
+Actor -> Boundary : submitCreateRole(name, description, permissionIds)
+activate Boundary
+
+Boundary -> Control : createRole(name, description, permissionIds)
+activate Control
+
+' 1. Input format validation
+opt Invalid input format (empty name or no permissions selected)
+    Control --> Boundary : validationError("Role name must be 3-50 chars and at least one permission selected")
+    Boundary --> Actor : showErrorMessage("Please check required fields and length constraints")
+end
+
+' 2. Check name uniqueness
+Control -> RoleEntity : findByName(name)
+activate RoleEntity
+RoleEntity --> Control : existingRole (or null)
+deactivate RoleEntity
+
+alt Role name already exists (Alt Flow: Duplicate Name)
+    Control -> Audit : logSecurityEvent("admin", CREATE_ROLE, "Duplicate role name: " + name, false)
+    activate Audit
+    deactivate Audit
+    Control --> Boundary : conflictError("Role name already exists")
+    Boundary --> Actor : showConflictError("A role with name " + name + " already exists")
+
+else Role name available: Validate permissions and persist (Main Success Flow)
+    Control -> PermEntity : findAllById(permissionIds)
+    activate PermEntity
+    PermEntity --> Control : permissionsList
+    deactivate PermEntity
+
+    Control -> RoleEntity : create(name, description, active=true, isProtected=false)
+    activate RoleEntity
+    RoleEntity --> Control : newRole
+    deactivate RoleEntity
+
+    Control -> RoleEntity : assignPermissions(permissionsList)
+    activate RoleEntity
+    RoleEntity --> Control : updatedRole
+    deactivate RoleEntity
+
+    Control -> Audit : logSecurityEvent("admin", CREATE_ROLE, "Role created: " + name, true)
+    activate Audit
+    deactivate Audit
+
+    Control --> Boundary : roleCreated(updatedRole)
+    deactivate Control
+
+    Boundary --> Actor : showSuccessMessage("Role created successfully")
+    deactivate Boundary
+end
+
+@enduml
