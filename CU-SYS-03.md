@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS roles (
 -- Catálogo granular de permisos del sistema
 CREATE TABLE IF NOT EXISTS permissions (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    key VARCHAR(50) NOT NULL UNIQUE,
+    permission_key VARCHAR(50) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL,
     module VARCHAR(50) NOT NULL
 );
@@ -176,7 +176,7 @@ CREATE TABLE IF NOT EXISTS role_permissions (
 
 ```sql
 -- Inserción de permisos iniciales del sistema
-INSERT INTO permissions (id, key, name, module) VALUES
+INSERT INTO permissions (id, permission_key, name, module) VALUES
   (1, 'ROLES_GESTION', 'Gestión de roles y permisos del sistema', 'SISTEMA'),
   (2, 'PARAM_CONFIG', 'Configuración de parámetros globales', 'SISTEMA'),
   (3, 'AUDIT_VIEW', 'Consulta de logs de auditoría', 'SISTEMA'),
