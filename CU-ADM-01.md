@@ -61,9 +61,9 @@ Permite al personal de admisión registrar en el sistema a un paciente nuevo, co
 ## 6. Prototipo de Interfaz (Mockup)
 * **Campos:** DNI, SIP, Nombre, Apellidos, Fecha de nacimiento, Género (selector), Teléfono, Email, Dirección. Botón "Registrar paciente".
 * **Comportamiento:** validación en línea mientras se escribe, indicador de carga durante el envío, confirmación de éxito con reinicio del formulario y mensajes de error visibles (datos inválidos, paciente ya registrado, sesión no autorizada).
-* **Archivo fuente:** `cu-adm-01-mockup.puml`
+* **Archivo fuente:** [cu-adm-01-mockup.puml](diagramas/cu-adm-01-mockup.puml)
 
-*(Imagen del mockup pendiente de insertar)*
+![Mockup de la Interfaz de Alta](img/cu-adm-01-mockup.png)
 
 ## 7. Modelo de Análisis (Patrón BCE)
 Se modelan los conceptos del dominio independientes de la tecnología mediante el patrón BCE (Boundary - Control - Entity):
@@ -77,14 +77,14 @@ Se modelan los conceptos del dominio independientes de la tecnología mediante e
   * `AuditLog`: registro de la operación de alta.
 
 ### Diagrama de Clases de Análisis (BCE)
-**Archivo fuente:** `cu-adm-01-bce.puml`
+* Archivo fuente: [cu-adm-01-bce.puml](diagramas/cu-adm-01-bce.puml)
 
-*(Imagen pendiente de insertar)*
+![Diagrama de Clases de Análisis](img/cu-adm-01-bce.png)
 
 ### Realización del Caso de Uso (Diagrama de Secuencia de Análisis)
-**Archivo fuente:** `cu-adm-01-sequence.puml`
+* Archivo fuente: [cu-adm-01-sequence.puml](diagramas/cu-adm-01-sequence.puml)
 
-*(Imagen pendiente de insertar)*
+![Diagrama de Secuencia de Análisis](img/cu-adm-01-sequence.png)
 
 ## 8. Modelo de Diseño (Arquitectura MVC y Contratos REST)
 En la disciplina de Diseño, los conceptos de análisis se traducen a componentes físicos y tecnológicos:
@@ -98,6 +98,6 @@ En la disciplina de Diseño, los conceptos de análisis se traducen a componente
   * **Capa de Persistencia:** repositorios (`PatientRepository`, `AuditLogRepository`) y entidades JPA `Patient` y `AuditLog` sobre H2, con índices únicos para `dni` y `sip`.
 
 ### Diagrama de Clases de Diseño
-**Archivo fuente:** `cu-adm-01-classes.puml`
+* Archivo fuente: [cu-adm-01-classes.puml](diagramas/cu-adm-01-classes.puml)
 
-*(Imagen pendiente de insertar)*
+![Diagrama de Clases de Diseño](img/cu-adm-01-classes.png)
