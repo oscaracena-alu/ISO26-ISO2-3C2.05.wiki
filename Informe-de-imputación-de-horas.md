@@ -20,10 +20,10 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | Métrica | Valor Estimado (Planificación) | Valor Real Acumulado | Desviación Global ($\Delta$) | Estado |
 | :--- | :---: | :---: | :---: | :---: |
 | **Fase de Inicio (It 0)** | 5,7 h (1.000 €) | 5,7 h | 0,0 h (0%) | ✅ Cerrada |
-| **Fase de Elaboración (It 01 - 09)** | 83,1 h | 9,70 h | — | ⏳ En curso (Rondas 1 y 2) |
+| **Fase de Elaboración (It 01 - 09)** | 83,1 h | 11,10 h | — | ⏳ En curso (Rondas 1 y 2) |
 | **Fase de Construcción (It 10 - 45)** | 371,3 h | 0,0 h | — | ⏳ Pendiente |
 | **Fase de Transición (It N)** | 11,4 h (2.000 €) | 0,0 h | — | ⏳ Pendiente |
-| **TOTAL PROYECTO** | **471,5 h** | **15,40 h** | — | **En progreso** |
+| **TOTAL PROYECTO** | **471,5 h** | **16,80 h** | — | **En progreso** |
 
 ---
 
@@ -44,10 +44,10 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 
 | Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`It 04` · [[CU-SYS-03]]** | Gestionar roles y permisos | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 8,6 h | **4,87 h** | En progreso | CU-SYS-03 | ⏳ En curso |
+| **`It 04` · [[CU-SYS-03]]** | Gestionar roles y permisos | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 8,6 h | **6,27 h** | -2,33 h | CU-SYS-03 | ⏳ En curso |
 | **`It 05` · [[CU-ADM-10]]** | Buscar y consultar pacientes | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 6,7 h | — | — | — | ⏳ Pendiente |
 | **`It 06` · [[CU-MED-01]]** | Solicitar/prescribir prueba | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 9,4 h | — | — | — | ⏳ Pendiente |
-| **Subtotal Ronda 2** | | | **24,7 h** | **4,87 h** | — | | |
+| **Subtotal Ronda 2** | | | **24,7 h** | **6,27 h** | — | | |
 
 ---
 
@@ -68,7 +68,7 @@ Seguimiento de la dedicación acumulada por integrante en horas de desarrollo ef
 
 | Integrante | Sub-equipo | Horas Acumuladas | Actividad Reciente |
 | :--- | :---: | :---: | :--- |
-| **Óscar Aceña Herrera** | Sub-equipo 1 | **9,20 h** | Requisitos, análisis, diseño, impl. y testing (servidor + web) [[CU-SYS-03]] |
+| **Óscar Aceña Herrera** | Sub-equipo 1 | **10,60 h** | Requisitos, análisis, diseño, impl. y testing (servidor + web + desktop) [[CU-SYS-03]] |
 | **Rodrigo Juanes Díaz-Carralero** | Sub-equipo 1 | **0,50 h** | Redacción de especificación de requisitos [[CU-COM-01]] |
 | **Gabriel Martín García-Aranda** | Sub-equipo 2 | — | Fase de inicio / Gestión |
 | **Miguel Ángel León Mata** | Sub-equipo 2 | — | Fase de inicio / Gestión |
