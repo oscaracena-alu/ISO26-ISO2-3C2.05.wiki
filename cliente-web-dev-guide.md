@@ -14,16 +14,20 @@ Esta guía establece los estándares de arquitectura, diseño visual y buenas pr
   ├── assets/
   │   └── fonts/             <-- Fuentes e iconografía local
   ├── css/
-  │   ├── login.css          <-- Estilos de la vista de login
-  │   └── dashboard.css      <-- Estilos del panel principal
+  │   ├── theme.css          <-- Tokens globales (:root), reset, cabecera y pie común (D-029)
+  │   ├── login.css          <-- Estilos específicos de la vista de login
+  │   ├── dashboard.css      <-- Estilos específicos del panel principal
+  │   └── roles.css          <-- Estilos específicos de gestión de roles y permisos
   ├── js/
   │   ├── models/            <-- Modelos frontend (ej. UserRole.js)
-  │   ├── views/             <-- Clases de Vista (LoginView.js, DashboardView.js)
-  │   ├── controllers/       <-- Clases de Controlador (LoginController.js, DashboardController.js)
+  │   ├── views/             <-- Clases de Vista (LoginView.js, DashboardView.js, RoleManagementView.js)
+  │   ├── controllers/       <-- Clases de Controlador (LoginController.js, RoleManagementController.js)
   │   ├── login.js           <-- Bootstrap de la vista de login
-  │   └── dashboard.js       <-- Bootstrap del dashboard
+  │   ├── dashboard.js       <-- Bootstrap del dashboard
+  │   └── roles.js           <-- Bootstrap de la vista de roles
   ├── index.html             <-- Vista de acceso / login
-  └── dashboard.html         <-- Vista principal / dashboard post-autenticación
+  ├── dashboard.html         <-- Vista principal / dashboard post-autenticación
+  └── roles.html             <-- Vista de gestión de roles y permisos (RBAC)
   ```
 
 ---
@@ -40,10 +44,17 @@ Esta guía establece los estándares de arquitectura, diseño visual y buenas pr
 
 ---
 
-## 3. Estilos CSS
+## 3. Estilos CSS y Sistema de Diseño Unificado (D-029)
 
+* **Principio DRY y Hoja de Tema Global (`theme.css`):**
+  * `css/theme.css` actúa como la **única fuente de verdad** para los tokens de diseño globales (`:root`), reseteo básico de caja, componentes compartidos (cabecera `.dashboard-header`, migas de pan `.breadcrumbs-nav`, pie `.dashboard-footer`, botones comunes `.btn-logout`, `.btn-primary`) y el contenedor `.dashboard-layout`.
+  * **Consistencia de Cabecera y Migas de Pan:** La cabecera `.dashboard-header` es estrictamente idéntica e inmutable en todas las páginas (la marca del hospital no se desplaza). La navegación de retorno en vistas secundarias se realiza mediante migas de pan (*breadcrumbs*) discretas ubicadas debajo de la cabecera, optimizadas para no consumir espacio vertical innecesario.
+  * **Prohibido duplicar `:root`:** Las hojas de estilo de vistas particulares (`dashboard.css`, `roles.css`, etc.) **no deben** redeclarar `:root` ni reinventar la cabecera/pie; deben heredar de `theme.css`.
+  * Todas las páginas HTML (`dashboard.html`, `roles.html`, etc.) deben incluir obligatoriamente `<link rel="stylesheet" href="css/theme.css">` antes de su CSS específico.
+* **Seguridad de Modales y Ocultación (`[hidden]`):**
+  * Para evitar colisiones de especificidad (por ejemplo, si `.modal-backdrop` define `display: flex;` y sobreescribe el atributo HTML5 `hidden`), se exige la regla global `[hidden] { display: none !important; }` en `theme.css` y `&[hidden] { display: none !important; }` en las clases de backdrop modal.
 * **Variables CSS (`:root`):**
-  * Definir paletas de color, familias tipográficas, radios de borde, sombras y transiciones como variables globales.
+  * Definir paletas de color, familias tipográficas, radios de borde, sombras y transiciones en `theme.css`.
   * Reutilizar las variables en todos los componentes para asegurar coherencia visual.
 * **Nested CSS moderno:**
   * Utilizar la sintaxis nativa de anidamiento (`& .clase-hija`, `&:hover`, `&:focus`, `&:active`, `&.estado`) para mantener los estilos encapsulados y legibles.
@@ -115,9 +126,11 @@ Esta guía establece los estándares de arquitectura, diseño visual y buenas pr
 Antes de dar por completado cualquier sub-issue de `cliente-web`, verificar:
 
 - [ ] ¿El HTML es semántico y está 100% libre de CSS inline?
+- [ ] ¿Se incluye `theme.css` como base común y se evita duplicar tokens (`:root`) o estilos de cabecera/pie (DRY D-029)?
+- [ ] ¿Los modales y diálogos tienen `hidden` por defecto y su CSS respeta `[hidden] { display: none !important; }`?
 - [ ] ¿El CSS usa exclusivamente variables, nested CSS y medidas relativas (`rem`/`em`)?
 - [ ] ¿La interfaz es responsive y accesible en pantallas móviles y de escritorio?
 - [ ] ¿Todos los iconos y fuentes cargan en local sin peticiones de red externas?
 - [ ] ¿El código JavaScript sigue el paradigma OOP con nombres en inglés coincidentes con los diagramas de diseño?
 - [ ] ¿Se gestionan adecuadamente los estados de carga y todos los códigos de error HTTP?
-- [ ] ¿Las pruebas unitarias automáticas de JavaScript pasan en verde con `mvn test`?
+- [ ] ¿Las pruebas unitarias automáticas de JavaScript pasan en verde con `mvn test` (incluyendo tests de integridad DOM/CSS)?
