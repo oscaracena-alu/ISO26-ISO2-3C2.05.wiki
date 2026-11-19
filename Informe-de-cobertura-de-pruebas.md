@@ -55,4 +55,19 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 
 ## 💻 Módulo Cliente Escritorio (`cliente-desktop`)
 
-*Sin iteraciones registradas por el momento.*
+### Iteración 04 · CU-SYS-03 (Gestionar roles y permisos)
+
+* **Herramienta:** JaCoCo
+* **Pruebas:** 100 ejecutadas / 100 superadas (0 fallos)
+
+| Paquete / Capa | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `config` | 100% | 78,6% | 100% | ✅ Superado |
+| `model` | 86,4% | 72,9% | 88,5% | ✅ Superado |
+| `net` | 82,8% | 61,3% | 83,9% | ✅ Superado |
+| `controller` | 80,8% | 67,0% | 82,2% | ✅ Superado |
+| `security` | 73,7% | 35,0% | 69,2% | ✅ Superado |
+| **Total Módulo Cliente Escritorio** | **82,3%** | **64,3%** | **83,2%** | **✅ Superado** |
+
+> 📷 **Captura del informe JaCoCo:**
+> ![Reporte JaCoCo Iteración 04](img/test-coverage/cu-sys-03-cliente-desktop.png)
