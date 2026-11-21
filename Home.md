@@ -13,6 +13,7 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 ### 📅 Gestión y Seguimiento
 * **[[Actas de reuniones]]**: El histórico oficial de todas las reuniones de trabajo. Incluye los temas tratados, los acuerdos clave y el plan de acción inmediato con tareas asignadas.
 * **[[Planificación]]**: El calendario general, las fases del proyecto, los hitos (*milestones*) importantes y la asignación de tiempos para el desarrollo.
+* **[[Parte Testing|Parte-Testing]]**: Hub central del Segundo Ejercicio Teórico y Prácticas de Testing (repositorios P1, P2 y P3, enlaces a wikis, memorias y matriz de parejas).
 
 ### 🎯 Definición del Proyecto
 * **[[Requisitos y casos de uso]]**: La base técnica del proyecto. Aquí se detallan los requisitos funcionales/no funcionales y las interacciones de los usuarios con el sistema.

@@ -1,0 +1,62 @@
+# 🧪 Parte Testing (Segundo Ejercicio Teórico y Prácticas)
+
+En esta sección central se coordina y enlaza todo el trabajo correspondiente al **Segundo Ejercicio de Teoría** y a la **Segunda Parte de las Prácticas** de la asignatura **Ingeniería del Software II** (Curso 2026/2027), conforme a las directrices de entrega especificadas en el documento oficial `T2_ESP_2026-27v1.1.pdf`.
+
+---
+
+## 📌 Enunciado y Normativa General
+
+* **Enunciado oficial:** `T2_ESP_2026-27v1.1.pdf` (disponible en la carpeta `documents/` de cada repositorio).
+* **Calificación y requisitos clave:**
+  * Debe existir una resolución y un repositorio independiente por cada problema propuesto.
+  * Los tres repositorios y sus respectivas wikis deben estar enlazados desde esta sección.
+  * La cobertura de código en las pruebas de laboratorio (Paso 3) debe alcanzar al menos el **80%** (medido con JaCoCo y Surefire).
+
+---
+
+## 👥 Matriz de Asignación de Trabajo por Parejas
+
+Siguiendo el flujo colaborativo estipulado (ningún desarrollador prueba su propio código), los roles se rotan entre las parejas del equipo según el siguiente esquema:
+
+| Problema | Paso 1: Implementación Programa (Maven, rama `develop`) | Paso 2: Diseño de Casos de Prueba (Memoria Teórica LaTeX/PDF) | Paso 3: Prácticas Laboratorio (JUnit, rama `hotfix`, JaCoCo $\ge 80\%$) |
+| :--- | :--- | :--- | :--- |
+| **Problema 1: Tarificación de Aparcamiento** | *[Pareja 1]* | *[Pareja 2]* | *[Pareja 3]* |
+| **Problema 2: Tipología de Becas Universitarias** | *[Pareja 2]* | *[Pareja 3]* | *[Pareja 1]* |
+| **Problema 3: Ciclo de Riego en Invernaderos** | *[Pareja 3]* | *[Pareja 1]* | *[Pareja 2]* |
+
+> **Nota:** La asignación nominal concreta de cada pareja se consolidará de mutuo acuerdo por los 7 integrantes del Grupo C2.05.
+
+---
+
+## 📂 Repositorios, Wikis y Documentos de Entrega
+
+A continuación se detallan los enlaces a cada uno de los tres proyectos:
+
+### 🚗 Problema 1: Cálculo del Coste de Estancia en Aparcamiento
+* **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P1](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P1)
+* **Wiki del proyecto:** [Wiki de Testing-P1](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P1/wiki)
+* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P1.pdf` ([Ver en repositorio](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P1/blob/main/documents/ISO2-2026-GrupoC2.05-Testing-P1.pdf))
+* **Estado:** Repositorio estructurado (Maven, Java 21, CI activo, esqueleto LaTeX configurado).
+
+---
+
+### 🎓 Problema 2: Tipología de Becas Universitarias
+* **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2)
+* **Wiki del proyecto:** [Wiki de Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/wiki)
+* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P2.pdf`
+* **Estado:** Pendiente de inicialización.
+
+---
+
+### 🌿 Problema 3: Recomendaciones de Riego en Invernaderos
+* **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P3](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3)
+* **Wiki del proyecto:** [Wiki de Testing-P3](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3/wiki)
+* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P3.pdf`
+* **Estado:** Pendiente de inicialización.
+
+---
+
+## 🛠️ Flujo de Entrega Final
+
+1. **Subida a Moodle:** El coordinador del grupo empaquetará las tres resoluciones en formato PDF (`ISO2-2026-GrupoC2.05-Testing-P1.pdf`, `P2.pdf`, `P3.pdf`) junto con los enlaces a los repositorios en un único archivo comprimido ZIP.
+2. **Sincronización en GitHub:** Cada repositorio contendrá su código fuente en `develop`, sus pruebas y fixes en `hotfix`, y la versión consolidada en `main`, reflejando los informes de testing en sus respectivas wikis.

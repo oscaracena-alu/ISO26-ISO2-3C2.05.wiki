@@ -12,6 +12,7 @@
 * [[Planificación]]
 * [[Informe de imputación de horas]]
 * [[Informe de cobertura de pruebas]]
+* [[Parte Testing|Parte-Testing]]
 * [[Actas de reuniones]]
   * [[Acta 01]]
   * [[Acta 02]]
