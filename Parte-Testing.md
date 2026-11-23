@@ -16,15 +16,16 @@ En esta sección central se coordina y enlaza todo el trabajo correspondiente al
 
 ## 👥 Matriz de Asignación de Trabajo por Parejas
 
-Siguiendo el flujo colaborativo estipulado (ningún desarrollador prueba su propio código), los roles se rotan entre las parejas del equipo según el siguiente esquema:
+Siguiendo el flujo colaborativo estipulado (ningún desarrollador prueba su propio código), los roles se rotan entre los tres sub-equipos del grupo (definidos en [[Planificación]] y [[Equipo y roles]]):
+* **Sub-equipo 1 (SE1):** Óscar Aceña Herrera y Rodrigo Juanes Díaz-Carralero.
+* **Sub-equipo 2 (SE2):** Gabriel Martín García-Aranda y Miguel Ángel León Mata.
+* **Sub-equipo 3 (SE3):** Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime.
 
 | Problema | Paso 1: Implementación Programa (Maven, rama `develop`) | Paso 2: Diseño de Casos de Prueba (Memoria Teórica LaTeX/PDF) | Paso 3: Prácticas Laboratorio (JUnit, rama `hotfix`, JaCoCo $\ge 80\%$) |
 | :--- | :--- | :--- | :--- |
-| **Problema 1: Tarificación de Aparcamiento** | *[Pareja 1]* | *[Pareja 2]* | *[Pareja 3]* |
-| **Problema 2: Tipología de Becas Universitarias** | *[Pareja 2]* | *[Pareja 3]* | *[Pareja 1]* |
-| **Problema 3: Ciclo de Riego en Invernaderos** | *[Pareja 3]* | *[Pareja 1]* | *[Pareja 2]* |
-
-> **Nota:** La asignación nominal concreta de cada pareja se consolidará de mutuo acuerdo por los 7 integrantes del Grupo C2.05.
+| **Problema 1: Tarificación de Aparcamiento** | **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes | **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León | **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto |
+| **Problema 2: Tipología de Becas Universitarias** | **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León | **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto | **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes |
+| **Problema 3: Ciclo de Riego en Invernaderos** | **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto | **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes | **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León |
 
 ---
 
@@ -43,16 +44,16 @@ A continuación se detallan los enlaces a cada uno de los tres proyectos:
 ### 🎓 Problema 2: Tipología de Becas Universitarias
 * **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2)
 * **Wiki del proyecto:** [Wiki de Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/wiki)
-* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P2.pdf`
-* **Estado:** Pendiente de inicialización.
+* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P2.pdf` ([Ver en repositorio](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/blob/main/documents/ISO2-2026-GrupoC2.05-Testing-P2.pdf))
+* **Estado:** Repositorio estructurado (Maven, Java 21, CI activo, esqueleto LaTeX configurado).
 
 ---
 
 ### 🌿 Problema 3: Recomendaciones de Riego en Invernaderos
 * **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P3](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3)
 * **Wiki del proyecto:** [Wiki de Testing-P3](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3/wiki)
-* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P3.pdf`
-* **Estado:** Pendiente de inicialización.
+* **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P3.pdf` ([Ver en repositorio](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3/blob/main/documents/ISO2-2026-GrupoC2.05-Testing-P3.pdf))
+* **Estado:** Repositorio estructurado (Maven, Java 21, CI activo, esqueleto LaTeX configurado).
 
 ---
 
