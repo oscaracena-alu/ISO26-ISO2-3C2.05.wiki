@@ -22,7 +22,7 @@
 
 ### 💬 Temas Tratados y Discusión
 * **Punto 1: Causa del retaso**
-  * Nos hemos dado cuenta de que nos esta resultando difícil seguir la planificación debido a que al separar los casos de uso en tres componentes (servidor, cliente web y cliente desktop) y cada pareja trabajar en un componente distinto había ocasiones en las que por disponibilidad uno de los miembros tardaba más de lo debido en realizar su parte del caso de uso por lo que la issue no quedaba cerrada en el tiempo que debía y el resto no podían avanzar.
+  * Nos hemos dado cuenta de que nos esta resultando difícil seguir la planificación debido a que al separar los casos de uso en tres componentes (servidor, cliente web y cliente desktop) y cada miembro de la pareja trabajar en un componente distinto había ocasiones en las que por disponibilidad uno de los miembros tardaba más de lo debido en realizar su parte del caso de uso por lo que la issue no quedaba cerrada en el tiempo que debía y el resto no podían avanzar.
 * **Punto 2: Solución propuesta**
   * La solución que se nos ha ocurrido para mitigar este problema es que cada miembro del equipo puede trabajar en los tres componentes de un caso de uso (servidor, cliente web y cliente desktop) para evitar bloqueos en el resto de miembros.
 
