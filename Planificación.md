@@ -184,3 +184,20 @@ El ciclo de entregas continuas e integraciones sobre la rama `develop` se estruc
 | **`v0.10.0-beta`** | R10 (Construcción) | **09/12/2026** | Listas de espera hospitalarias, salas de exploración y ciclo censal completo. |
 | **`v0.15.0-rc`** | R15 (Construcción) | **07/01/2027** | **Release Candidate:** telemetría, seguridad perimetral, auditorías y portal de satisfacción (Día 34). |
 | **`v1.0.0`** | ItN (Transición) | **12/01/2027** | **Producto Final de Producción:** sistema integrado, suite de pruebas validada y empaquetado Maven. |
+
+---
+
+## 🛠️ 7. Ajustes Operativos y Mitigación de Retrasos (Acuerdo `D-039`)
+
+Con el objetivo de corregir la desviación acumulada respecto al calendario previsto, en la reunión del **23/11/2026** ([[Acta 05]]) se aprobó la decisión **`D-039`** (*Cada miembro trabaja en los tres componentes de un caso de uso*), que introduce un ajuste en la dinámica de ejecución del equipo sin alterar el alcance ni la estructura de fases del proyecto.
+
+### 7.1. Causa del Retraso Detectada
+Hasta este punto, cada caso de uso se dividía horizontalmente en sus tres componentes (**servidor**, **cliente web** y **cliente desktop**), asignando cada componente a un integrante distinto dentro del sub-equipo. Debido a diferencias de disponibilidad entre los miembros, cuando una de las partes se demoraba, la *issue* asociada al caso de uso permanecía abierta más tiempo del planificado y bloqueaba el cierre de la iteración y el avance del resto del equipo.
+
+### 7.2. Decisión Adoptada (`D-039`)
+Se habilita que **cada miembro del equipo pueda desarrollar de forma íntegra los tres componentes de un mismo caso de uso** (servidor, cliente web y cliente desktop), asumiendo el ciclo completo hasta su cierre.
+
+### 7.3. Impacto en la Planificación
+* **Eliminación de dependencias internas en cada caso de uso:** Un caso de uso deja de quedar bloqueado a la espera de la disponibilidad simultánea de varios integrantes para completar sus distintas capas, agilizando el cierre de *issues* e iteraciones.
+* **Mayor flexibilidad operativa dentro de los sub-equipos (Sección 4):** Se mantiene la organización en rondas, el grafo de dependencias de dominio y la regla de desempate por prioridad (`D-014`), pero los sub-equipos ganan capacidad para repartir casos de uso completos en paralelo entre sus integrantes cuando existan tareas desbloqueadas.
+* **Continuidad del cronograma y las liberaciones (Secciones 3, 5 y 6):** El ajuste no modifica el catálogo de los 45 casos de uso, las horas estimadas ni el presupuesto del proyecto; su finalidad es recuperar la cadencia de desarrollo del **Escenario B** para cumplir con los hitos de entrega restantes (`v0.6.0-beta`, `v0.10.0-beta`, `v0.15.0-rc` y `v1.0.0`).
