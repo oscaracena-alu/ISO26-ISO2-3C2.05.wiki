@@ -1,0 +1,58 @@
+@startuml
+title CU-ADM-10 · Buscar y consultar pacientes\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Personal de Admisión / Médico / Admin" as ActorPrincipal << actor >>
+
+class PatientSearchBoundary << (B,#9ecbff) boundary >> {
+  captureSearchCriteria()
+  renderPatientList()
+  renderPatientDetail()
+  showEmptyState()
+  showError()
+}
+
+class PatientSearchControl << (C,#ffd59e) control >> {
+  searchPatients(criteria)
+  getPatientById(id)
+  getPatientByDni(dni)
+  getPatientBySip(sip)
+  sanitizeCriteria(criteria)
+  logAudit()
+}
+
+class Patient << (E,#b8e6b8) entity >> {
+  id
+  dni
+  sip
+  firstName
+  lastName
+  birthDate
+  gender
+  phone
+  email
+  address
+  active
+  createdAt
+  updatedAt
+}
+
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  username
+  eventType
+  success
+  details
+}
+
+class AdaptadorHIS << (B,#9ecbff) boundary >> {
+  queryCensus(criteria)
+}
+
+ActorPrincipal --> PatientSearchBoundary
+PatientSearchBoundary --> PatientSearchControl
+PatientSearchControl --> Patient
+PatientSearchControl --> AuditLog
+PatientSearchControl --> AdaptadorHIS
+@enduml

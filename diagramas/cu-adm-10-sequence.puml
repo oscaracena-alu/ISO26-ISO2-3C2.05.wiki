@@ -1,0 +1,43 @@
+@startuml
+title CU-ADM-10 · Buscar y consultar pacientes\nDiagrama de secuencia de análisis
+
+actor "Admisión / Médico / Admin" as Actor
+boundary PatientSearchBoundary
+control PatientSearchControl
+entity Patient
+boundary AdaptadorHIS
+entity AuditLog
+
+Actor -> PatientSearchBoundary : introduce filtros (dni, sip, name, birthDate, active)
+PatientSearchBoundary -> PatientSearchControl : searchPatients(criterios)
+PatientSearchControl -> PatientSearchControl : sanitizeAndValidate(criterios)
+
+alt criterios inválidos
+  PatientSearchControl --> PatientSearchBoundary : error de validación
+  PatientSearchBoundary --> Actor : muestra aviso en formulario
+else criterios válidos
+  PatientSearchControl -> Patient : findByCriteria(criterios)
+  Patient --> PatientSearchControl : lista de pacientes
+  PatientSearchControl -> AdaptadorHIS : syncQuery(criterios)
+  PatientSearchControl -> AuditLog : registrar(PATIENT_SEARCH)
+  alt sin resultados
+    PatientSearchControl --> PatientSearchBoundary : lista vacía []
+    PatientSearchBoundary --> Actor : muestra estado vacío informativo
+  else con resultados
+    PatientSearchControl --> PatientSearchBoundary : lista de resúmenes
+    PatientSearchBoundary --> Actor : muestra tabla de pacientes
+    Actor -> PatientSearchBoundary : selecciona paciente y pulsa "Ver Ficha"
+    PatientSearchBoundary -> PatientSearchControl : getPatientById(id)
+    PatientSearchControl -> Patient : findById(id)
+    Patient --> PatientSearchControl : paciente o vacío
+    alt paciente no encontrado
+      PatientSearchControl --> PatientSearchBoundary : error no encontrado
+      PatientSearchBoundary --> Actor : muestra aviso de paciente inexistente
+    else paciente encontrado
+      PatientSearchControl -> AuditLog : registrar(PATIENT_DETAIL_VIEW)
+      PatientSearchControl --> PatientSearchBoundary : ficha completa del paciente
+      PatientSearchBoundary --> Actor : muestra modal con detalle del paciente
+    end
+  end
+end
+@enduml

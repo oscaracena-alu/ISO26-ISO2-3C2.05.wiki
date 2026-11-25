@@ -1,0 +1,24 @@
+@startuml
+title CU-ADM-10 · Buscar y consultar pacientes
+left to right direction
+
+actor "Personal de Admisión" as Admission
+actor "Médico" as Doctor
+actor "Administrador del Sistema" as Admin
+
+rectangle "Sistema de Radiodiagnóstico" {
+  usecase "CU-ADM-10: Buscar y consultar pacientes" as CU_ADM_10
+  usecase "CU-COM-01: Autenticación e inicio de sesión" as CU_COM_01
+  usecase "CU-ADM-01: Dar de alta a un paciente" as CU_ADM_01
+}
+
+actor "Admisión / HIS\n(Externo)" as HIS << system >>
+
+Admission --> CU_ADM_10
+Doctor --> CU_ADM_10
+Admin --> CU_ADM_10
+
+CU_ADM_10 ..> CU_COM_01 : <<include>>
+CU_ADM_01 ..> CU_ADM_10 : <<extend>>\n(Acceso desde listado)
+CU_ADM_10 --> HIS
+@enduml

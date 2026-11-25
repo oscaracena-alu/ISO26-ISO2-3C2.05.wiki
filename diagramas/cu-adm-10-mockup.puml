@@ -1,0 +1,31 @@
+@startsalt
+' CU-ADM-10 - Boceto de búsqueda y consulta de ficha de pacientes
+{+
+  <b>Búsqueda y Consulta de Pacientes
+  ..
+  {
+    DNI | "12345678Z          " | SIP | "12345678           "
+    Nombre / Apellidos | "Pérez              " | F. Nacimiento | "1985-05-15         "
+    Estado | ^Todos / Activos / Inactivos^ | |
+  }
+  { [Buscar] | [Limpiar filtros] | [Nuevo paciente] }
+  ..
+  {#
+    <b>DNI</b> | <b>SIP</b> | <b>Nombre Completo</b> | <b>F. Nac.</b> | <b>Género</b> | <b>Teléfono</b> | <b>Estado</b> | <b>Acciones</b>
+    12345678Z | 12345678 | Juan Pérez García | 1985-05-15 | MALE | +34600112233 | Activo | [Ver Ficha]
+    87654321X | 87654321 | María García López | 1990-11-20 | FEMALE | +34611223344 | Activo | [Ver Ficha]
+  }
+  ..
+  {
+    <b>Detalle de Ficha de Paciente (Modal)
+    {
+      ID: 1 | DNI: 12345678Z | SIP: 12345678
+      Nombre: Juan Pérez García | F. Nacimiento: 1985-05-15 | Género: MALE
+      Teléfono: +34600112233 | Email: juan.perez@example.com
+      Dirección: Calle Mayor 12, 1º B, Ciudad Real
+      Estado: Activo | Alta: 2026-11-07 | Actualizado: 2026-11-10
+    }
+    [Cerrar]
+  }
+}
+@endsalt
