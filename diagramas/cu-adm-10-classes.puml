@@ -1,0 +1,197 @@
+@startuml
+title CU-ADM-10 · Buscar y consultar pacientes\nDiagrama de clases de diseño (MVC)
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "cliente-web (JS ES6 / MPA)" {
+  class "PatientSearchView (Web)" as WebView {
+    +renderPatientList(patients)
+    +renderEmptyState(message)
+    +renderPatientDetailModal(patient)
+    +closeDetailModal()
+    +setLoading(isLoading)
+    +showErrorMessage(message)
+  }
+
+  class "PatientSearchController (Web)" as WebController {
+    +init()
+    +handleSearch(filters)
+    +handleViewPatientDetail(patientId)
+    +handleClearFilters()
+    +checkAuthorization() : boolean
+  }
+}
+
+package "cliente-desktop (Java Swing / Humble View)" {
+  interface PatientSearchView {
+    +setPatients(patients)
+    +showPatientDetails(patient)
+    +setLoading(loading)
+    +showInfoMessage(message)
+    +showWarningMessage(message)
+    +showErrorMessage(message)
+  }
+
+  class SwingPatientSearchView
+  class PatientDetailDialog
+
+  class "PatientSearchController (Desktop)" as DesktopController {
+    +init()
+    +search(criteria)
+    +viewPatientDetails(patientId)
+    +clearFilters()
+  }
+
+  class PatientTableModel {
+    +setPatients(patients)
+    +getPatientAt(rowIndex) : PatientSummaryModel
+    +clear()
+  }
+
+  class PatientSummaryModel
+  class PatientDetailModel
+  class PatientSearchCriteria
+
+  interface PatientApiClient {
+    +searchPatients(criteria, token) : List<PatientSummaryModel>
+    +getPatientById(id, token) : PatientDetailModel
+    +getPatientByDni(dni, token) : PatientDetailModel
+    +getPatientBySip(sip, token) : PatientDetailModel
+  }
+
+  class HttpPatientApiClient
+}
+
+package "servidor (Spring Boot 3 / JPA)" {
+  class PatientSearchController << RestController >> {
+    +searchPatients(dni, sip, name, birthDate, active) : ResponseEntity<List<PatientSummaryResponseDTO>>
+    +getPatientById(id) : ResponseEntity<PatientDetailResponseDTO>
+    +getPatientByDni(dni) : ResponseEntity<PatientDetailResponseDTO>
+    +getPatientBySip(sip) : ResponseEntity<PatientDetailResponseDTO>
+  }
+
+  interface IPatientSearchService {
+    +searchPatients(dni, sip, name, birthDate, active) : List<PatientSummaryResponseDTO>
+    +getPatientById(id) : PatientDetailResponseDTO
+    +getPatientByDni(dni) : PatientDetailResponseDTO
+    +getPatientBySip(sip) : PatientDetailResponseDTO
+  }
+
+  class PatientSearchServiceImpl << Service >> {
+    +searchPatients(dni, sip, name, birthDate, active) : List<PatientSummaryResponseDTO>
+    +getPatientById(id) : PatientDetailResponseDTO
+    +getPatientByDni(dni) : PatientDetailResponseDTO
+    +getPatientBySip(sip) : PatientDetailResponseDTO
+  }
+
+  interface IHisAdapter {
+    +queryCensus(dni, sip, name) : void
+  }
+
+  class SimulatedHisAdapter << Component >> {
+    +queryCensus(dni, sip, name) : void
+  }
+
+  interface PatientRepository << Repository >> {
+    +findById(id : Long) : Optional<Patient>
+    +findByDni(dni : String) : Optional<Patient>
+    +findBySip(sip : String) : Optional<Patient>
+    +findByCriteria(dni, sip, name, birthDate, active) : List<Patient>
+  }
+
+  interface AuditLogRepository << Repository >> {
+    +save(log : AuditLog) : AuditLog
+  }
+
+  class User << Entity >> {
+    -id : Long
+    -username : String
+    -fullName : String
+    -role : String
+    -accountStatus : String
+  }
+
+  class Patient << Entity >> {
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -email : String
+    -address : String
+    -active : boolean
+    -createdAt : LocalDateTime
+    -updatedAt : LocalDateTime
+  }
+
+  class AuditLog << Entity >> {
+    -id : Long
+    -timestamp : LocalDateTime
+    -username : String
+    -eventType : String
+    -success : boolean
+    -details : String
+  }
+
+  class PatientSummaryResponseDTO << DTO >> {
+    -id : Long
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -active : boolean
+  }
+
+  class PatientDetailResponseDTO << DTO >> {
+    -id : Long
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+    -birthDate : LocalDate
+    -gender : String
+    -phone : String
+    -email : String
+    -address : String
+    -active : boolean
+    -createdAt : LocalDateTime
+    -updatedAt : LocalDateTime
+  }
+
+  class PatientNotFoundException
+  class InvalidSearchCriteriaException
+}
+
+WebController --> WebView
+WebController ..> PatientSearchController : GET /api/v1/patients*
+
+SwingPatientSearchView ..|> PatientSearchView
+SwingPatientSearchView --> PatientTableModel
+SwingPatientSearchView ..> PatientDetailDialog
+DesktopController --> PatientSearchView
+DesktopController --> PatientApiClient
+DesktopController ..> PatientSearchCriteria
+HttpPatientApiClient ..|> PatientApiClient
+HttpPatientApiClient ..> PatientSummaryModel
+HttpPatientApiClient ..> PatientDetailModel
+HttpPatientApiClient ..> PatientSearchController : GET /api/v1/patients*
+
+PatientSearchController ..> IPatientSearchService
+PatientSearchController ..> PatientSummaryResponseDTO
+PatientSearchController ..> PatientDetailResponseDTO
+PatientSearchServiceImpl ..|> IPatientSearchService
+PatientSearchServiceImpl ..> PatientRepository
+PatientSearchServiceImpl ..> AuditLogRepository
+PatientSearchServiceImpl ..> IHisAdapter
+PatientSearchServiceImpl ..> PatientNotFoundException
+PatientSearchServiceImpl ..> InvalidSearchCriteriaException
+SimulatedHisAdapter ..|> IHisAdapter
+Patient --|> User
+PatientRepository ..> Patient
+AuditLogRepository ..> AuditLog
+@enduml

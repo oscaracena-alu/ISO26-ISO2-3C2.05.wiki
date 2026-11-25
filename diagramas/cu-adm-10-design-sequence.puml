@@ -1,0 +1,56 @@
+@startuml
+title CU-ADM-10 · Buscar y consultar pacientes\nDiagrama de secuencia de diseño
+
+actor "Admisión / Médico / Admin" as User
+participant "ClientController\n(Web / Desktop)" as Client
+participant "JwtAuthInterceptor" as Security
+participant "PatientSearchController" as Controller
+participant "IPatientSearchService" as Service
+participant "IHisAdapter" as HIS
+participant "PatientRepository" as Repo
+participant "AuditLogRepository" as Audit
+
+User -> Client : introduce filtros y pulsa Buscar
+Client -> Security : GET /api/v1/patients?name=...&active=true\nAuthorization: Bearer <JWT>
+
+alt Token ausente o inválido
+  Security --> Client : 401 Unauthorized
+else Rol no autorizado (ej. PATIENT)
+  Security --> Client : 403 Forbidden
+else Token válido y rol en {ADMISSION, DOCTOR, ADMIN}
+  Security -> Controller : searchPatients(dni, sip, name, birthDate, active)
+  Controller -> Service : searchPatients(...)
+  Service -> Service : trimAndSanitize(dni, sip, name)\nvalidateCriteria(birthDate, name)
+
+  alt Parámetros inválidos
+    Service --> Controller : throws InvalidSearchCriteriaException
+    Controller --> Client : 400 Bad Request
+  else Parámetros válidos
+    Service -> HIS : queryCensus(dni, sip, name)
+    Service -> Repo : findByCriteria(dni, sip, name, birthDate, active)
+    Repo --> Service : List<Patient>
+    Service -> Audit : save(AuditLog("PATIENT_SEARCH"))
+    Service --> Controller : List<PatientSummaryResponseDTO>
+    Controller --> Client : 200 OK (JSON array)
+    Client --> User : renderiza tabla o estado vacío
+  end
+end
+
+User -> Client : selecciona fila y pulsa Ver Ficha
+Client -> Security : GET /api/v1/patients/{id}\nAuthorization: Bearer <JWT>
+Security -> Controller : getPatientById(id)
+Controller -> Service : getPatientById(id)
+Service -> Repo : findById(id)
+Repo --> Service : Optional<Patient>
+
+alt Paciente no encontrado
+  Service --> Controller : throws PatientNotFoundException
+  Controller --> Client : 404 Not Found (PATIENT_NOT_FOUND)
+  Client --> User : muestra aviso de paciente inexistente
+else Paciente encontrado
+  Service -> Audit : save(AuditLog("PATIENT_DETAIL_VIEW"))
+  Service --> Controller : PatientDetailResponseDTO
+  Controller --> Client : 200 OK (JSON ficha completa)
+  Client --> User : abre modal con ficha del paciente
+end
+@enduml

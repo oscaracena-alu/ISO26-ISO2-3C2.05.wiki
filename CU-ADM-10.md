@@ -118,3 +118,32 @@ Siguiendo la disciplina de Análisis del Proceso Unificado (PUD), se modelan los
 * **Archivo fuente:** [cu-adm-10-sequence.puml](diagramas/cu-adm-10-sequence.puml)
 
 ![Diagrama de Secuencia de Análisis](img/cu-adm-10-sequence.png)
+
+---
+
+## 8. Modelo de Diseño (Arquitectura MVC, Contratos REST y Persistencia)
+
+En la disciplina de Diseño se traducen los conceptos de análisis a componentes tecnológicos concretos por módulo:
+
+* **Módulo Servidor (`servidor/`):**
+  * **Controlador (`PatientSearchController`):** Expone `GET /api/v1/patients`, `GET /api/v1/patients/{id}`, `GET /api/v1/patients/by-dni/{dni}` y `GET /api/v1/patients/by-sip/{sip}`, restringidos a los roles `ADMISSION`, `DOCTOR` y `ADMIN` (`D-020`, `RNF-07`).
+  * **DTOs (`D-028`):**
+    * `PatientSummaryResponseDTO`: `id`, `dni`, `sip`, `firstName`, `lastName`, `birthDate`, `gender`, `phone`, `active`.
+    * `PatientDetailResponseDTO`: añade `email`, `address`, `createdAt` y `updatedAt` (`D-040`).
+  * **Servicios (`D-025`, `D-013`):** Interfaz `IPatientSearchService` implementada por `PatientSearchServiceImpl` (`@Transactional(readOnly = true)`), con saneamiento de comodines SQL, validación de criterios (`InvalidSearchCriteriaException` -> `400`, `PatientNotFoundException` -> `404`), adaptador simulado `IHisAdapter` (`SimulatedHisAdapter`) y registro en `AuditLogRepository` (`RNF-06`).
+  * **Persistencia H2/JPA (`D-021`, `D-026`, `D-040`):** Se reutiliza la entidad `Patient` (heredando de `User`, tabla `patients`) añadiendo `updatedAt` (`updated_at`) y definiendo índices JPA (`idx_patients_dni`, `idx_patients_sip`, `idx_patients_names`, `idx_patients_birth_date`, `idx_patients_active`).
+* **Módulo Cliente Web (`cliente-web/`):**
+  * Arquitectura MPA (`D-024`) con `patients.html`, `css/patients.css` heredando tokens de `css/theme.css` (`D-029`), `PatientSearchView.js` y `PatientSearchController.js` (Bearer JWT desde `sessionStorage`, *debounce* de 300 ms, protección XSS con `textContent`).
+* **Módulo Cliente Desktop (`cliente-desktop/`):**
+  * Patrón Humble View (`D-030`, `D-031`): interfaz `PatientSearchView`, implementación `SwingPatientSearchView`, modal `PatientDetailDialog`, controlador `PatientSearchController` con ejecutores asíncronos, `PatientTableModel`, modelos inmutables y cliente HTTP `PatientApiClient` / `HttpPatientApiClient` (`D-032`).
+
+### Diagrama de Clases de Diseño
+* **Archivo fuente:** [cu-adm-10-classes.puml](diagramas/cu-adm-10-classes.puml)
+
+![Diagrama de Clases de Diseño](img/cu-adm-10-classes.png)
+
+### Diagrama de Secuencia de Diseño
+* **Archivo fuente:** [cu-adm-10-design-sequence.puml](diagramas/cu-adm-10-design-sequence.puml)
+
+![Diagrama de Secuencia de Diseño](img/cu-adm-10-design-sequence.png)
+

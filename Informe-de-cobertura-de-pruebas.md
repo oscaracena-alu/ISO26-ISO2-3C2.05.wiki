@@ -33,6 +33,25 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 > 📷 **Captura del informe JaCoCo:**
 > ![Reporte JaCoCo Iteración 04](img/test-coverage/cu-sys-03-servidor.png)
 
+### Iteración 05 · CU-ADM-10 (Buscar y consultar pacientes)
+
+* **Herramienta:** JaCoCo (`servidor/target/site/jacoco/jacoco.csv`)
+* **Pruebas:** 150 ejecutadas / 150 superadas (0 fallos, 0 errores)
+
+| Clase / Componente | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `PatientSearchController` | 100,0% (9/9) | — | 100,0% (36/36) | ✅ Superado |
+| `PatientSearchServiceImpl` | 100,0% (79/79) | 100,0% (36/36) | 100,0% (323/323) | ✅ Superado |
+| `SimulatedHisAdapter` | 100,0% (2/2) | — | 100,0% (4/4) | ✅ Superado |
+| `Patient` | 100,0% (33/33) | — | 100,0% (103/103) | ✅ Superado |
+| `PatientSearchAuthInterceptor` | 93,8% (15/16) | 71,4% (10/14) | 97,4% (75/77) | ✅ Superado |
+| `PatientSummaryResponseDTO` | 90,9% (20/22) | — | 95,7% (66/69) | ✅ Superado |
+| `PatientDetailResponseDTO` | 93,3% (28/30) | — | 96,9% (94/97) | ✅ Superado |
+| Excepciones `CU-ADM-10` (4 clases) | 100,0% (8/8) | — | 100,0% (16/16) | ✅ Superado |
+
+> 📷 **Captura del informe JaCoCo:**
+> ![Reporte JaCoCo Iteración 05](img/test-coverage/cu-adm-10-servidor.png)
+
 ---
 
 ## 🌐 Módulo Cliente Web (`cliente-web`)
