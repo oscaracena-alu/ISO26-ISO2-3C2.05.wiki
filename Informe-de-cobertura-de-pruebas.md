@@ -36,7 +36,7 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 ### Iteración 05 · CU-ADM-10 (Buscar y consultar pacientes)
 
 * **Herramienta:** JaCoCo (`servidor/target/site/jacoco/jacoco.csv`)
-* **Pruebas:** 150 ejecutadas / 150 superadas (0 fallos, 0 errores)
+* **Pruebas:** 151 ejecutadas / 151 superadas (0 fallos, 0 errores)
 
 | Clase / Componente | % Líneas | % Ramas | % Instrucciones | Estado |
 | :--- | :---: | :---: | :---: | :---: |
