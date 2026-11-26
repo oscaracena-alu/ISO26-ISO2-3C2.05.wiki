@@ -70,7 +70,7 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 | `RoleManagementView.js` | 37,4% | 57.9% | 39,1% | ⚠️ Vista DOM |
 | **Total Módulo Cliente Web** | **81,3%** | **84,2%** | **78,3%** | **✅ Superado** |
 
-### CU-ADM-01 (Cobertura de los .js del módulo cliente web)
+### CU-ADM-01 (Dar de alta un paciente)
 
 * **Herramienta:** Node.js Native Coverage
 * **Pruebas:** 81 ejecutadas / 81 superadas (0 fallos)
