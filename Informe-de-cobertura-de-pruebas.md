@@ -70,6 +70,21 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 | `RoleManagementView.js` | 37,4% | 57.9% | 39,1% | ⚠️ Vista DOM |
 | **Total Módulo Cliente Web** | **81,3%** | **84,2%** | **78,3%** | **✅ Superado** |
 
+### CU-ADM-01 (Cobertura de los .js del módulo cliente web)
+
+* **Herramienta:** Node.js Native Coverage
+* **Pruebas:** 81 ejecutadas / 81 superadas (0 fallos)
+
+| Archivo / Componente | % Líneas | % Ramas | % Funciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `DashboardController.js` | 96,7% | 82,4% | 83,3% | ✅ Superado |
+| `LoginController.js` | 88,1% | 65,0% | 60,0% | ✅ Superado |
+| `ProcedureCatalogController.js` | 96,8% | 83,2% | 82,4% | ✅ Superado |
+| `RoleManagementController.js` | 92,4% | 69,9% | 64,5% | ✅ Superado |
+| `UserRole.js` | 100,0% | 92,0% | 100,0% | ✅ Superado |
+| `RoleManagementView.js` | 37,4% | 57,9% | 39,1% | ⚠️ Vista DOM |
+| **Total Módulo Cliente Web** | **75,1%** | **76,4%** | **66,7%** | **✅ Superado** |
+
 ---
 
 ## 💻 Módulo Cliente Escritorio (`cliente-desktop`)
