@@ -25,7 +25,7 @@ Siguiendo el flujo colaborativo estipulado (ningún desarrollador prueba su prop
 | :--- | :--- | :--- | :--- |
 | **Problema 1: Tarificación de Aparcamiento** | ✅ **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes | 🟡 **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León | ⏳ **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto |
 | **Problema 2: Tipología de Becas Universitarias** | ✅ **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León | 🟡 **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto | ⏳ **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes |
-| **Problema 3: Ciclo de Riego en Invernaderos** | ✅ **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto | 🟡 **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes | ⏳ **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León |
+| **Problema 3: Ciclo de Riego en Invernaderos** | ✅ **Sub-equipo 3**<br>Pedro Molero, Rubén León y Javier Prieto | ✅ **Sub-equipo 1**<br>Óscar Aceña y Rodrigo Juanes | ⏳ **Sub-equipo 2**<br>Gabriel Martín y Miguel Ángel León |
 
 > **Leyenda de estado:** ✅ Completado | 🟡 En progreso | ⏳ Pendiente
 
