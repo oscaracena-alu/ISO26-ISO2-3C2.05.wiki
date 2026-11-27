@@ -70,6 +70,23 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 | `RoleManagementView.js` | 37,4% | 57.9% | 39,1% | ⚠️ Vista DOM |
 | **Total Módulo Cliente Web** | **81,3%** | **84,2%** | **78,3%** | **✅ Superado** |
 
+### Iteración 05 · CU-ADM-10 (Buscar y consultar pacientes)
+
+* **Herramienta:** Node.js Native Coverage (`cliente-web/target/coverage-summary.txt`)
+* **Pruebas:** 127 ejecutadas / 127 superadas (0 fallos)
+
+| Archivo / Componente | % Líneas | % Ramas | % Funciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `PatientSearchController.js` | 97,21% | 89,13% | 100,00% | ✅ Superado |
+| `PatientSearchView.js` | 84,92% | 57,89% | 80,77% | ✅ Superado |
+| `PatientView.js` | 98,24% | 78,85% | 80,00% | ✅ Superado |
+| `RoleManagementView.js` | 96,76% | 81,48% | 87,23% | ✅ Superado |
+| `UserRole.js` | 100,00% | 92,00% | 100,00% | ✅ Superado |
+| **Total Módulo Cliente Web** | **96,89%** | **86,48%** | **87,36%** | **✅ Superado** |
+
+> 📷 **Captura del informe de cobertura:**
+> ![Reporte Cobertura Cliente Web Iteración 05](img/test-coverage/cu-adm-10-cliente-web.png)
+
 ### CU-ADM-01 (Dar de alta un paciente)
 
 * **Herramienta:** Node.js Native Coverage
