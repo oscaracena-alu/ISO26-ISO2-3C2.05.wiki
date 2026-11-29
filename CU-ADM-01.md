@@ -105,7 +105,7 @@ En la disciplina de Diseño, los conceptos de análisis se traducen a componente
 ### Esquema Relacional de Persistencia (JPA / H2)
 Conforme a la decisión de arquitectura D-021, la persistencia se gestiona mediante Spring Data JPA sobre base de datos relacional H2. El modelo relacional consta de las siguientes tablas y restricciones:
 
-
+```sql
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -122,3 +122,4 @@ CREATE TABLE IF NOT EXISTS patients (
     phone VARCHAR(30),
     CONSTRAINT fk_patient_user FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE
 );
+```
