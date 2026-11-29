@@ -106,6 +106,8 @@ En la disciplina de Diseño, los conceptos de análisis se traducen a componente
 Conforme a la decisión de arquitectura D-021, la persistencia se gestiona mediante Spring Data JPA sobre base de datos relacional H2. El modelo relacional consta de las siguientes tablas y restricciones:
 
 ```sql
+
+-- Tabla base de usuarios del sistema
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -116,6 +118,7 @@ CREATE TABLE IF NOT EXISTS users (
     failed_attempts INT NOT NULL DEFAULT 0
 );
 
+-- Especialización de paciente con estrategia de herencia JOINED (@PrimaryKeyJoinColumn)
 CREATE TABLE IF NOT EXISTS patients (
     id BIGINT PRIMARY KEY,
     dni_or_sip VARCHAR(50) NOT NULL UNIQUE,
