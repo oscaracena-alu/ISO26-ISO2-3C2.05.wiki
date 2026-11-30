@@ -3,6 +3,7 @@
 ## 1. Identificación y Alcance
 
 * **Identificador:** CU-SYS-02
+* **Issue de GitHub:** [#31](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/31)
 * **Nombre:** Gestionar catálogo de tipos de prueba diagnóstica.
 * **Requisito Funcional asociado:** RF-SYS-02 (Gestión del catálogo de tipos de prueba).
 * **Fase PUD / Iteración:** Elaboración / It1 (Línea Base de la Arquitectura).

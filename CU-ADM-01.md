@@ -2,6 +2,7 @@
 
 ## 1. Identificación y Alcance
 * **Identificador:** CU-ADM-01
+* **Issue de GitHub:** [#27](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/27)
 * **Nombre:** Alta de un paciente en el sistema
 * **Requisito Funcional asociado:** RF-ADM-01 (Dar de alta a un paciente)
 * **Fase PUD / Iteración:** Elaboración / It2 (Línea Base de la Arquitectura)

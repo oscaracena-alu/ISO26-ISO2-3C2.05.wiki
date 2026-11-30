@@ -2,6 +2,7 @@
 
 ## 1. Identificación y Alcance
 * **Identificador:** CU-ADM-10
+* **Issue de GitHub:** [#50](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/50)
 * **Nombre:** Buscar y consultar pacientes
 * **Requisito Funcional asociado:** RF-ADM-10 (Buscar y consultar fichas de pacientes)
 * **Fase PUD / Iteración:** Elaboración / It05 - Ronda 2 (Línea Base de la Arquitectura)

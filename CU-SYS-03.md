@@ -2,6 +2,7 @@
 
 ## 1. Identificación y Alcance
 * **Identificador:** CU-SYS-03
+* **Issue de GitHub:** [#21](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/21)
 * **Nombre:** Gestionar roles y permisos del sistema (Role-Based Access Control - RBAC)
 * **Requisito Funcional asociado:** RF-SYS-03 (Gestionar roles y permisos)
 * **Fase PUD / Iteración:** Elaboración / It04 - Ronda 2 (Línea Base de la Arquitectura)
