@@ -122,3 +122,27 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 
 > 📷 **Captura del informe JaCoCo:**
 > ![Reporte JaCoCo Iteración 04](img/test-coverage/cu-sys-03-cliente-desktop.png)
+
+### Iteración 05 · CU-ADM-10 (Buscar y consultar pacientes)
+
+* **Herramienta:** JaCoCo (`cliente-desktop/target/site/jacoco/jacoco.csv`, excluyendo `**/ui/**` y `DesktopApplication`)
+* **Pruebas:** 289 ejecutadas / 289 superadas (0 fallos)
+
+| Paquete / Capa | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `config` | 95,6% | 63,5% | 90,0% | ✅ Superado |
+| `model` | 92,2% | 82,8% | 93,7% | ✅ Superado |
+| `net` | 86,8% | 70,2% | 88,1% | ✅ Superado |
+| `controller` | 90,2% | 82,7% | 91,5% | ✅ Superado |
+| `security` | 81,6% | 53,8% | 85,3% | ✅ Superado |
+| **Total Módulo Cliente Escritorio** | **89,3%** | **76,9%** | **90,5%** | **✅ Superado** |
+
+| Clase `CU-ADM-10` | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `PatientSearchController` | 93,5% (116/124) | 82,8% (48/58) | 96,6% (424/439) | ✅ Superado |
+| `PatientTableModel` | 97,2% (35/36) | 89,7% (26/29) | 98,9% (180/182) | ✅ Superado |
+| `HttpPatientApiClient` | 87,3% (137/157) | 73,9% (65/88) | 88,7% (605/682) | ✅ Superado |
+| `PatientSummaryModel` / `PatientDetailModel` / `PatientSearchCriteria` | 100,0% (4/4) | — | 100,0% (99/99) | ✅ Superado |
+
+> 📷 **Captura del informe JaCoCo:**
+> ![Reporte JaCoCo Iteración 05](img/test-coverage/cu-adm-10-cliente-desktop.png)
