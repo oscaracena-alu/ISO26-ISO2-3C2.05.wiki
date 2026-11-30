@@ -1,0 +1,209 @@
+@startuml
+title CU-MED-01 · Solicitar/prescribir prueba diagnóstica\nDiagrama de clases de diseño
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "cliente-web" {
+  class "PrescriptionView" as WebPrescriptionView << View >> {
+    +render()
+    +getFormData() : PrescriptionFormData
+    +setLoading(state : boolean)
+    +showValidationErrors(errors : string[])
+    +showSuccess(response : PrescriptionResponse)
+    +showError(message : string)
+  }
+  class "PrescriptionController" as WebPrescriptionController << Controller >> {
+    -view : PrescriptionView
+    -apiBaseUrl : string
+    +init() : boolean
+    +checkAuthorization() : boolean
+    +validatePrescription(formData : PrescriptionFormData) : ValidationResult
+    +submitPrescription(formData : PrescriptionFormData)
+  }
+  class "PrescriptionFormData" as WebPrescriptionFormData << DTO >> {
+    +patientId : number
+    +testTypeId : number
+    +priority : string
+    +clinicalData : string
+    +medicalJustification : string
+    +observations : string
+  }
+  class "PrescriptionResponse" as WebPrescriptionResponse << DTO >> {
+    +id : number
+    +patientId : number
+    +doctorId : number
+    +testTypeId : number
+    +priority : string
+    +status : string
+    +createdAt : string
+  }
+  class "ValidationResult" as WebValidationResult << DTO >> {
+    +valid : boolean
+    +errors : string[]
+  }
+}
+
+package "cliente-desktop" {
+  interface "PrescriptionView" as DesktopPrescriptionView << View >> {
+    +setLoading(state : boolean)
+    +showValidationError(message : string)
+    +showSuccess(response : PrescriptionResponseDTO)
+    +showError(message : string)
+  }
+  class "SwingPrescriptionView" as SwingPrescriptionView << View >> {
+    +render()
+    +getFormInput() : PrescriptionFormInput
+  }
+  class "PrescriptionController" as DesktopPrescriptionController << Controller >> {
+    -view : PrescriptionView
+    -apiClient : PrescriptionApiClient
+    -asyncExecutor : Executor
+    -uiExecutor : Executor
+    +submitPrescription(input : PrescriptionFormInput)
+    +validatePrescription(input : PrescriptionFormInput) : ValidationResult
+  }
+  interface "PrescriptionApiClient" as DesktopPrescriptionApiClient << Controller >> {
+    +createPrescription(request : PrescriptionCreateRequestDTO, token : String) : PrescriptionResponseDTO
+  }
+  class "HttpPrescriptionApiClient" as HttpPrescriptionApiClient << Controller >> {
+    -httpClient : HttpClient
+    -objectMapper : ObjectMapper
+    +createPrescription(request : PrescriptionCreateRequestDTO, token : String) : PrescriptionResponseDTO
+  }
+  class "PrescriptionApiException" as PrescriptionApiException << Exception >> {
+    +kind : Kind
+    +statusCode : int
+  }
+  class "PrescriptionFormInput" as DesktopPrescriptionFormInput << DTO >> {
+    +patientId : String
+    +testTypeId : String
+    +priority : String
+    +clinicalData : String
+    +medicalJustification : String
+    +observations : String
+  }
+  class "ValidationResult" as DesktopValidationResult << DTO >> {
+    +valid : boolean
+    +errors : String[]
+  }
+}
+
+package "servidor" {
+  class "PrescriptionController" as ServerPrescriptionController << RestController >> {
+    +createPrescription(request : PrescriptionCreateRequestDTO, auth : Authentication) : ResponseEntity~PrescriptionResponseDTO~
+  }
+  note bottom of ServerPrescriptionController
+    POST /api/v1/prescriptions
+    Cabecera Authorization: Bearer <token> (rol DOCTOR)
+    Respuestas: 201, 400, 401, 403, 404, 500
+  end note
+
+  interface "IPrescriptionService" as IPrescriptionService << Service >> {
+    +createPrescription(request : PrescriptionCreateRequestDTO, doctorUsername : String) : PrescriptionResponseDTO
+  }
+  class "PrescriptionServiceImpl" as PrescriptionServiceImpl << Service >> {
+    -prescriptionRepository : PrescriptionRepository
+    -patientRepository : PatientRepository
+    -userRepository : UserRepository
+    -procedureRepository : ProcedureRepository
+    -hceIntegrationPort : IHceIntegrationPort
+    +createPrescription(request : PrescriptionCreateRequestDTO, doctorUsername : String) : PrescriptionResponseDTO
+    -validateRequest(request : PrescriptionCreateRequestDTO)
+  }
+  interface "IHceIntegrationPort" as IHceIntegrationPort << Service >> {
+    +notifyPrescriptionCreated(response : PrescriptionResponseDTO)
+  }
+  class "SimulatedHceIntegrationAdapter" as SimulatedHceIntegrationAdapter << Service >> {
+    +notifyPrescriptionCreated(response : PrescriptionResponseDTO)
+  }
+  interface "PrescriptionRepository" as PrescriptionRepository << Repository >> {
+    +save(entity : Prescription) : Prescription
+  }
+  interface "PatientRepository" as PatientRepository << Repository >> {
+    +findByIdAndActiveTrue(id : Long) : Optional~Patient~
+  }
+  interface "UserRepository" as UserRepository << Repository >> {
+    +findByUsername(username : String) : Optional~User~
+  }
+  interface "ProcedureRepository" as ProcedureRepository << Repository >> {
+    +findByIdAndActiveTrue(id : Long) : Optional~Procedure~
+  }
+  class "Prescription" as PrescriptionEntity << Entity >> {
+    -id : Long
+    -patientId : Long
+    -doctorId : Long
+    -testTypeId : Long
+    -priority : PrescriptionPriority
+    -status : PrescriptionStatus
+    -clinicalData : String
+    -medicalJustification : String
+    -observations : String
+    -createdAt : LocalDateTime
+  }
+  enum "PrescriptionPriority" as PrescriptionPriority << Enumeration >> {
+    URGENT
+    PREFERENT
+    NORMAL
+  }
+  enum "PrescriptionStatus" as PrescriptionStatus << Enumeration >> {
+    PENDING_APPOINTMENT
+    SCHEDULED
+    COMPLETED
+    CANCELLED
+  }
+  class "PrescriptionCreateRequestDTO" as PrescriptionCreateRequestDTO << DTO >> {
+    -patientId : Long
+    -testTypeId : Long
+    -priority : PrescriptionPriority
+    -clinicalData : String
+    -medicalJustification : String
+    -observations : String
+  }
+  class "PrescriptionResponseDTO" as PrescriptionResponseDTO << DTO >> {
+    -id : Long
+    -patientId : Long
+    -doctorId : Long
+    -testTypeId : Long
+    -priority : PrescriptionPriority
+    -status : PrescriptionStatus
+    -clinicalData : String
+    -medicalJustification : String
+    -observations : String
+    -createdAt : LocalDateTime
+  }
+  class "GlobalExceptionHandler" as GlobalExceptionHandler << Controller >> {
+    +handleValidation(ex : MethodArgumentNotValidException) : ResponseEntity~Map~
+    +handleNotFound(ex : ResourceNotFoundException) : ResponseEntity~Map~
+  }
+}
+
+WebPrescriptionController --> WebPrescriptionView
+WebPrescriptionController ..> WebPrescriptionFormData
+WebPrescriptionController ..> WebPrescriptionResponse
+WebPrescriptionController ..> WebValidationResult
+WebPrescriptionController ..> ServerPrescriptionController : fetch POST
+
+DesktopPrescriptionView <|.. SwingPrescriptionView
+DesktopPrescriptionController --> DesktopPrescriptionView
+DesktopPrescriptionController --> DesktopPrescriptionApiClient
+HttpPrescriptionApiClient ..|> DesktopPrescriptionApiClient
+DesktopPrescriptionController ..> DesktopPrescriptionFormInput
+DesktopPrescriptionController ..> DesktopValidationResult
+DesktopPrescriptionApiClient ..> ServerPrescriptionController : POST /api/v1/prescriptions
+DesktopPrescriptionApiClient ..> PrescriptionApiException
+
+ServerPrescriptionController ..> IPrescriptionService
+ServerPrescriptionController ..> PrescriptionCreateRequestDTO
+ServerPrescriptionController ..> PrescriptionResponseDTO
+PrescriptionServiceImpl ..|> IPrescriptionService
+PrescriptionServiceImpl ..> PrescriptionRepository
+PrescriptionServiceImpl ..> PatientRepository
+PrescriptionServiceImpl ..> UserRepository
+PrescriptionServiceImpl ..> ProcedureRepository
+PrescriptionServiceImpl ..> IHceIntegrationPort
+PrescriptionServiceImpl ..> PrescriptionCreateRequestDTO
+PrescriptionServiceImpl ..> PrescriptionResponseDTO
+SimulatedHceIntegrationAdapter ..|> IHceIntegrationPort
+PrescriptionEntity --> PrescriptionPriority
+PrescriptionEntity --> PrescriptionStatus
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+title CU-MED-01 · Solicitar/prescribir prueba diagnóstica\nDiagrama de secuencia de análisis
+
+actor "Médico prescriptor" as Actor
+boundary PrescriptionForm
+control PrescriptionManager
+entity Patient
+entity TestType
+entity Prescription
+boundary HceHisAdapter
+
+Actor -> PrescriptionForm : accede a la vista de prescripciones
+PrescriptionForm -> Actor : muestra pacientes activos y modalidades activas
+Actor -> PrescriptionForm : selecciona paciente, prueba y prioridad, y aporta datos clínicos
+PrescriptionForm -> PrescriptionManager : createPrescription(data, doctorUsername)
+
+PrescriptionManager -> PrescriptionManager : authorizeDoctor(doctorUsername)
+alt sesión inválida o rol no DOCTOR
+  PrescriptionManager --> PrescriptionForm : authorizationRejected
+  PrescriptionForm --> Actor : muestra aviso de acceso restringido o redirige al inicio de sesión
+else doctor autorizado
+  PrescriptionManager -> PrescriptionManager : validatePrescriptionData(data)
+  alt datos clínicos o prioridad inválidos
+    PrescriptionManager --> PrescriptionForm : validationErrors
+    PrescriptionForm --> Actor : resalta los campos con error
+  else datos válidos
+    PrescriptionManager -> Patient : findActiveById(patientId)
+    PrescriptionManager -> TestType : findActiveById(testTypeId)
+    alt paciente o prueba no disponible
+      PrescriptionManager --> PrescriptionForm : referenceNotFound
+      PrescriptionForm --> Actor : muestra aviso de paciente o prueba inexistente
+    else referencias válidas
+      PrescriptionManager -> Prescription : create(data, doctorUsername)
+      Prescription --> PrescriptionManager : prescriptionCreated
+      PrescriptionManager -> HceHisAdapter : notifyPrescriptionCreated(prescription)
+      HceHisAdapter --> PrescriptionManager : notificationSent
+      PrescriptionManager --> PrescriptionForm : prescriptionConfirmed(prescription)
+      PrescriptionForm --> Actor : muestra confirmación con identificador y estado PENDING_APPOINTMENT
+    end
+  end
+end
+@enduml

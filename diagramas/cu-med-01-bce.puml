@@ -1,0 +1,60 @@
+@startuml
+title CU-MED-01 · Solicitar/prescribir prueba diagnóstica\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Médico prescriptor" as Actor << actor >>
+
+class PrescriptionForm << (B,#9ecbff) boundary >> {
+  showAvailableOptions(patients, testTypes)
+  capturePrescriptionData(data)
+  showValidationErrors(errors)
+  showConfirmation(prescription)
+}
+
+class PrescriptionManager << (C,#ffd59e) control >> {
+  authorizeDoctor(doctorUsername)
+  validatePrescriptionData(data)
+  checkPatient(patientId)
+  checkTestType(testTypeId)
+  createPrescription(data, doctorUsername)
+}
+
+class Prescription << (E,#b8e6b8) entity >> {
+  id
+  patientId
+  doctorId
+  testTypeId
+  priority
+  status
+  clinicalData
+  medicalJustification
+  observations
+  createdAt
+}
+
+class Patient << (E,#b8e6b8) entity >> {
+  id
+  firstName
+  lastName
+  active
+}
+
+class TestType << (E,#b8e6b8) entity >> {
+  id
+  name
+  type
+  active
+}
+
+class HceHisAdapter << (B,#9ecbff) boundary >> {
+  notifyPrescriptionCreated(prescription)
+}
+
+Actor --> PrescriptionForm
+PrescriptionForm --> PrescriptionManager
+PrescriptionManager --> Patient
+PrescriptionManager --> TestType
+PrescriptionManager --> Prescription
+PrescriptionManager --> HceHisAdapter
+@enduml

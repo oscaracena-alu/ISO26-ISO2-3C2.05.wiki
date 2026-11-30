@@ -1,0 +1,24 @@
+@startsalt
+' CU-MED-01 - Boceto del formulario de solicitud/prescripción de prueba diagnóstica
+{+
+  <b>Solicitar prueba diagnóstica
+  ..
+  {
+    Paciente | ^Seleccione un paciente activo^
+    Tipo de prueba | ^Seleccione una modalidad activa^
+    Prioridad | ^NORMAL^
+  }
+  ..
+  {
+    Datos clínicos | "                                      "
+    Justificación médica | "                                      "
+    Observaciones (opcional) | "                                      "
+  }
+  ..
+  Reglas: datos clínicos y justificación de 10 a 2000 caracteres; observaciones hasta 1000.
+  ..
+  { [Solicitar prueba] | [Cancelar] }
+  ..
+  Resultado: confirmación con identificador y estado PENDING_APPOINTMENT; aviso a HCE/HIS.
+}
+@endsalt

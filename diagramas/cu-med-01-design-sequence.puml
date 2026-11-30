@@ -1,0 +1,77 @@
+@startuml
+title CU-MED-01 · Solicitar/prescribir prueba diagnóstica\nDiagrama de secuencia de diseño
+
+actor "Médico prescriptor" as Actor
+boundary "PrescriptionView (web/desktop)" as ClientView
+control "PrescriptionController (web/desktop)" as ClientController
+control "HttpPrescriptionApiClient (desktop)" as ApiClient
+control "PrescriptionController (REST)" as RestController
+control "PrescriptionServiceImpl" as Service
+entity "Patient/User/ProcedureRepository" as Repos
+entity "PrescriptionRepository" as PrescriptionRepo
+entity "Prescription" as PrescriptionEntity
+boundary "IHceIntegrationPort" as HcePort
+database "H2 · prescriptions" as H2
+
+alt acceso desde cliente web
+  Actor -> ClientView : introduce datos (PrescriptionView.js)
+  ClientView -> ClientController : submitPrescription(formData)
+else acceso desde cliente desktop
+  Actor -> ClientView : introduce datos (SwingPrescriptionView)
+  ClientView -> ClientController : submitPrescription(input)
+  ClientController -> ApiClient : createPrescription(request, token)
+end
+
+ClientController -> ClientController : validatePrescription(data)
+alt validación local fallida
+  ClientController --> ClientView : validationErrors
+  ClientView --> Actor : resalta campos y muestra aviso
+else datos válidos
+  alt cliente web
+    ClientController -> RestController : POST /api/v1/prescriptions (Bearer token, request)
+  else cliente desktop
+    ApiClient -> RestController : POST /api/v1/prescriptions (Bearer token, request)
+  end
+
+  RestController -> RestController : authorizeDoctor(auth)
+  alt token ausente o expirado (401)
+    RestController --> ClientController : 401 Unauthorized
+    ClientController --> ClientView : clearSession()
+    ClientView --> Actor : redirige a index.html
+  else rol no DOCTOR (403)
+    RestController --> ClientController : 403 Forbidden
+    ClientController --> ClientView : showError(...)
+    ClientView --> Actor : acceso restringido
+  else doctor autorizado
+    RestController -> Service : createPrescription(request, doctorUsername)
+    Service -> Service : validateRequest(request)
+    alt datos inválidos (400)
+      Service --> RestController : IllegalArgumentException
+      RestController --> ClientController : 400 Bad Request
+      ClientController --> ClientView : showValidationErrors(...)
+      ClientView --> Actor : resalta campos con error
+    else datos válidos
+      Service -> Repos : findActivePatient(patientId)
+      Service -> Repos : findDoctorByUsername(doctorUsername)
+      Service -> Repos : findActiveProcedure(testTypeId)
+      alt paciente, facultativo o modalidad no disponible (404)
+        Service --> RestController : ResourceNotFoundException
+        RestController --> ClientController : 404 Not Found
+        ClientController --> ClientView : showError(...)
+        ClientView --> Actor : paciente o prueba inexistente
+      else referencias válidas
+        Service -> PrescriptionEntity : create(request, doctorUsername)
+        Service -> PrescriptionRepo : save(prescription)
+        PrescriptionRepo -> H2 : INSERT INTO prescriptions
+        H2 --> PrescriptionRepo : generated id
+        Service -> HcePort : notifyPrescriptionCreated(response)
+        HcePort --> Service : notificationSent
+        Service --> RestController : PrescriptionResponseDTO
+        RestController --> ClientController : 201 Created + PrescriptionResponseDTO
+        ClientController --> ClientView : showSuccess(response)
+        ClientView --> Actor : muestra id y estado PENDING_APPOINTMENT
+      end
+    end
+  end
+end
+@enduml

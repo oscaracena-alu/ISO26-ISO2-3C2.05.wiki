@@ -1,0 +1,30 @@
+@startuml
+title CU-MED-01 · Solicitar/prescribir prueba diagnóstica\nDiagrama de casos de uso
+left to right direction
+skinparam backgroundColor white
+skinparam packageStyle rectangle
+skinparam monochrome false
+skinparam shadowing false
+
+actor "Médico prescriptor" as Medico
+actor "Paciente" as Paciente
+actor "HCE" as HCE << Sistema >>
+actor "HIS" as HIS << Sistema >>
+
+rectangle "SESCAM · Sistema Integral de Gestión de Radiodiagnóstico" {
+  usecase "CU-COM-01\nIniciar sesión" as CUCOM01
+  usecase "CU-MED-01\nSolicitar/prescribir prueba diagnóstica" as CUMED01
+}
+
+Medico --> CUMED01 : prescribe una prueba
+CUMED01 ..> CUCOM01 : <<include>>
+CUMED01 --> Paciente : paciente activo del censo (patientId)
+CUMED01 --> HCE : notificación de orden médica (RES-12)
+CUMED01 --> HIS : notificación de orden médica (RES-12)
+
+note right of CUMED01
+  Rol autorizado: DOCTOR (D-020)
+  Prioridades: URGENT / PREFERENT / NORMAL
+  Estado inicial: PENDING_APPOINTMENT
+end note
+@enduml
