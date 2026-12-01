@@ -30,9 +30,9 @@
   - Se debate la necesidad de reflejar claramente la nueva distribución de tiempos en la wiki del repositorio, acordando incorporar una tabla específica que detalle cada iteración, los casos de uso cubiertos, sus respectivas fechas de inicio y cierre, y el número de versión asignado.
 
 ### 🤝 Acuerdos y Decisiones
-- [DEC-07] **Realización de una *Release* intermedia:** Se acuerda preparar una entrega funcional provisional conforme a las directrices de la profesora de prácticas.
-- [DEC-08] **Replanificación y conservación de histórico:** Se aprueba realizar una replanificación completa del proyecto debido a la desviación de tiempos, conservando el registro de la planificación anterior y documentando el cambio en `DECISIONS.md`.
-- [DEC-09] **Actualización de la tabla de planificación en la Wiki:** Se decide incorporar una tabla estructurada en el apartado de planificación de la wiki detallando iteraciones, casos de uso, fechas y versiones.
+- [DEC-41] **Realización de una *Release* intermedia:** Se acuerda preparar una entrega funcional provisional conforme a las directrices de la profesora de prácticas.
+- [DEC-42] **Replanificación y conservación de histórico:** Se aprueba realizar una replanificación completa del proyecto debido a la desviación de tiempos, conservando el registro de la planificación anterior y documentando el cambio en `DECISIONS.md`.
+- [DEC-43] **Actualización de la tabla de planificación en la Wiki:** Se decide incorporar una tabla estructurada en el apartado de planificación de la wiki detallando iteraciones, casos de uso, fechas y versiones.
 
 ### 🚀 Tareas y Plan de Acción
 
