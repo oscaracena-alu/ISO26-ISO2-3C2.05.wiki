@@ -195,7 +195,6 @@ Siguiendo el patrón BCE (*Boundary - Control - Entity*):
 * `GET /api/v1/prescriptions?status=PENDING_APPOINTMENT` (**propuesta a acordar con CU-MED-01**).
 * `GET /api/v1/rooms?active=true&modality={modality}` (**propuesta a acordar con CU-MED-04**).
 
-> Mientras esos endpoints no existan, el formulario puede aceptar los identificadores numéricos y el servidor los valida con `404`. No se deben inventar datos en el cliente.
 
 ### 8.2 Cliente web
 
