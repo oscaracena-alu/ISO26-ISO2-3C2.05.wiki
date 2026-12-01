@@ -1,0 +1,94 @@
+@startuml
+title CU-ADM-04 · Asignar cita para prueba solicitada\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Personal de Admisión" as ActorPrincipal << actor >>
+class "Sistema HIS / Admisión" as ActorHIS << actor >>
+
+class AppointmentAssignmentForm << (B,#9ecbff) boundary >> {
+  captureAppointmentData()
+  showPendingPrescriptions()
+  showAvailableRooms()
+  showComputedEnd()
+  showValidationErrors()
+  showConfirmation()
+}
+
+class HisAppointmentAdapter << (B,#9ecbff) boundary >> {
+  notifyAppointmentScheduled()
+}
+
+class AppointmentManager << (C,#ffd59e) control >> {
+  assignAppointment()
+  validateRequest()
+  checkPrescriptionPending()
+  checkRoomAvailability()
+  calculateScheduledEnd()
+  checkOverlap()
+  persistAppointment()
+  notifyHis()
+  logAudit()
+}
+
+class Appointment << (E,#b8e6b8) entity >> {
+  id
+  scheduledStart
+  scheduledEnd
+  status
+  notes
+  createdAt
+  assignedBy
+}
+
+class Prescription << (E,#b8e6b8) entity >> {
+  id
+  status
+  priority
+}
+
+class DiagnosticRoom << (E,#b8e6b8) entity >> {
+  id
+  code
+  name
+  modality
+  status
+  active
+}
+
+class Procedure << (E,#b8e6b8) entity >> {
+  id
+  name
+  estimatedDuration
+  active
+}
+
+class Patient << (E,#b8e6b8) entity >> {
+  id
+  dni
+  sip
+}
+
+class AuditLog << (E,#b8e6b8) entity >> {
+  timestamp
+  username
+  action
+}
+
+ActorPrincipal --> AppointmentAssignmentForm
+AppointmentAssignmentForm --> AppointmentManager
+AppointmentManager --> Appointment
+AppointmentManager --> Prescription
+AppointmentManager --> DiagnosticRoom
+AppointmentManager --> Procedure
+AppointmentManager --> Patient
+AppointmentManager --> AuditLog
+AppointmentManager --> HisAppointmentAdapter
+HisAppointmentAdapter --> ActorHIS
+
+Appointment --> Prescription : 1..1
+Appointment --> Patient : 1..1
+Appointment --> DiagnosticRoom : 1..1
+Prescription --> Procedure : 1..1
+Prescription --> Patient : 1..1
+@enduml

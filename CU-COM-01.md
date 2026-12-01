@@ -2,6 +2,7 @@
 
 ## 1. Identificación y Alcance
 * **Identificador:** CU-COM-01
+* **Issue de GitHub:** [#13](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/13)
 * **Nombre:** Autenticación e inicio de sesión en el sistema
 * **Requisito Funcional asociado:** RF-COM-01 (Autenticación de usuarios)
 * **Fase PUD / Iteración:** Elaboración / It1 (Línea Base de la Arquitectura)
