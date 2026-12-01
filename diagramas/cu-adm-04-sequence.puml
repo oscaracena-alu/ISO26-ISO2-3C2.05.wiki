@@ -1,0 +1,49 @@
+@startuml
+title CU-ADM-04 · Asignar cita para prueba solicitada\nDiagrama de secuencia de análisis
+
+actor "Personal de Admisión" as Actor
+boundary AppointmentAssignmentForm
+control AppointmentManager
+entity Prescription
+entity DiagnosticRoom
+entity Procedure
+entity Appointment
+entity AuditLog
+boundary HisAppointmentAdapter
+actor "Sistema HIS / Admisión" as HIS
+
+Actor -> AppointmentAssignmentForm : selecciona prescripción, fecha/hora, sala y notas
+AppointmentAssignmentForm -> AppointmentAssignmentForm : validateData()
+alt datos locales inválidos
+  AppointmentAssignmentForm --> Actor : muestra los errores y no envía la petición
+else datos válidos
+  AppointmentAssignmentForm -> AppointmentManager : assignAppointment(request)
+  AppointmentManager -> Prescription : findById(prescriptionId)
+  alt prescripción inexistente o inactiva
+    AppointmentManager --> AppointmentAssignmentForm : 404 Not Found
+  else prescripción ya citada
+    AppointmentManager --> AppointmentAssignmentForm : 409 Conflict
+  else prescripción PENDING_APPOINTMENT
+    AppointmentManager -> DiagnosticRoom : findActiveRoom(roomId)
+    alt sala inexistente o no operativa
+      AppointmentManager --> AppointmentAssignmentForm : 404 Not Found
+    else sala disponible
+      AppointmentManager -> Procedure : getEstimatedDuration()
+      Procedure --> AppointmentManager : duración
+      AppointmentManager -> AppointmentManager : calculateScheduledEnd()
+      AppointmentManager -> Appointment : findOverlapping(roomId, start, end)
+      alt existe solapamiento
+        AppointmentManager --> AppointmentAssignmentForm : 409 Conflict
+      else hueco libre
+        AppointmentManager -> Appointment : save(status = SCHEDULED)
+        AppointmentManager -> Prescription : updateStatus(SCHEDULED)
+        AppointmentManager -> AuditLog : register(assignment)
+        AppointmentManager -> HisAppointmentAdapter : notifyAppointmentScheduled(appointment)
+        HisAppointmentAdapter -> HIS : notificación simulada (RES-12)
+        AppointmentManager --> AppointmentAssignmentForm : 201 Created
+        AppointmentAssignmentForm --> Actor : confirma la cita y muestra el fin previsto
+      end
+    end
+  end
+end
+@enduml

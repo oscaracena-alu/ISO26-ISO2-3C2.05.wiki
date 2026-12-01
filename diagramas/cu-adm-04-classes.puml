@@ -1,0 +1,305 @@
+@startuml
+left to right direction
+skinparam classFontSize 11
+skinparam defaultFontSize 11
+skinparam nodesep 15
+skinparam ranksep 30
+skinparam padding 2
+title CU-ADM-04 · Asignar cita para prueba solicitada\nDiagrama de clases de diseño
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "cliente-web" {
+  class "AppointmentAssignController" as WebAppointmentAssignController {
+    -apiBaseUrl : String
+    +loadPendingPrescriptions()
+    +loadAvailableRooms(modality)
+    +assign(form)
+    -validate(form)
+  }
+}
+
+package "cliente-desktop" {
+  interface "AppointmentAssignView" as DesktopAppointmentAssignView {
+    +showPendingPrescriptions(list)
+    +showAvailableRooms(list)
+    +showComputedEnd(dateTime)
+    +showErrors(errors)
+    +showSuccess(appointment)
+    +setSaving(saving)
+  }
+
+  class SwingAppointmentAssignView {
+    +showPendingPrescriptions(list)
+    +showAvailableRooms(list)
+    +showComputedEnd(dateTime)
+    +showErrors(errors)
+    +showSuccess(appointment)
+    +setSaving(saving)
+  }
+
+  class "AppointmentAssignController" as DesktopAppointmentAssignController {
+    -view : DesktopAppointmentAssignView
+    -apiClient : AppointmentApiClient
+    +loadPendingPrescriptions()
+    +loadAvailableRooms(modality)
+    +assign(form)
+    -validate(form)
+    -calculateEnd(start, duration)
+  }
+
+  class TokenStore {
+    +getToken() : String
+    +saveToken(token)
+    +clear()
+  }
+
+  interface AppointmentApiClient {
+    +getPendingPrescriptions() : List<PendingPrescriptionResponse>
+    +getRooms() : List<RoomResponse>
+    +createAppointment(request : AppointmentCreateRequest) : AppointmentResponse
+  }
+
+  class HttpAppointmentApiClient {
+    -tokenStore : TokenStore
+    +getPendingPrescriptions() : List<PendingPrescriptionResponse>
+    +getRooms() : List<RoomResponse>
+    +createAppointment(request : AppointmentCreateRequest) : AppointmentResponse
+  }
+
+  class AppointmentApiException {
+    -statusCode : int
+    -serverMessage : String
+  }
+
+  class AppointmentCreateRequest << DTO >> {
+    -prescriptionId : Long
+    -roomId : Long
+    -scheduledStart : LocalDateTime
+    -notes : String
+  }
+
+  class AppointmentResponse << DTO >> {
+    -id : Long
+    -prescriptionId : Long
+    -patientId : Long
+    -roomId : Long
+    -scheduledStart : LocalDateTime
+    -scheduledEnd : LocalDateTime
+    -status : String
+    -notes : String
+    -createdAt : Instant
+    -assignedBy : String
+  }
+
+  class PendingPrescriptionResponse << DTO >> {
+    -id : Long
+    -patientId : Long
+    -patientName : String
+    -procedureId : Long
+    -procedureName : String
+    -estimatedDuration : Integer
+    -priority : String
+  }
+
+  class RoomResponse << DTO >> {
+    -id : Long
+    -code : String
+    -name : String
+    -modality : String
+    -status : String
+  }
+}
+
+package "servidor" {
+  class AppointmentAuthInterceptor << Component >> {
+    +preHandle(request, response, handler) : boolean
+  }
+
+  class AppointmentWebConfig << Configuration >> {
+    +addInterceptors(registry)
+  }
+
+  class JwtTokenProvider << Component >> {
+    +validateToken(token) : boolean
+    +getRoleFromToken(token) : String
+    +getUsernameFromToken(token) : String
+  }
+
+  class AppointmentController << RestController >> {
+    +createAppointment(request : AppointmentCreateRequestDTO, httpRequest : HttpServletRequest) : AppointmentResponseDTO
+    +listPendingPrescriptions() : List<PendingPrescriptionResponseDTO>
+    +listRooms(modality : String) : List<RoomResponseDTO>
+  }
+
+  interface IAppointmentService {
+    +assignAppointment(request : AppointmentCreateRequestDTO, staffUsername : String) : AppointmentResponseDTO
+  }
+
+  class AppointmentService << Service >> {
+    -appointmentRepository : AppointmentRepository
+    -prescriptionRepository : PrescriptionRepository
+    -roomRepository : DiagnosticRoomRepository
+    -procedureRepository : ProcedureRepository
+    -patientRepository : PatientRepository
+    -auditLogRepository : AuditLogRepository
+    -hisPort : IHisAppointmentPort
+    +assignAppointment(request : AppointmentCreateRequestDTO, staffUsername : String) : AppointmentResponseDTO
+    -validateRequest(request)
+    -checkPrescriptionPending(prescription)
+    -checkRoomAvailable(room, procedure)
+    -calculateScheduledEnd(request, procedure)
+    -checkOverlap(roomId, start, end)
+    -logAudit(appointment, staffUsername)
+  }
+
+  interface IHisAppointmentPort {
+    +notifyAppointmentScheduled(appointment : AppointmentResponseDTO)
+  }
+
+  class SimulatedHisAppointmentAdapter {
+    +notifyAppointmentScheduled(appointment : AppointmentResponseDTO)
+  }
+
+  interface AppointmentRepository << Repository >> {
+    +save(appointment : Appointment) : Appointment
+    +existsOverlapping(roomId : Long, start : LocalDateTime, end : LocalDateTime) : boolean
+    +findByPrescriptionId(prescriptionId : Long) : Optional<Appointment>
+  }
+
+  interface PrescriptionRepository << Repository >> {
+    +findByIdForUpdate(id : Long) : Optional<Prescription>
+    +findByStatus(status : PrescriptionStatus) : List<Prescription>
+  }
+
+  interface DiagnosticRoomRepository << Repository >> {
+    +findByIdForUpdate(id : Long) : Optional<DiagnosticRoom>
+    +findByActiveTrueAndStatus(status : RoomStatus) : List<DiagnosticRoom>
+  }
+
+  interface ProcedureRepository << Repository >> {
+    +findById(id : Long) : Optional<Procedure>
+  }
+
+  interface PatientRepository << Repository >> {
+    +findById(id : Long) : Optional<Patient>
+  }
+
+  interface AuditLogRepository << Repository >> {
+    +save(log : AuditLog) : AuditLog
+  }
+
+  class AppointmentCreateRequestDTO << DTO >> {
+    -prescriptionId : Long
+    -roomId : Long
+    -scheduledStart : LocalDateTime
+    -notes : String
+  }
+
+  class AppointmentResponseDTO << DTO >> {
+    -id : Long
+    -prescriptionId : Long
+    -patientId : Long
+    -roomId : Long
+    -scheduledStart : LocalDateTime
+    -scheduledEnd : LocalDateTime
+    -status : String
+    -notes : String
+    -createdAt : Instant
+    -assignedBy : String
+  }
+
+  class PendingPrescriptionResponseDTO << DTO >> {
+    -id : Long
+    -patientId : Long
+    -patientName : String
+    -procedureId : Long
+    -procedureName : String
+    -estimatedDuration : Integer
+    -priority : String
+  }
+
+  class RoomResponseDTO << DTO >> {
+    -id : Long
+    -code : String
+    -name : String
+    -modality : String
+    -status : String
+  }
+
+  class Appointment << Entity >> {
+    -id : Long
+    -prescription : Prescription
+    -patient : Patient
+    -room : DiagnosticRoom
+    -scheduledStart : LocalDateTime
+    -scheduledEnd : LocalDateTime
+    -status : AppointmentStatus
+    -notes : String
+    -createdAt : Instant
+    -assignedBy : String
+  }
+
+  class Prescription << Entity >> {
+    -id : Long
+    -patient : Patient
+    -doctor : User
+    -procedure : Procedure
+    -priority : String
+    -status : PrescriptionStatus
+    -clinicalData : String
+    -medicalJustification : String
+    -observations : String
+    -createdAt : Instant
+  }
+
+  class DiagnosticRoom << Entity >> {
+    -id : Long
+    -code : String
+    -name : String
+    -modality : String
+    -status : RoomStatus
+    -active : boolean
+  }
+
+  enum AppointmentStatus {
+    SCHEDULED
+    COMPLETED
+    CANCELLED
+  }
+
+  enum PrescriptionStatus {
+    PENDING_APPOINTMENT
+    SCHEDULED
+    CANCELLED
+  }
+
+  enum RoomStatus {
+    ACTIVE
+    BLOCKED
+    MAINTENANCE
+  }
+}
+
+DesktopAppointmentAssignController --> DesktopAppointmentAssignView
+DesktopAppointmentAssignController --> AppointmentApiClient
+SwingAppointmentAssignView ..|> DesktopAppointmentAssignView
+HttpAppointmentApiClient ..|> AppointmentApiClient
+HttpAppointmentApiClient --> TokenStore
+
+AppointmentWebConfig --> AppointmentAuthInterceptor
+AppointmentAuthInterceptor --> JwtTokenProvider
+AppointmentController --> IAppointmentService
+AppointmentService ..|> IAppointmentService
+AppointmentService --> AppointmentRepository
+AppointmentService --> PrescriptionRepository
+AppointmentService --> DiagnosticRoomRepository
+AppointmentService --> ProcedureRepository
+AppointmentService --> PatientRepository
+AppointmentService --> AuditLogRepository
+AppointmentService --> IHisAppointmentPort
+SimulatedHisAppointmentAdapter ..|> IHisAppointmentPort
+AppointmentService --> Appointment
+AppointmentService --> Prescription
+AppointmentService --> DiagnosticRoom
+@enduml
