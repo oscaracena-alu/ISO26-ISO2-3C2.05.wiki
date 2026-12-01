@@ -15,6 +15,7 @@ A continuación se muestra el listado cronológico de las reuniones realizadas. 
 * 📄 [[Acta 03]] — *[26/10/2026]* : [Inclusión de características de calidad al proyecto].
 * 📄 [[Acta 04]] — *[06/11/2026]* : [Validación de acuerdos de planificación, arquitectura y metodología].
 * 📄 [[Acta 05]] — *[23/11/2026]* : [Solución al retraso del proyecto].
+* 📄 [[Acta 06]] — *[30/11/2026]* : [Replanificación del proyecto].
 
 ---
 
