@@ -55,7 +55,7 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 
 | Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`It 07` · [[CU-ADM-04]]** | Asignar cita diagnóstica | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 5,9 h | — | — | — | ⏳ Pendiente |
+| **`It 07` · [[CU-ADM-04]]** | Asignar cita diagnóstica | Miguel Ángel L. (D-039) | 5,9 h | — | — | — | ⏳ Pendiente |
 | **`It 08` · [[CU-MED-05]]** | Registrar realización en sala | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 8,6 h | — | — | — | ⏳ Pendiente |
 | **`It 09` · [[CU-MED-07]]** | Consultar imágenes DICOM | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 9,1 h | — | — | — | ⏳ Pendiente |
 | **Subtotal Ronda 3** | | | **23,6 h** | **0,0 h** | — | | |
