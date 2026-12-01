@@ -19,6 +19,7 @@
   * [[Acta 03]]
   * [[Acta 04]]
   * [[Acta 05]]
+  * [[Acta 06]]
 * [[Autoevaluación y Experiencia]]
 * [[Guía de Implementación de CDU]]
 * [[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]
