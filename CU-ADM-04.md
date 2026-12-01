@@ -109,7 +109,7 @@ El caso de uso resuelve además el problema de concurrencia sobre la agenda de s
 * **Zona derecha:** formulario con prescripción y paciente en solo lectura, prueba y duración en solo lectura, fecha, hora de inicio, sala (filtrada por modalidad), notas y fin previsto calculado.
 * **Acciones:** botones "Asignar cita" y "Cancelar".
 * **Comportamiento:** validación en línea, cálculo del fin previsto al cambiar la hora o la sala, bloqueo del botón durante el envío, confirmación con ID y hora de fin, y mensajes claros para `400`, `401`, `403`, `404`, `409` y `500`.
-* **Archivo fuente:** [cu-adm-04-mockup.puml](docs/cu-adm-04-mockup.puml)
+* **Archivo fuente:** [cu-adm-04-mockup.puml](diagramas/cu-adm-04-mockup.puml)
 * **Imagen:** `img/cu-adm-04-mockup.png`
 
 ![Mockup de la interfaz de asignación de cita](img/cu-adm-04-mockup.png)
@@ -138,8 +138,8 @@ Siguiendo el patrón BCE (*Boundary - Control - Entity*):
 
 ### Diagramas
 
-* Clases de análisis (BCE): [cu-adm-04-bce.puml](docs/cu-adm-04-bce.puml) · `img/cu-adm-04-bce.png`
-* Secuencia de análisis: [cu-adm-04-sequence.puml](docs/cu-adm-04-sequence.puml) · `img/cu-adm-04-sequence.png`
+* Clases de análisis (BCE): [cu-adm-04-bce.puml](diagramas/cu-adm-04-bce.puml) · `img/cu-adm-04-bce.png`
+* Secuencia de análisis: [cu-adm-04-sequence.puml](diagramas/cu-adm-04-sequence.puml) · `img/cu-adm-04-sequence.png`
 
 ![Diagrama de clases de análisis (BCE)](img/cu-adm-04-bce.png)
 
@@ -285,7 +285,7 @@ El repositorio compara el resultado con `0`. La restricción `UNIQUE (prescripti
 
 ### 8.6 Diagrama de clases de diseño
 
-* Archivo fuente: [cu-adm-04-classes.puml](docs/cu-adm-04-classes.puml)
+* Archivo fuente: [cu-adm-04-classes.puml](diagramas/cu-adm-04-classes.puml)
 * Imagen: `img/cu-adm-04-classes.png`
 
 ![Diagrama de clases de diseño](img/cu-adm-04-classes.png)
