@@ -139,10 +139,9 @@ Siguiendo el patrón BCE (*Boundary - Control - Entity*):
 ### Diagramas
 
 * Clases de análisis (BCE): [cu-adm-04-bce.puml](diagramas/cu-adm-04-bce.puml) · `img/cu-adm-04-bce.png`
-* Secuencia de análisis: [cu-adm-04-sequence.puml](diagramas/cu-adm-04-sequence.puml) · `img/cu-adm-04-sequence.png`
-
 ![Diagrama de clases de análisis (BCE)](img/cu-adm-04-bce.png)
 
+* Secuencia de análisis: [cu-adm-04-sequence.puml](diagramas/cu-adm-04-sequence.puml) · `img/cu-adm-04-sequence.png`
 ![Diagrama de secuencia de análisis](img/cu-adm-04-sequence.png)
 
 ---
