@@ -1,16 +1,10 @@
 @startuml
-left to right direction
-skinparam classFontSize 11
-skinparam defaultFontSize 11
-skinparam nodesep 15
-skinparam ranksep 30
-skinparam padding 2
 title CU-ADM-04 · Asignar cita para prueba solicitada\nDiagrama de clases de diseño
 skinparam classAttributeIconSize 0
 hide empty members
 
 package "cliente-web" {
-  class "AppointmentAssignController" as WebAppointmentAssignController {
+  class "AppointmentAssignController" as WebAppointmentAssignController << Controller >> {
     -apiBaseUrl : String
     +loadPendingPrescriptions()
     +loadAvailableRooms(modality)
@@ -20,7 +14,7 @@ package "cliente-web" {
 }
 
 package "cliente-desktop" {
-  interface "AppointmentAssignView" as DesktopAppointmentAssignView {
+  interface "AppointmentAssignView" as DesktopAppointmentAssignView << View >> {
     +showPendingPrescriptions(list)
     +showAvailableRooms(list)
     +showComputedEnd(dateTime)
@@ -29,7 +23,7 @@ package "cliente-desktop" {
     +setSaving(saving)
   }
 
-  class SwingAppointmentAssignView {
+  class SwingAppointmentAssignView << View >> {
     +showPendingPrescriptions(list)
     +showAvailableRooms(list)
     +showComputedEnd(dateTime)
@@ -38,7 +32,7 @@ package "cliente-desktop" {
     +setSaving(saving)
   }
 
-  class "AppointmentAssignController" as DesktopAppointmentAssignController {
+  class "AppointmentAssignController" as DesktopAppointmentAssignController << Controller >> {
     -view : DesktopAppointmentAssignView
     -apiClient : AppointmentApiClient
     +loadPendingPrescriptions()
@@ -131,6 +125,11 @@ package "servidor" {
     +listPendingPrescriptions() : List<PendingPrescriptionResponseDTO>
     +listRooms(modality : String) : List<RoomResponseDTO>
   }
+  note bottom of AppointmentController
+    POST /api/v1/appointments
+    Cabecera Authorization: Bearer <token> (rol ADMISSION o ADMIN)
+    Respuestas: 201, 400, 401/403, 404, 409, 500
+  end note
 
   interface IAppointmentService {
     +assignAppointment(request : AppointmentCreateRequestDTO, staffUsername : String) : AppointmentResponseDTO
@@ -281,25 +280,27 @@ package "servidor" {
   }
 }
 
+WebAppointmentAssignController ..> AppointmentController : POST /api/v1/appointments
 DesktopAppointmentAssignController --> DesktopAppointmentAssignView
 DesktopAppointmentAssignController --> AppointmentApiClient
 SwingAppointmentAssignView ..|> DesktopAppointmentAssignView
 HttpAppointmentApiClient ..|> AppointmentApiClient
 HttpAppointmentApiClient --> TokenStore
+HttpAppointmentApiClient ..> AppointmentController : POST /api/v1/appointments
 
-AppointmentWebConfig --> AppointmentAuthInterceptor
-AppointmentAuthInterceptor --> JwtTokenProvider
-AppointmentController --> IAppointmentService
+AppointmentWebConfig ..> AppointmentAuthInterceptor
+AppointmentAuthInterceptor ..> JwtTokenProvider
+AppointmentController ..> IAppointmentService
 AppointmentService ..|> IAppointmentService
-AppointmentService --> AppointmentRepository
-AppointmentService --> PrescriptionRepository
-AppointmentService --> DiagnosticRoomRepository
-AppointmentService --> ProcedureRepository
-AppointmentService --> PatientRepository
-AppointmentService --> AuditLogRepository
-AppointmentService --> IHisAppointmentPort
+AppointmentService ..> AppointmentRepository
+AppointmentService ..> PrescriptionRepository
+AppointmentService ..> DiagnosticRoomRepository
+AppointmentService ..> ProcedureRepository
+AppointmentService ..> PatientRepository
+AppointmentService ..> AuditLogRepository
+AppointmentService ..> IHisAppointmentPort
 SimulatedHisAppointmentAdapter ..|> IHisAppointmentPort
-AppointmentService --> Appointment
-AppointmentService --> Prescription
-AppointmentService --> DiagnosticRoom
+AppointmentService ..> Appointment
+AppointmentService ..> Prescription
+AppointmentService ..> DiagnosticRoom
 @enduml

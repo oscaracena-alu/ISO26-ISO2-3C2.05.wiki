@@ -20,27 +20,27 @@ else datos válidos
   AppointmentAssignmentForm -> AppointmentManager : assignAppointment(request)
   AppointmentManager -> Prescription : findById(prescriptionId)
   alt prescripción inexistente o inactiva
-    AppointmentManager --> AppointmentAssignmentForm : 404 Not Found
+    AppointmentManager --> AppointmentAssignmentForm : prescriptionNotFound
   else prescripción ya citada
-    AppointmentManager --> AppointmentAssignmentForm : 409 Conflict
+    AppointmentManager --> AppointmentAssignmentForm : prescriptionAlreadyScheduled
   else prescripción PENDING_APPOINTMENT
     AppointmentManager -> DiagnosticRoom : findActiveRoom(roomId)
     alt sala inexistente o no operativa
-      AppointmentManager --> AppointmentAssignmentForm : 404 Not Found
+      AppointmentManager --> AppointmentAssignmentForm : roomNotAvailable
     else sala disponible
       AppointmentManager -> Procedure : getEstimatedDuration()
       Procedure --> AppointmentManager : duración
       AppointmentManager -> AppointmentManager : calculateScheduledEnd()
       AppointmentManager -> Appointment : findOverlapping(roomId, start, end)
       alt existe solapamiento
-        AppointmentManager --> AppointmentAssignmentForm : 409 Conflict
+        AppointmentManager --> AppointmentAssignmentForm : roomOverlapConflict
       else hueco libre
         AppointmentManager -> Appointment : save(status = SCHEDULED)
         AppointmentManager -> Prescription : updateStatus(SCHEDULED)
         AppointmentManager -> AuditLog : register(assignment)
         AppointmentManager -> HisAppointmentAdapter : notifyAppointmentScheduled(appointment)
         HisAppointmentAdapter -> HIS : notificación simulada (RES-12)
-        AppointmentManager --> AppointmentAssignmentForm : 201 Created
+        AppointmentManager --> AppointmentAssignmentForm : appointmentConfirmed
         AppointmentAssignmentForm --> Actor : confirma la cita y muestra el fin previsto
       end
     end

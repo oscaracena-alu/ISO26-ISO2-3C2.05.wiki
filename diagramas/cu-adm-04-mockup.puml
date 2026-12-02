@@ -8,19 +8,20 @@
     1002 | Ruiz, Luis | RM lumbar | NORMAL | 30 min
   }
   ..
-  Prescripción | ^1001 - TAC torácico (15 min)^
-  Paciente | "Pérez, Ana (SIP 12345)          "
-  Prueba | "TAC torácico                    "
-  Duración | "15 minutos                      "
-  Fecha | "2026-12-01                      "
-  Hora de inicio | "10:30                           "
-  Sala | ^TAC-01 - Sala TAC 1^
-  Notas | "Paciente requiere silla de ruedas"
+  {
+    Prescripción | ^1001 - TAC torácico (15 min)^
+    Paciente | "Pérez, Ana (SIP 12345)          "
+    Prueba | "TAC torácico                    "
+    Duración | "15 minutos                      "
+    Fecha | "2026-12-01                      "
+    Hora de inicio | "10:30                           "
+    Sala | ^TAC-01 - Sala TAC 1^
+    Notas | "Paciente requiere silla de ruedas"
+  }
   ..
   Fin previsto: 10:45
+  Aviso: la sala TAC-01 ya tiene una cita de 10:30 a 10:45
   ..
   { [Asignar cita] | [Cancelar] }
-  ..
-  Aviso: la sala TAC-01 ya tiene una cita de 10:30 a 10:45
 }
 @endsalt
