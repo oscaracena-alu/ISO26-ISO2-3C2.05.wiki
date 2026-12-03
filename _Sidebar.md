@@ -10,6 +10,7 @@
   * [[Módulo Administrador del Sistema|RF-admin]]
 * [[Decisiones]]
 * [[Planificación]]
+* [[Gestión de Configuración]]
 * [[Informe de imputación de horas]]
 * [[Informe de cobertura de pruebas]]
 * [[Parte Testing|Parte-Testing]]

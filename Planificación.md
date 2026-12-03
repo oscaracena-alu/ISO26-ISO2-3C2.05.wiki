@@ -201,3 +201,29 @@ Se habilita que **cada miembro del equipo pueda desarrollar de forma íntegra lo
 * **Eliminación de dependencias internas en cada caso de uso:** Un caso de uso deja de quedar bloqueado a la espera de la disponibilidad simultánea de varios integrantes para completar sus distintas capas, agilizando el cierre de *issues* e iteraciones.
 * **Mayor flexibilidad operativa dentro de los sub-equipos (Sección 4):** Se mantiene la organización en rondas, el grafo de dependencias de dominio y la regla de desempate por prioridad (`D-014`), pero los sub-equipos ganan capacidad para repartir casos de uso completos en paralelo entre sus integrantes cuando existan tareas desbloqueadas.
 * **Continuidad del cronograma y las liberaciones (Secciones 3, 5 y 6):** El ajuste no modifica el catálogo de los 45 casos de uso, las horas estimadas ni el presupuesto del proyecto; su finalidad es recuperar la cadencia de desarrollo del **Escenario B** para cumplir con los hitos de entrega restantes (`v0.6.0-beta`, `v0.10.0-beta`, `v0.15.0-rc` y `v1.0.0`).
+
+---
+
+## 📊 8. Seguimiento de Iteraciones
+
+En esta tabla se registra la evolución real de cada iteración frente a la planificación inicial (acuerdo **`D-043`**), sin modificar las fechas previstas originalmente:
+
+* **Inicio:** fecha de arranque efectivo de la iteración (inicio oficial / creación de rama del caso de uso).
+* **Fin previsto:** fecha planificada inicialmente en el Escenario B (inmutable).
+* **Fin real:** fecha de fusión en `develop` del último Pull Request del caso de uso.
+* **Versión del módulo:** versión registrada en el `pom.xml` al finalizar la iteración.
+* **Release:** etiqueta publicada en `main` cuando la iteración cierra un hito (en caso contrario, `sin release`).
+
+| Iteración | Casos de uso | Inicio | Fin previsto | Fin real | Versión del módulo | Release |
+| :---: | :--- | :---: | :---: | :---: | :--- | :---: |
+| **It 01** | [[CU-COM-01]] · Iniciar sesión | 06/11/2026 | 11/11/2026 | 14/11/2026 | `servidor` `1.0.0-SNAPSHOT`<br>`cliente-web` `0.1.0-SNAPSHOT`<br>`cliente-desktop` `0.1.0-SNAPSHOT` | sin release |
+| **It 02** | [[CU-ADM-01]] · Dar de alta a paciente | 07/11/2026 | 11/11/2026 | 30/11/2026 | `servidor` `0.5.0-SNAPSHOT`<br>`cliente-web` `0.5.0-SNAPSHOT`<br>`cliente-desktop` `0.4.0-SNAPSHOT` | sin release |
+| **It 03** | [[CU-SYS-02]] · Gestionar catálogo de pruebas | 07/11/2026 | 11/11/2026 | 26/11/2026 | `servidor` `0.4.0-SNAPSHOT`<br>`cliente-web` `0.4.0-SNAPSHOT`<br>`cliente-desktop` `0.3.0-SNAPSHOT` | sin release |
+| **It 04** | [[CU-SYS-03]] · Gestionar roles y permisos | 07/11/2026 | 16/11/2026 | 19/11/2026 | `servidor` `0.4.0-SNAPSHOT`<br>`cliente-web` `0.2.0-SNAPSHOT`<br>`cliente-desktop` `0.2.0-SNAPSHOT` | sin release |
+| **It 05** | [[CU-ADM-10]] · Buscar y consultar pacientes | 23/11/2026 | 16/11/2026 | 30/11/2026 | `servidor` `0.5.0-SNAPSHOT`<br>`cliente-web` `0.5.0-SNAPSHOT`<br>`cliente-desktop` `0.4.0-SNAPSHOT` | release `v0.1.0-alpha` *(03/12/2026)* |
+| **It 06** | [[CU-MED-01]] · Solicitar/prescribir prueba | 24/11/2026 | 16/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+| **It 07** | [[CU-ADM-04]] · Asignar cita diagnóstica | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+| **It 08** | [[CU-MED-05]] · Registrar realización en sala | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+| **It 09** | [[CU-MED-07]] · Consultar imágenes DICOM | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+
+> **Nota sobre la progresión de versiones:** Al ejecutarse varias iteraciones en paralelo, el orden real de cierre en `develop` fue `It 01` (14/11) → `It 04` (19/11) → `It 03` (26/11) → `It 02` e `It 05` (30/11). Por ello las versiones crecen de forma monótona en orden cronológico de fusión (salvo el reajuste inicial de `servidor` de `1.0.0-SNAPSHOT` a `0.x.0-SNAPSHOT` para seguir SemVer pre-`1.0.0`, documentado en [[Fe de erratas]]).

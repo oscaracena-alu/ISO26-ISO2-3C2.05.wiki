@@ -31,3 +31,9 @@ Estos commits iniciales fueron realizados por **Óscar Aceña Herrera** (`Oscar.
 | :--- | :--- | :--- | :--- | :--- |
 | `a3b3fac` | 2026-10-09 | `Oscar Aceña <oscaracena@gmail.com>` | `CU00: estructura incial y DECISIONS.md vacío` | Óscar Aceña Herrera |
 | `b2bd7dd` | 2026-10-09 | `Oscar Aceña <oscaracena@gmail.com>` | `CU00: actualizo DECISIONS.md con cierto contexto y la plantilla a usar` | Óscar Aceña Herrera |
+
+---
+
+## 🏷️ Reajuste inicial de versión en `servidor/pom.xml` (`It 01`)
+
+Al cierre de `It 01` (`CU-COM-01`, 14/11/2026), el módulo `servidor` quedó inicialmente en `1.0.0-SNAPSHOT`. En integraciones posteriores se reajustó a la serie `0.x.0-SNAPSHOT` para mantener la coherencia con el esquema de Versionado Semántico pre-`1.0.0` (`D-015`) hasta la entrega final.
