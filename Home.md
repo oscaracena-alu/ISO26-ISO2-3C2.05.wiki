@@ -24,6 +24,7 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 * **[[Equipo y roles]]**: Quién es quién en el proyecto. Define las responsabilidades individuales, canales de comunicación y datos de contacto del equipo.
 * **[[Informe de imputación de horas]]**: Registro del tiempo invertido en el desarrollo por cada miembro del equipo, según la disciplina, la iteración, el módulo, etc.
 * **[[Autoevaluación y Experiencia]]**: Un espacio de retrospectiva y mejora continua. Registramos las lecciones aprendidas, lo que ha funcionado bien y los puntos a mejorar en cada ciclo.
+* **[[Fe de erratas]]**: Registro de aclaraciones y correcciones sobre erratas detectadas en el proyecto o en su documentación.
 
 ---
 

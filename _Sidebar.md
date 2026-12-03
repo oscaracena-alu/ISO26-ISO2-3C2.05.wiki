@@ -21,6 +21,7 @@
   * [[Acta 05]]
   * [[Acta 06]]
 * [[Autoevaluación y Experiencia]]
+* [[Fe de erratas]]
 * [[Guía de Implementación de CDU]]
 * [[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]
 * [[Guía de Diseño de diagramas en PlantUML|DIAGRAM_STYLE]]
