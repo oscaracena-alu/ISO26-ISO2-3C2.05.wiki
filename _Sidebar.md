@@ -11,6 +11,8 @@
 * [[Decisiones]]
 * [[Planificación]]
 * [[Gestión de Configuración]]
+* [[Calidad]]
+* [[Stack Tecnológico]]
 * [[Informe de imputación de horas]]
 * [[Informe de cobertura de pruebas]]
 * [[Parte Testing|Parte-Testing]]

@@ -19,6 +19,8 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 * **[[Requisitos y casos de uso]]**: La base técnica del proyecto. Aquí se detallan los requisitos funcionales/no funcionales y las interacciones de los usuarios con el sistema.
 * **[[Decisiones]]**: El registro de arquitectura y diseño técnico. Explica el *porqué* de las tecnologías elegidas, patrones utilizados y cambios de rumbo importantes.
 * **[[Gestión de Configuración]]**: Matriz de versiones de cada módulo (`servidor`, `cliente-web`, `cliente-desktop`) por cada release publicada en `main`.
+* **[[Calidad]]**: Plan SQA (ISO/IEC 25010), requisitos derivados por subcaracterística, *Quality Gates* e impacto en la planificación.
+* **[[Stack Tecnológico]]**: Resumen detallado de tecnologías, librerías y herramientas por módulo (`servidor`, `cliente-web`, `cliente-desktop`).
 * **[[Guía de Desarrollo Cliente Web|cliente-web-dev-guide]]**: Estándares de arquitectura frontend, CSS modular/relativo, iconografía local y convenciones de JavaScript para el módulo `cliente-web`.
 
 ### 👥 Organización del Equipo
