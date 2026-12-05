@@ -46,7 +46,7 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`It 04` · [[CU-SYS-03]]** | Gestionar roles y permisos | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 8,6 h | **7,27 h** | -1,33 h | #21 | ✅ Cerrado |
 | **`It 05` · [[CU-ADM-10]]** | Buscar y consultar pacientes | *(Óscar A.)* *(D-039)* | 6,7 h | **4,70 h** | En progreso | #50 | ⏳ En curso |
-| **`It 06` · [[CU-MED-01]]** | Solicitar/prescribir prueba | *(Rodrigo J.)* *(D-039)* | 9,4 h | — |En progreso| — | ⏳ Pendiente |
+| **`It 06` · [[CU-MED-01]]** | Solicitar/prescribir prueba | *(Rodrigo J.)* *(D-039)* | 9,4 h | **6,85 h** |-2,55 h| #71 | ✅ Cerrado |
 | **Subtotal Ronda 2** | | | **24,7 h** | **11,97 h** | — | | |
 
 ---
