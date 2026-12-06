@@ -1,0 +1,35 @@
+
+@startsalt
+scale 1.5
+{
+  {+
+    <b>Redacción de informe diagnóstico</b>
+    ..
+    DNI del paciente:
+    "12345678A                                             "
+    ..
+    Nombre del paciente:
+    "Nombre y apellidos                                    "
+    ..
+    Contenido del informe:
+    {#
+      "Interpretación clínica y dictamen diagnóstico..."
+      .
+      .
+      .
+      .
+      .
+      .
+    }
+    ..
+    Imágenes médicas:
+    {+
+      [Añadir imágenes]
+      .
+      <i>No hay imágenes adjuntas</i>
+    }
+    ..
+    { [Cancelar] | [Emitir informe] }
+  }
+}
+@endsalt

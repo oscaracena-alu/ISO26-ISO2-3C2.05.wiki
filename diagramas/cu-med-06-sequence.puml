@@ -1,0 +1,48 @@
+@startuml
+title CU-MED-06 · Redactar informe diagnóstico\nDiagrama de secuencia de análisis
+
+actor Medico
+boundary DiagnosticReportBoundary
+control CreateDiagnosticReportControl
+entity User
+entity DiagnosticReport
+entity MedicalImage
+boundary ImageStorageBoundary
+
+Medico -> DiagnosticReportBoundary : Introduce DNI y nombre del paciente
+Medico -> DiagnosticReportBoundary : Redacta el contenido
+opt Adjunta imágenes
+  Medico -> DiagnosticReportBoundary : Selecciona imágenes
+end
+
+Medico -> DiagnosticReportBoundary : Solicita emitir informe
+DiagnosticReportBoundary -> CreateDiagnosticReportControl : emitReport(datos, imágenes)
+
+CreateDiagnosticReportControl -> User : Comprueba usuario y rol
+alt Usuario no válido o sin rol DOCTOR
+  CreateDiagnosticReportControl --> DiagnosticReportBoundary : Error de autorización
+  DiagnosticReportBoundary --> Medico : Muestra mensaje de error
+else Usuario autorizado
+  CreateDiagnosticReportControl -> CreateDiagnosticReportControl : Valida los datos del informe
+  alt Datos no válidos
+    CreateDiagnosticReportControl --> DiagnosticReportBoundary : Error de validación
+    DiagnosticReportBoundary --> Medico : Muestra errores
+  else Datos válidos
+    CreateDiagnosticReportControl -> DiagnosticReport : Crea informe
+    DiagnosticReport --> CreateDiagnosticReportControl : Informe creado
+
+    opt Hay imágenes adjuntas
+      loop Por cada imagen
+        CreateDiagnosticReportControl -> ImageStorageBoundary : storeImage(imagen)
+        ImageStorageBoundary --> CreateDiagnosticReportControl : Referencia del archivo
+        CreateDiagnosticReportControl -> MedicalImage : Crea imagen asociada al informe
+        MedicalImage --> CreateDiagnosticReportControl : Imagen creada
+      end
+    end
+
+    CreateDiagnosticReportControl --> DiagnosticReportBoundary : Emisión completada
+    DiagnosticReportBoundary --> Medico : Muestra confirmación
+  end
+end
+
+@enduml

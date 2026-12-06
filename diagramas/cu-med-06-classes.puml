@@ -1,0 +1,110 @@
+@startuml
+title CU-MED-06 · Redactar informe diagnóstico\nDiagrama de clases de diseño (MVC)
+skinparam classAttributeIconSize 0
+skinparam packagePadding 5
+skinparam nodesep 15
+skinparam ranksep 20
+hide empty members
+
+package "cliente-web" {
+  class DiagnosticReportView {
+    +render()
+    +showConfirmation()
+    +showError(message)
+  }
+  class DiagnosticReportController {
+    +handleReportEmission()
+    +handleImageSelection()
+  }
+  DiagnosticReportController --> DiagnosticReportView
+}
+
+package "cliente-desktop" {
+  interface DiagnosticReportView {
+    +getPatientData()
+    +getReportContent()
+    +getImages()
+    +showConfirmation()
+    +showError(message)
+  }
+  class SwingDiagnosticReportView
+  class DiagnosticReportController {
+    +emitReport()
+    +selectImages()
+  }
+  interface DiagnosticReportApiClient {
+    +createReport(request) : DiagnosticReportResponse
+  }
+  class HttpDiagnosticReportApiClient
+
+  SwingDiagnosticReportView ..|> DiagnosticReportView
+  DiagnosticReportController --> DiagnosticReportView
+  DiagnosticReportController --> DiagnosticReportApiClient
+  HttpDiagnosticReportApiClient ..|> DiagnosticReportApiClient
+}
+
+package "servidor" {
+  class DiagnosticReportRestController << RestController >>
+  interface IDiagnosticReportService {
+    +createReport(request, username) : DiagnosticReportResponse
+  }
+  class DiagnosticReportServiceImpl << Service >>
+  interface UserRepository << Repository >>
+  interface DiagnosticReportRepository << Repository >>
+  interface MedicalImageRepository << Repository >>
+  class ImageStorageService << Service >>
+
+  class CreateDiagnosticReportRequest << DTO >> {
+    -patientDni : String
+    -patientName : String
+    -content : String
+    -images : List
+  }
+  class DiagnosticReportResponse << DTO >> {
+    -id : Long
+    -createdAt : LocalDateTime
+  }
+
+  class User << Entity >> {
+    -id : Long
+    -username : String
+    -role : UserRole
+  }
+  class DiagnosticReport << Entity >> {
+    -id : Long
+    -patientDni : String
+    -patientName : String
+    -createdAt : LocalDateTime
+    -content : String
+  }
+  class MedicalImage << Entity >> {
+    -id : Long
+    -imageUrl : String
+    -description : String
+  }
+
+  DiagnosticReportRestController ..> IDiagnosticReportService
+  DiagnosticReportRestController ..> CreateDiagnosticReportRequest
+  DiagnosticReportRestController ..> DiagnosticReportResponse
+  DiagnosticReportServiceImpl ..|> IDiagnosticReportService
+  DiagnosticReportServiceImpl ..> UserRepository
+  DiagnosticReportServiceImpl ..> DiagnosticReportRepository
+  DiagnosticReportServiceImpl ..> MedicalImageRepository
+  DiagnosticReportServiceImpl ..> ImageStorageService
+  UserRepository ..> User
+  DiagnosticReportRepository ..> DiagnosticReport
+  MedicalImageRepository ..> MedicalImage
+}
+
+DiagnosticReportController ..> DiagnosticReportRestController : POST
+HttpDiagnosticReportApiClient ..> DiagnosticReportRestController : POST
+User "1" -- "0..*" DiagnosticReport : redacta
+DiagnosticReport "1" *-- "0..*" MedicalImage : contiene
+
+note bottom of DiagnosticReportRestController
+  POST /api/v1/diagnostic-reports
+  multipart/form-data · Rol DOCTOR
+  201 · 400 · 401 · 403 · 500
+end note
+
+@enduml

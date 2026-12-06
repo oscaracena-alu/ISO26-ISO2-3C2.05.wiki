@@ -1,0 +1,74 @@
+@startuml
+title CU-MED-06 · Redactar informe diagnóstico\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Médico" as ActorMedico << actor >>
+
+class DiagnosticReportBoundary << (B,#9ecbff) boundary >> {
+  capturePatientData()
+  writeReportContent()
+  attachImages()
+  requestEmission()
+  showConfirmation()
+  showErrors()
+}
+
+class ImageStorageBoundary << (B,#9ecbff) boundary >> {
+  storeImage()
+}
+
+class CreateDiagnosticReportControl << (C,#ffd59e) control >> {
+  validateReportData()
+  checkDoctorRole()
+  createReport()
+  attachImagesToReport()
+  emitReport()
+}
+
+class User << (E,#b8e6b8) entity >> {
+  id
+  username
+  fullName
+  role
+  accountStatus
+}
+
+class DiagnosticReport << (E,#b8e6b8) entity >> {
+  id
+  patientDni
+  patientName
+  createdAt
+  content
+}
+
+class MedicalImage << (E,#b8e6b8) entity >> {
+  id
+  imageUrl
+  description
+}
+
+ActorMedico --> DiagnosticReportBoundary
+DiagnosticReportBoundary --> CreateDiagnosticReportControl
+CreateDiagnosticReportControl --> User : comprueba médico
+CreateDiagnosticReportControl --> DiagnosticReport : crea informe
+CreateDiagnosticReportControl --> MedicalImage : registra imágenes
+CreateDiagnosticReportControl --> ImageStorageBoundary : almacena archivos
+
+User --> DiagnosticReport : 1..*
+DiagnosticReport --> MedicalImage : 0..*
+
+note right of DiagnosticReport
+  Los datos del paciente se guardan
+  directamente en el informe.
+  No existe relación con Patient.
+end note
+
+note right of MedicalImage
+  Cada imagen pertenece a un único
+  informe. El archivo se almacena
+  en el servidor y se conserva
+  su referencia.
+end note
+
+@enduml
