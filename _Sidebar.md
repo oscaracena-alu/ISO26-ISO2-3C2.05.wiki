@@ -1,6 +1,7 @@
 ### 📌 Navegación
 
 * [[Inicio|Home]]
+* [[Manual de Usuario|Manual-de-Usuario]]
 * [[Equipo y roles]]
 * [[Requisitos y casos de uso]]
   * [[Módulo Común (todos los usuarios)]|RF-comun]]

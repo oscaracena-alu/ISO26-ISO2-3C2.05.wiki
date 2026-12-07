@@ -16,6 +16,7 @@ A continuación, tienes una guía rápida de lo que encontrarás en cada secció
 * **[[Parte Testing|Parte-Testing]]**: Hub central del Segundo Ejercicio Teórico y Prácticas de Testing (repositorios P1, P2 y P3, enlaces a wikis, memorias y matriz de parejas).
 
 ### 🎯 Definición del Proyecto
+* **[[Manual de Usuario|Manual-de-Usuario]]**: Guía práctica de uso de la aplicación (`cliente-web` y `cliente-desktop`) organizada por perfiles de usuario, con capturas de pantalla.
 * **[[Requisitos y casos de uso]]**: La base técnica del proyecto. Aquí se detallan los requisitos funcionales/no funcionales y las interacciones de los usuarios con el sistema.
 * **[[Decisiones]]**: El registro de arquitectura y diseño técnico. Explica el *porqué* de las tecnologías elegidas, patrones utilizados y cambios de rumbo importantes.
 * **[[Gestión de Configuración]]**: Matriz de versiones de cada módulo (`servidor`, `cliente-web`, `cliente-desktop`) por cada release publicada en `main`.
