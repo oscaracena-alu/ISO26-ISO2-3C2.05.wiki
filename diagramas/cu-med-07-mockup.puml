@@ -1,0 +1,55 @@
+@startsalt
+' CU-MED-07 - Boceto de la pantalla de consulta de informes e imágenes DICOM
+scale 1.4
+{
+  {+
+    <b>Consultar informes e imágenes DICOM</b>
+    ..
+    {
+      Paciente (ID) | "101                                              "
+    }
+    { [Buscar] | [Limpiar] }
+    ..
+    <b>Estudios del paciente</b>
+    {#
+      <b>Fecha</b> | <b>Prueba</b> | <b>Informe</b> | <b>Imágenes</b>
+      01/12/2026 10:50 | Angio-TC | SIGNED | 124
+      15/11/2026 09:20 | Tórax | SIGNED | 2
+      02/10/2026 12:10 | RM lumbar | PENDING | 48
+    }
+    ..
+    <b>Detalle del estudio seleccionado</b>
+    {
+      Estudio | "1.2.840.113619.2.55.3.604688119.868.1700000001.1"
+      Modalidad | "CT                                              "
+      Series | "3                                               "
+      Fecha | "2026-12-01T10:50:00                             "
+      Firmado por | "dr.martinez                                     "
+    }
+    ..
+    <b>Informe diagnóstico</b>
+    {#
+      "Estudio angio-TC torácico sin defectos de repleción. No se observan signos de tromboembolismo pulmonar agudo."
+      .
+      .
+    }
+    ..
+    <b>Visor DICOM (previsualización simulada)</b>
+    {#
+      [            Previsualización del estudio DICOM            ]
+      .
+    }
+    ..
+    <b>Referencias WADO</b>
+    {^
+      /api/v1/pacs/wado?studyUid=1.2.840...&instance=1
+      /api/v1/pacs/wado?studyUid=1.2.840...&instance=2
+      /api/v1/pacs/wado?studyUid=1.2.840...&instance=3
+    }
+    ..
+    { [Abrir estudio] | [Actualizar] | [Volver] }
+    ..
+    Estado: informe cargado correctamente (200 OK)
+  }
+}
+@endsalt

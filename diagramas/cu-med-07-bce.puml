@@ -1,0 +1,135 @@
+@startuml
+title CU-MED-07 · Consultar informes e imágenes DICOM\nDiagrama de clases de análisis (BCE)
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Médico" as ActorMedico << actor >>
+
+class ImagingViewerView << (B,#9ecbff) boundary >> {
+  enterPatientId()
+  showStudies()
+  selectStudy()
+  showDicomDetail()
+  showEmptyState()
+  showError()
+}
+
+class PacsAdapter << (B,#9ecbff) boundary >> {
+  fetchReportSummary(studyUid)
+  fetchDicomStudy(studyUid)
+}
+
+class ImagingStudyManager << (C,#ffd59e) control >> {
+  validatePatientId()
+  validateStudyUid()
+  checkPatientExists()
+  loadPatientStudies()
+  loadDicomStudy()
+  recordAccess()
+}
+
+class StudyExecution << (E,#b8e6b8) entity >> {
+  id
+  appointmentId
+  prescriptionId
+  dicomStudyUid
+  status
+  executedAt
+  recordedBy
+}
+
+class Appointment << (E,#b8e6b8) entity >> {
+  id
+  prescriptionId
+  patientId
+  roomId
+  scheduledStart
+  scheduledEnd
+  status
+}
+
+class Prescription << (E,#b8e6b8) entity >> {
+  id
+  patientId
+  doctorId
+  testTypeId
+  priority
+  status
+}
+
+class Procedure << (E,#b8e6b8) entity >> {
+  id
+  name
+  type
+  estimatedDuration
+  active
+}
+
+class Patient << (E,#b8e6b8) entity >> {
+  id
+  nhc
+  dni
+  sip
+  firstName
+  lastName
+}
+
+class ImagingStudy << (E,#b8e6b8) entity >> {
+  studyUid
+  studyDate
+  modality
+  seriesCount
+}
+
+class DiagnosticReport << (E,#b8e6b8) entity >> {
+  reportId
+  status
+  summary
+  reportText
+  signedBy
+  signedAt
+}
+
+class ImagingAccessLog << (E,#b8e6b8) entity >> {
+  id
+  patientId
+  studyUid
+  doctorUsername
+  actionType
+  accessedAt
+}
+
+ActorMedico --> ImagingViewerView
+ImagingViewerView --> ImagingStudyManager : solicita listado o detalle
+
+ImagingStudyManager --> Patient : verifica existencia
+ImagingStudyManager --> StudyExecution : recupera estudios del paciente
+ImagingStudyManager --> Appointment : enriquece la cita
+ImagingStudyManager --> Prescription : enriquece la prescripción
+ImagingStudyManager --> Procedure : recupera la prueba
+ImagingStudyManager --> PacsAdapter : consulta informe y DICOM (RES-12)
+ImagingStudyManager --> ImagingAccessLog : registra LIST_STUDIES / VIEW_DICOM
+
+Patient "1" -- "*" Appointment : tiene
+Appointment "1" -- "0..1" StudyExecution : registra
+Prescription "1" -- "0..1" Appointment : origina
+Procedure "1" -- "*" Prescription : solicita
+StudyExecution "1" -- "0..1" ImagingStudy : identifica
+ImagingStudy "1" -- "0..1" DiagnosticReport : tiene
+Patient "1" -- "*" ImagingAccessLog : audita
+StudyExecution "1" -- "*" ImagingAccessLog : audita
+
+note right of PacsAdapter
+  Adaptador simulado y determinista (RES-12).
+  fetchReportSummary alimenta el listado;
+  fetchDicomStudy alimenta el visor.
+end note
+
+note bottom of ImagingAccessLog
+  Registro inmutable de cada consulta
+  autorizada (RNF-06). actionType =
+  LIST_STUDIES | VIEW_DICOM.
+end note
+
+@enduml

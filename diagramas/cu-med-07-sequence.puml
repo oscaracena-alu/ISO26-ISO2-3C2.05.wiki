@@ -1,0 +1,89 @@
+@startuml
+title CU-MED-07 · Consultar informes e imágenes DICOM\nDiagrama de secuencia de análisis
+
+actor "Médico" as Medico
+boundary ImagingViewerView
+boundary ImagingAuthInterceptor
+control ImagingStudyManager
+entity Patient
+entity StudyExecution
+entity Appointment
+entity Prescription
+entity Procedure
+boundary PacsAdapter
+entity ImagingAccessLog
+
+Medico -> ImagingViewerView : introduce patientId y pulsa "Buscar"
+ImagingViewerView -> ImagingViewerView : validatePatientId(patientId)
+
+alt patientId vacío, no numérico o <= 0
+  ImagingViewerView --> Medico : muestra error de validación (400)
+else patientId válido
+  ImagingViewerView -> ImagingAuthInterceptor : GET /api/v1/patients/{patientId}/imaging-studies\nAuthorization: Bearer <token>
+  alt token ausente, malformado o expirado
+    ImagingAuthInterceptor --> ImagingViewerView : 401 Unauthorized
+    ImagingViewerView --> Medico : redirige al inicio de sesión
+  else rol distinto de DOCTOR
+    ImagingAuthInterceptor --> ImagingViewerView : 403 Forbidden
+    ImagingViewerView --> Medico : muestra acceso denegado
+  else token válido y rol DOCTOR
+    ImagingAuthInterceptor -> ImagingStudyManager : getPatientImagingStudies(patientId, doctorUsername)
+    ImagingStudyManager -> Patient : existsById(patientId)
+    alt paciente inexistente
+      ImagingStudyManager --> ImagingViewerView : 404 Not Found
+      ImagingViewerView --> Medico : muestra paciente no encontrado
+    else paciente existente
+      ImagingStudyManager -> StudyExecution : findByPatientId(patientId)
+      StudyExecution --> ImagingStudyManager : lista de ejecuciones
+      loop por cada estudio
+        ImagingStudyManager -> Appointment : findById(appointmentId)
+        Appointment --> ImagingStudyManager : datos de la cita
+        ImagingStudyManager -> Prescription : findById(prescriptionId)
+        Prescription --> ImagingStudyManager : datos de la prescripción
+        ImagingStudyManager -> Procedure : findById(testTypeId)
+        Procedure --> ImagingStudyManager : nombre y modalidad
+        ImagingStudyManager -> PacsAdapter : fetchReportSummary(studyUid)
+        PacsAdapter --> ImagingStudyManager : resumen del informe
+      end
+      ImagingStudyManager -> ImagingAccessLog : save(LIST_STUDIES, patientId, doctorUsername)
+      ImagingAccessLog --> ImagingStudyManager : acceso registrado
+      ImagingStudyManager --> ImagingViewerView : 200 OK · lista de estudios
+      ImagingViewerView --> Medico : muestra el listado o el estado vacío
+    end
+  end
+end
+
+Medico -> ImagingViewerView : selecciona un estudio
+ImagingViewerView -> ImagingViewerView : validateStudyUid(studyUid)
+
+alt studyUid vacío, solo espacios o > 128 caracteres
+  ImagingViewerView --> Medico : muestra error de validación (400)
+else studyUid válido
+  ImagingViewerView -> ImagingAuthInterceptor : GET /api/v1/imaging-studies/{studyUid}/dicom\nAuthorization: Bearer <token>
+  alt token inválido o rol distinto de DOCTOR
+    ImagingAuthInterceptor --> ImagingViewerView : 401 / 403
+    ImagingViewerView --> Medico : redirige o muestra acceso denegado
+  else autorizado
+    ImagingAuthInterceptor -> ImagingStudyManager : getDicomStudyDetail(studyUid, doctorUsername)
+    ImagingStudyManager -> StudyExecution : findByDicomStudyUid(studyUid)
+    alt estudio inexistente
+      ImagingStudyManager --> ImagingViewerView : 404 Not Found
+      ImagingViewerView --> Medico : muestra estudio no encontrado
+    else estudio existente
+      ImagingStudyManager -> PacsAdapter : fetchDicomStudy(studyUid)
+      alt error de comunicación o respuesta inválida del PACS
+        PacsAdapter --> ImagingStudyManager : PacsIntegrationException
+        ImagingStudyManager --> ImagingViewerView : 502 Bad Gateway
+        ImagingViewerView --> Medico : muestra PACS no disponible
+      else detalle DICOM recuperado
+        PacsAdapter --> ImagingStudyManager : DicomStudyDetailDTO
+        ImagingStudyManager -> ImagingAccessLog : save(VIEW_DICOM, patientId, studyUid, doctorUsername)
+        ImagingAccessLog --> ImagingStudyManager : acceso registrado
+        ImagingStudyManager --> ImagingViewerView : 200 OK · detalle DICOM e informe
+        ImagingViewerView --> Medico : muestra metadatos, informe y visor
+      end
+    end
+  end
+end
+
+@enduml

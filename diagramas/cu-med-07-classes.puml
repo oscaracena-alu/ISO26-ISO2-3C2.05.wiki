@@ -1,0 +1,321 @@
+@startuml
+title CU-MED-07 · Consultar informes e imágenes DICOM\nDiagrama de clases de diseño (MVC)
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packagePadding 5
+skinparam nodesep 15
+skinparam ranksep 20
+hide empty members
+
+package "cliente-web" {
+  class "ImagingViewerView" as WebImagingViewerView << View >> {
+    +renderStudies(list)
+    +renderDicomViewer(detail)
+    +showLoading()
+    +showEmptyState()
+    +showValidationError(message)
+    +showError(message)
+  }
+
+  class "ImagingViewerController" as WebImagingViewerController << Controller >> {
+    -apiBaseUrl : String
+    -sessionStore : Storage
+    +init()
+    +loadPatientStudies(patientId)
+    +loadDicomStudy(studyUid)
+    -validatePatientId(patientId)
+    -validateStudyUid(studyUid)
+    -handleHttpError(response)
+  }
+
+  WebImagingViewerController --> WebImagingViewerView
+}
+
+package "cliente-desktop" {
+  interface "ImagingViewerView" as DesktopImagingViewerView << View >> {
+    +setLoading(loading)
+    +displayStudies(list)
+    +displayDicomStudy(detail)
+    +showValidationError(message)
+    +showError(message)
+  }
+
+  class SwingImagingViewerView << View >> {
+    +setLoading(loading)
+    +displayStudies(list)
+    +displayDicomStudy(detail)
+    +showValidationError(message)
+    +showError(message)
+  }
+
+  class "ImagingViewerController" as DesktopImagingViewerController << Controller >> {
+    -view : DesktopImagingViewerView
+    -apiClient : ImagingApiClient
+    -asyncExecutor : Executor
+    -uiExecutor : Executor
+    +loadPatientStudies(patientIdInput)
+    +loadDicomStudy(studyUid)
+    -validatePatientId(input)
+    -validateStudyUid(uid)
+  }
+
+  interface ImagingApiClient {
+    +getPatientImagingStudies(patientId : Long) : List<ImagingStudySummaryDTO>
+    +getDicomStudyDetail(studyUid : String) : DicomStudyDetailDTO
+  }
+
+  class HttpImagingApiClient {
+    -tokenStore : TokenStore
+    +getPatientImagingStudies(patientId : Long) : List<ImagingStudySummaryDTO>
+    +getDicomStudyDetail(studyUid : String) : DicomStudyDetailDTO
+  }
+
+  class ImagingApiException {
+    -statusCode : int
+    -serverMessage : String
+  }
+
+  class TokenStore {
+    +getToken() : String
+    +saveToken(token)
+    +clear()
+  }
+
+  class ImagingStudySummaryDTO << DTO >> {
+    -studyUid : String
+    -appointmentId : Long
+    -prescriptionId : Long
+    -testTypeName : String
+    -studyDate : LocalDateTime
+    -reportId : Long
+    -reportStatus : String
+    -reportSummary : String
+    -dicomImageCount : int
+  }
+
+  class DicomStudyDetailDTO << DTO >> {
+    -studyUid : String
+    -patientId : Long
+    -modality : String
+    -seriesCount : int
+    -instanceUrls : List<String>
+    -reportText : String
+    -signedBy : String
+    -signedAt : Instant
+  }
+
+  SwingImagingViewerView ..|> DesktopImagingViewerView
+  DesktopImagingViewerController --> DesktopImagingViewerView
+  DesktopImagingViewerController --> ImagingApiClient
+  HttpImagingApiClient ..|> ImagingApiClient
+  HttpImagingApiClient --> TokenStore
+}
+
+package "servidor" {
+  class ImagingAuthInterceptor << Component >> {
+    +preHandle(request, response, handler) : boolean
+  }
+
+  class ImagingWebConfig << Configuration >> {
+    +addInterceptors(registry)
+  }
+
+  class JwtTokenProvider << Component >> {
+    +validateToken(token) : boolean
+    +getRoleFromToken(token) : String
+    +getUsernameFromToken(token) : String
+  }
+
+  class ImagingStudyController << RestController >> {
+    +getPatientImagingStudies(patientId : Long, doctorUsername : String) : ResponseEntity<List<ImagingStudySummaryDTO>>
+    +getDicomStudyDetail(studyUid : String, doctorUsername : String) : ResponseEntity<DicomStudyDetailDTO>
+  }
+  note bottom of ImagingStudyController
+    GET /api/v1/patients/{patientId}/imaging-studies
+    GET /api/v1/imaging-studies/{studyUid}/dicom
+    Authorization: Bearer <token> · rol DOCTOR (D-020)
+    Respuestas: 200 · 400 · 401 · 403 · 404 · 502 · 500
+  end note
+
+  interface IImagingStudyService {
+    +getPatientImagingStudies(patientId : Long, doctorUsername : String) : List<ImagingStudySummaryDTO>
+    +getDicomStudyDetail(studyUid : String, doctorUsername : String) : DicomStudyDetailDTO
+  }
+
+  class ImagingStudyServiceImpl << Service >> {
+    -studyExecutionRepository : StudyExecutionRepository
+    -appointmentRepository : AppointmentRepository
+    -prescriptionRepository : PrescriptionRepository
+    -procedureRepository : ProcedureRepository
+    -patientRepository : PatientRepository
+    -accessLogRepository : ImagingAccessLogRepository
+    -pacsPort : IPacsClientPort
+    +getPatientImagingStudies(patientId : Long, doctorUsername : String) : List<ImagingStudySummaryDTO>
+    +getDicomStudyDetail(studyUid : String, doctorUsername : String) : DicomStudyDetailDTO
+    -validatePatientId(patientId)
+    -validateStudyUid(studyUid)
+    -buildSummary(execution, report)
+    -recordAccess(patientId, studyUid, doctorUsername, action)
+  }
+
+  interface IPacsClientPort {
+    +fetchReportSummary(studyUid : String) : ImagingReportSummaryDTO
+    +fetchDicomStudy(studyUid : String) : DicomStudyDetailDTO
+  }
+
+  class SimulatedPacsClientAdapter << Service >> {
+    +fetchReportSummary(studyUid : String) : ImagingReportSummaryDTO
+    +fetchDicomStudy(studyUid : String) : DicomStudyDetailDTO
+  }
+
+  interface StudyExecutionRepository << Repository >> {
+    +findByPatientId(patientId : Long) : List<StudyExecution>
+    +findByDicomStudyUid(studyUid : String) : Optional<StudyExecution>
+  }
+
+  interface AppointmentRepository << Repository >> {
+    +findById(id : Long) : Optional<Appointment>
+  }
+
+  interface PrescriptionRepository << Repository >> {
+    +findById(id : Long) : Optional<Prescription>
+  }
+
+  interface ProcedureRepository << Repository >> {
+    +findById(id : Long) : Optional<Procedure>
+  }
+
+  interface PatientRepository << Repository >> {
+    +existsById(id : Long) : boolean
+  }
+
+  interface ImagingAccessLogRepository << Repository >> {
+    +save(log : ImagingAccessLog) : ImagingAccessLog
+  }
+
+  class ImagingStudySummaryDTO << DTO >> {
+    -studyUid : String
+    -appointmentId : Long
+    -prescriptionId : Long
+    -testTypeName : String
+    -studyDate : LocalDateTime
+    -reportId : Long
+    -reportStatus : String
+    -reportSummary : String
+    -dicomImageCount : int
+  }
+
+  class DicomStudyDetailDTO << DTO >> {
+    -studyUid : String
+    -patientId : Long
+    -modality : String
+    -seriesCount : int
+    -instanceUrls : List<String>
+    -reportText : String
+    -signedBy : String
+    -signedAt : Instant
+  }
+
+  class ImagingReportSummaryDTO << DTO >> {
+    -reportId : Long
+    -reportStatus : String
+    -reportSummary : String
+    -dicomImageCount : int
+  }
+
+  class StudyExecution << Entity >> {
+    -id : Long
+    -appointmentId : Long
+    -prescriptionId : Long
+    -dicomStudyUid : String
+    -status : ExecutionStatus
+    -hasIncidents : boolean
+    -incidentDescription : String
+    -technicalNotes : String
+    -executedAt : LocalDateTime
+    -recordedBy : String
+  }
+
+  class Appointment << Entity >> {
+    -id : Long
+    -prescriptionId : Long
+    -patientId : Long
+    -roomId : Long
+    -scheduledStart : LocalDateTime
+    -scheduledEnd : LocalDateTime
+    -status : AppointmentStatus
+  }
+
+  class Prescription << Entity >> {
+    -id : Long
+    -patientId : Long
+    -doctorId : Long
+    -testTypeId : Long
+    -priority : PrescriptionPriority
+    -status : PrescriptionStatus
+  }
+
+  class Procedure << Entity >> {
+    -id : Long
+    -name : String
+    -type : String
+    -estimatedDuration : Integer
+    -active : boolean
+  }
+
+  class Patient << Entity >> {
+    -id : Long
+    -nhc : String
+    -dni : String
+    -sip : String
+    -firstName : String
+    -lastName : String
+  }
+
+  class ImagingAccessLog << Entity >> {
+    -id : Long
+    -patientId : Long
+    -studyUid : String
+    -doctorUsername : String
+    -actionType : ImagingAccessAction
+    -accessedAt : LocalDateTime
+  }
+
+  enum ImagingAccessAction {
+    LIST_STUDIES
+    VIEW_DICOM
+  }
+
+  ImagingWebConfig ..> ImagingAuthInterceptor
+  ImagingAuthInterceptor ..> JwtTokenProvider
+  ImagingStudyController ..> IImagingStudyService
+  ImagingStudyController ..> ImagingStudySummaryDTO
+  ImagingStudyController ..> DicomStudyDetailDTO
+  ImagingStudyServiceImpl ..|> IImagingStudyService
+  ImagingStudyServiceImpl ..> StudyExecutionRepository
+  ImagingStudyServiceImpl ..> AppointmentRepository
+  ImagingStudyServiceImpl ..> PrescriptionRepository
+  ImagingStudyServiceImpl ..> ProcedureRepository
+  ImagingStudyServiceImpl ..> PatientRepository
+  ImagingStudyServiceImpl ..> ImagingAccessLogRepository
+  ImagingStudyServiceImpl ..> IPacsClientPort
+  ImagingStudyServiceImpl ..> ImagingStudySummaryDTO
+  ImagingStudyServiceImpl ..> DicomStudyDetailDTO
+  SimulatedPacsClientAdapter ..|> IPacsClientPort
+  StudyExecutionRepository ..> StudyExecution
+  AppointmentRepository ..> Appointment
+  PrescriptionRepository ..> Prescription
+  ProcedureRepository ..> Procedure
+  PatientRepository ..> Patient
+  ImagingAccessLogRepository ..> ImagingAccessLog
+  ImagingAccessLog --> ImagingAccessAction
+  StudyExecution --> Appointment : appointmentId
+  Appointment --> Patient : patientId
+  Prescription --> Procedure : testTypeId
+}
+
+WebImagingViewerController ..> ImagingStudyController : GET listado / detalle
+DesktopImagingViewerController ..> ImagingStudyController : GET listado / detalle
+HttpImagingApiClient ..> ImagingStudyController : GET listado / detalle
+
+@enduml
