@@ -47,7 +47,7 @@ A continuación se detallan los enlaces a cada uno de los tres proyectos:
 * **Repositorio de código:** [ISO2-2026-GrupoC2.05-Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2)
 * **Wiki del proyecto:** [Wiki de Testing-P2](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/wiki)
 * **Memoria técnica (PDF):** `ISO2-2026-GrupoC2.05-Testing-P2.pdf` ([Ver en repositorio](https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/blob/main/documents/ISO2-2026-GrupoC2.05-Testing-P2.pdf))
-* **Estado:** Repositorio estructurado (Maven, Java 21, CI activo, esqueleto LaTeX configurado).
+* **Estado:** Pasos 1, 2 y 3 completados (223 tests JUnit 5, 100% cobertura JaCoCo en `domain` y `exceptions`, v1.0.0 en `main`).
 
 ---
 
