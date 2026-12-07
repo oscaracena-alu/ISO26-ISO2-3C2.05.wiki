@@ -2,6 +2,7 @@
 
 ## 1. Identificación y Alcance
 * **Identificador:** CU-MED-01
+* **Issue de GitHub:** [#71](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/issues/71)
 * **Nombre:** Solicitar/prescribir prueba diagnóstica
 * **Requisito Funcional asociado:** RF-MED-01 (Solicitar/prescribir prueba diagnóstica)
 * **Fase PUD / Iteración:** Elaboración / It06 - Ronda 2 (Línea Base de la Arquitectura)
