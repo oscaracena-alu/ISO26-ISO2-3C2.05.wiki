@@ -122,6 +122,21 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 | `RoleManagementView.js` | 37,4% | 57,9% | 39,1% | ⚠️ Vista DOM |
 | **Total Módulo Cliente Web** | **75,1%** | **76,4%** | **66,7%** | **✅ Superado** |
 
+### Iteración 08 · CU-MED-05 (Registrar realización de prueba e incidencias)
+
+* **Herramienta:** Node.js Native Coverage (`cliente-web/target/coverage-summary.txt`)
+* **Pruebas:** 195 ejecutadas / 195 superadas (0 fallos)
+
+| Archivo / Componente | % Líneas | % Ramas | % Funciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `StudyExecutionController.js` | 95,53% | 75,00% | 85,71% | ✅ Superado |
+| `UserRole.js` | 100,00% | 92,00% | 100,00% | ✅ Superado |
+| `DashboardController.js` | 96,70% | 82,35% | 83,33% | ✅ Superado |
+| **Total Módulo Cliente Web** | **97,43%** | **87,66%** | **88,35%** | **✅ Superado** |
+
+> 📷 **Captura del informe de cobertura:**
+> ![Reporte Cobertura Cliente Web Iteración 08](img/test-coverage/cu-med-05-cliente-web.png)
+
 ---
 
 ## 💻 Módulo Cliente Escritorio (`cliente-desktop`)
@@ -166,3 +181,26 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 
 > 📷 **Captura del informe JaCoCo:**
 > ![Reporte JaCoCo Iteración 05](img/test-coverage/cu-adm-10-cliente-desktop.png)
+
+### Iteración 08 · CU-MED-05 (Registrar realización de prueba e incidencias)
+
+* **Herramienta:** JaCoCo (`cliente-desktop/target/site/jacoco/jacoco.csv`, excluyendo `**/ui/**` y `DesktopApplication`)
+* **Pruebas:** 338 ejecutadas / 338 superadas (0 fallos, 0 errores)
+
+| Paquete / Capa | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `config` | 95,7% | 63,5% | 90,3% | ✅ Superado |
+| `model` | 92,8% | 81,9% | 94,0% | ✅ Superado |
+| `net` | 85,0% | 65,5% | 87,6% | ✅ Superado |
+| `controller` | 91,2% | 83,6% | 92,3% | ✅ Superado |
+| `security` | 81,6% | 53,8% | 85,3% | ✅ Superado |
+| **Total Módulo Cliente Escritorio** | **89,0% (2308/2593)** | **75,7% (873/1153)** | **90,7% (9916/10936)** | **✅ Superado** |
+
+| Clase `CU-MED-05` | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `StudyExecutionController` | 92,2% (83/90) | 86,4% (38/44) | 91,6% (337/368) | ✅ Superado |
+| `HttpStudyExecutionApiClient` | 85,9% (55/64) | 68,2% (15/22) | 89,5% (204/228) | ✅ Superado |
+| `StudyExecutionFormInput` / `RequestDTO` / `ResponseDTO` | 100,0% (3/3) | — | 100,0% (72/72) | ✅ Superado |
+
+> 📷 **Captura del informe JaCoCo:**
+> ![Reporte JaCoCo Iteración 08](img/test-coverage/cu-med-05-cliente-desktop.png)

@@ -223,7 +223,7 @@ En esta tabla se registra la evolución real de cada iteración frente a la plan
 | **It 05** | [[CU-ADM-10]] · Buscar y consultar pacientes | 23/11/2026 | 16/11/2026 | 30/11/2026 | `servidor` `0.5.0-SNAPSHOT`<br>`cliente-web` `0.5.0-SNAPSHOT`<br>`cliente-desktop` `0.4.0-SNAPSHOT` | release `v0.1.0-alpha` *(03/12/2026)* |
 | **It 06** | [[CU-MED-01]] · Solicitar/prescribir prueba | 24/11/2026 | 16/11/2026 | *(en curso)* | *(pendiente)* | sin release |
 | **It 07** | [[CU-ADM-04]] · Asignar cita diagnóstica | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
-| **It 08** | [[CU-MED-05]] · Registrar realización en sala | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+| **It 08** | [[CU-MED-05]] · Registrar realización en sala | 24/11/2026 | 17/11/2026 | 07/12/2026 | `servidor` `0.8.0-SNAPSHOT`<br>`cliente-web` `0.8.0-SNAPSHOT`<br>`cliente-desktop` `0.7.0-SNAPSHOT` | sin release |
 | **It 09** | [[CU-MED-07]] · Consultar imágenes DICOM | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
 
 > **Nota sobre la progresión de versiones:** Al ejecutarse varias iteraciones en paralelo, el orden real de cierre en `develop` fue `It 01` (14/11) → `It 04` (19/11) → `It 03` (26/11) → `It 02` e `It 05` (30/11). Por ello las versiones crecen de forma monótona en orden cronológico de fusión (salvo el reajuste inicial de `servidor` de `1.0.0-SNAPSHOT` a `0.x.0-SNAPSHOT` para seguir SemVer pre-`1.0.0`, documentado en [[Fe de erratas]]).
