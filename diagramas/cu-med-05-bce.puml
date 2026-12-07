@@ -1,0 +1,77 @@
+@startuml
+title CU-MED-05 · Registrar realización de prueba e incidencias\nDiagrama de clases de análisis (BCE)
+skinparam classAttributeIconSize 0
+hide empty members
+
+class "Médico" as ActorMedico << actor >>
+
+class StudyExecutionForm << (B,#9ecbff) boundary >> {
+  captureAppointmentId()
+  captureExecutionDetails()
+  toggleIncidents()
+  submitExecution()
+  showConfirmation()
+  showErrors()
+}
+
+class RisStudyAdapter << (B,#9ecbff) boundary >> {
+  registerStudyExecution()
+}
+
+class StudyExecutionManager << (C,#ffd59e) control >> {
+  validateExecutionData()
+  checkAppointmentScheduled()
+  checkDicomStudyUidUnique()
+  recordExecution()
+  completeAppointmentAndPrescription()
+  notifyRis()
+}
+
+class StudyExecution << (E,#b8e6b8) entity >> {
+  id
+  appointmentId
+  prescriptionId
+  dicomStudyUid
+  status
+  hasIncidents
+  incidentDescription
+  technicalNotes
+  executedAt
+  recordedBy
+}
+
+class Appointment << (E,#b8e6b8) entity >> {
+  id
+  prescriptionId
+  patientId
+  roomId
+  scheduledStart
+  scheduledEnd
+  status
+}
+
+class Prescription << (E,#b8e6b8) entity >> {
+  id
+  patientId
+  testTypeId
+  status
+}
+
+ActorMedico --> StudyExecutionForm
+StudyExecutionForm --> StudyExecutionManager
+StudyExecutionManager --> Appointment : verifica SCHEDULED\ny actualiza a COMPLETED
+StudyExecutionManager --> Prescription : actualiza a COMPLETED
+StudyExecutionManager --> StudyExecution : crea y persiste
+StudyExecutionManager --> RisStudyAdapter : notifica estudio (RES-12)
+
+Appointment "1" -- "0..1" StudyExecution : registra
+Prescription "1" -- "0..1" Appointment : origina
+
+note right of StudyExecution
+  Si hasIncidents = true,
+  incidentDescription es obligatorio
+  y status = COMPLETED_WITH_INCIDENTS;
+  en caso contrario, status = COMPLETED.
+end note
+
+@enduml

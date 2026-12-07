@@ -1,0 +1,132 @@
+@startuml
+title CU-MED-05 · Registrar realización de prueba e incidencias\nDiagrama de clases de diseño (MVC)
+skinparam classAttributeIconSize 0
+skinparam packagePadding 5
+skinparam nodesep 15
+skinparam ranksep 20
+hide empty members
+
+package "cliente-web" {
+  class StudyExecutionView {
+    +render()
+    +toggleIncidentField(enabled)
+    +showSuccess(execution)
+    +showError(message)
+  }
+  class StudyExecutionController {
+    +validateExecution(formData)
+    +submitExecution(appointmentId, formData)
+  }
+  StudyExecutionController --> StudyExecutionView
+}
+
+package "cliente-desktop" {
+  interface StudyExecutionView {
+    +setLoading(loading)
+    +showValidationError(message)
+    +showError(message)
+    +showSuccess(execution)
+  }
+  class SwingStudyExecutionView
+  class StudyExecutionController {
+    +recordExecution(input)
+  }
+  interface StudyExecutionApiClient {
+    +recordExecution(appointmentId, request) : StudyExecutionResponseDTO
+  }
+  class HttpStudyExecutionApiClient
+
+  SwingStudyExecutionView ..|> StudyExecutionView
+  StudyExecutionController --> StudyExecutionView
+  StudyExecutionController --> StudyExecutionApiClient
+  HttpStudyExecutionApiClient ..|> StudyExecutionApiClient
+}
+
+package "servidor" {
+  class StudyExecutionController << RestController >>
+  interface IStudyExecutionService {
+    +recordExecution(appointmentId, request, doctorUsername) : StudyExecutionResponseDTO
+  }
+  class StudyExecutionServiceImpl << Service >>
+  interface IRisStudyPort {
+    +registerStudyExecution(execution)
+  }
+  class SimulatedRisStudyAdapter << Service >>
+
+  interface StudyExecutionRepository << Repository >>
+  interface AppointmentRepository << Repository >>
+  interface PrescriptionRepository << Repository >>
+
+  class StudyExecutionRequestDTO << DTO >> {
+    -executedAt : LocalDateTime
+    -hasIncidents : Boolean
+    -incidentDescription : String
+    -technicalNotes : String
+    -dicomStudyUid : String
+  }
+  class StudyExecutionResponseDTO << DTO >> {
+    -id : Long
+    -appointmentId : Long
+    -prescriptionId : Long
+    -dicomStudyUid : String
+    -status : ExecutionStatus
+    -hasIncidents : boolean
+    -incidentDescription : String
+    -technicalNotes : String
+    -executedAt : LocalDateTime
+    -recordedBy : String
+  }
+
+  class StudyExecution << Entity >> {
+    -id : Long
+    -appointmentId : Long
+    -prescriptionId : Long
+    -dicomStudyUid : String
+    -status : ExecutionStatus
+    -hasIncidents : boolean
+    -incidentDescription : String
+    -technicalNotes : String
+    -executedAt : LocalDateTime
+    -recordedBy : String
+  }
+  enum ExecutionStatus {
+    COMPLETED
+    COMPLETED_WITH_INCIDENTS
+  }
+  class Appointment << Entity >> {
+    -id : Long
+    -prescriptionId : Long
+    -status : AppointmentStatus
+  }
+  class Prescription << Entity >> {
+    -id : Long
+    -status : PrescriptionStatus
+  }
+
+  StudyExecutionController ..> IStudyExecutionService
+  StudyExecutionController ..> StudyExecutionRequestDTO
+  StudyExecutionController ..> StudyExecutionResponseDTO
+  StudyExecutionServiceImpl ..|> IStudyExecutionService
+  StudyExecutionServiceImpl ..> StudyExecutionRepository
+  StudyExecutionServiceImpl ..> AppointmentRepository
+  StudyExecutionServiceImpl ..> PrescriptionRepository
+  StudyExecutionServiceImpl ..> IRisStudyPort
+  SimulatedRisStudyAdapter ..|> IRisStudyPort
+  StudyExecutionRepository ..> StudyExecution
+  AppointmentRepository ..> Appointment
+  PrescriptionRepository ..> Prescription
+  StudyExecution --> ExecutionStatus
+}
+
+StudyExecutionController ..> StudyExecutionController : POST
+HttpStudyExecutionApiClient ..> StudyExecutionController : POST
+Appointment "1" -- "0..1" StudyExecution : registra
+Prescription "1" -- "0..1" Appointment : origina
+
+note bottom of StudyExecutionController
+  POST /api/v1/appointments/{appointmentId}/execution
+  application/json · JWT Rol DOCTOR (D-020)
+  201 · 400 · 401 · 403 · 404 · 409 · 500
+end note
+
+@enduml

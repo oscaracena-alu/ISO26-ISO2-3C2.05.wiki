@@ -20,10 +20,10 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | Métrica | Valor Estimado (Planificación) | Valor Real Acumulado | Desviación Global ($\Delta$) | Estado |
 | :--- | :---: | :---: | :---: | :---: |
 | **Fase de Inicio (It 0)** | 5,7 h (1.000 €) | 5,7 h | 0,0 h (0%) | ✅ Cerrada |
-| **Fase de Elaboración (It 01 - 09)** | 83,1 h | 16,80 h | — | ⏳ En curso (Rondas 1 y 2) |
+| **Fase de Elaboración (It 01 - 09)** | 83,1 h | 17,65 h | — | ⏳ En curso (Rondas 1, 2 y 3) |
 | **Fase de Construcción (It 10 - 45)** | 371,3 h | 0,0 h | — | ⏳ Pendiente |
 | **Fase de Transición (It N)** | 11,4 h (2.000 €) | 0,0 h | — | ⏳ Pendiente |
-| **TOTAL PROYECTO** | **471,5 h** | **22,50 h** | — | **En progreso** |
+| **TOTAL PROYECTO** | **471,5 h** | **23,35 h** | — | **En progreso** |
 
 ---
 
@@ -56,9 +56,9 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | Iteración / CU | Caso de Uso | Sub-equipo / Responsables | Horas Estimadas | Horas Reales | Desviación ($\Delta$) | Issue | Estado |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`It 07` · [[CU-ADM-04]]** | Asignar cita diagnóstica | Miguel Ángel L. (D-039) | 5,9 h | **2,9 h** | -3 h | #51 | ✅ Cerrado |
-| **`It 08` · [[CU-MED-05]]** | Registrar realización en sala | Sub-equipo 2 *(Gabriel M. y Miguel Ángel L.)* | 8,6 h | — | — | — | ⏳ Pendiente |
+| **`It 08` · [[CU-MED-05]]** | Registrar realización en sala | *(Óscar A.)* *(D-039)* | 8,6 h | **0,85 h** | — | #63 | ⏳ En curso |
 | **`It 09` · [[CU-MED-07]]** | Consultar imágenes DICOM | Sub-equipo 3 *(Pedro M., Rubén L. y Javier P.)* | 9,1 h | — | — | — | ⏳ Pendiente |
-| **Subtotal Ronda 3** | | | **23,6 h** | **1,1 h** | — | | |
+| **Subtotal Ronda 3** | | | **23,6 h** | **3,75 h** | — | | |
 
 ---
 
@@ -68,7 +68,7 @@ Seguimiento de la dedicación acumulada por integrante en horas de desarrollo ef
 
 | Integrante | Sub-equipo | Horas Acumuladas | Actividad Reciente |
 | :--- | :---: | :---: | :--- |
-| **Óscar Aceña Herrera** | Sub-equipo 1 | **16,30 h** | Requisitos, análisis, diseño, servidor, cliente-web y cliente-desktop [[CU-ADM-10]]; desarrollo completo [[CU-SYS-03]] |
+| **Óscar Aceña Herrera** | Sub-equipo 1 | **17,15 h** | Requisitos, análisis, diseño y servidor [[CU-MED-05]]; desarrollo completo [[CU-ADM-10]] y [[CU-SYS-03]] |
 | **Rodrigo Juanes Díaz-Carralero** | Sub-equipo 1 | **0,50 h** | Redacción de especificación de requisitos [[CU-COM-01]] |
 | **Gabriel Martín García-Aranda** | Sub-equipo 2 | — | Fase de inicio / Gestión |
 | **Miguel Ángel León Mata** | Sub-equipo 2 | — | Fase de inicio / Gestión |

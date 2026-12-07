@@ -1,0 +1,43 @@
+@startuml
+title CU-MED-05 · Registrar realización de prueba e incidencias\nDiagrama de secuencia de análisis
+
+actor Medico
+boundary StudyExecutionForm
+control StudyExecutionManager
+entity Appointment
+entity Prescription
+entity StudyExecution
+boundary RisStudyAdapter
+
+Medico -> StudyExecutionForm : Introduce appointmentId, executedAt,\ndicomStudyUid, technicalNotes e incidencias
+Medico -> StudyExecutionForm : Pulsa "Registrar ejecución"
+StudyExecutionForm -> StudyExecutionManager : recordExecution(datos, doctorUsername)
+
+StudyExecutionManager -> StudyExecutionManager : validateExecutionData(datos)
+alt Datos locales/formato inválidos o incidencia sin descripción
+  StudyExecutionManager --> StudyExecutionForm : Error de validación (400)
+  StudyExecutionForm --> Medico : Muestra errores de validación
+else Datos válidos
+  StudyExecutionManager -> Appointment : Busca cita por appointmentId
+  alt Cita no existe
+    StudyExecutionManager --> StudyExecutionForm : Cita no encontrada (404)
+    StudyExecutionForm --> Medico : Muestra error 404
+  else Cita encontrada
+    StudyExecutionManager -> StudyExecutionManager : Verifica cita SCHEDULED,\nsin ejecución previa y dicomStudyUid único
+    alt Cita no SCHEDULED, ya ejecutada o UID duplicado
+      StudyExecutionManager --> StudyExecutionForm : Conflicto de estado/unicidad (409)
+      StudyExecutionForm --> Medico : Muestra error 409
+    else Cita apta y UID único
+      StudyExecutionManager -> StudyExecution : Crea registro (COMPLETED o COMPLETED_WITH_INCIDENTS)
+      StudyExecution --> StudyExecutionManager : Ejecución persistida
+      StudyExecutionManager -> Appointment : Actualiza status = COMPLETED
+      StudyExecutionManager -> Prescription : Actualiza status = COMPLETED
+      StudyExecutionManager -> RisStudyAdapter : registerStudyExecution(execution)
+      RisStudyAdapter --> StudyExecutionManager : Notificación registrada (RES-12)
+      StudyExecutionManager --> StudyExecutionForm : Confirmación (201 Created)
+      StudyExecutionForm --> Medico : Muestra resumen de ejecución
+    end
+  end
+end
+
+@enduml

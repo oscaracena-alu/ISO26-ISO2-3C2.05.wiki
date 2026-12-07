@@ -1,0 +1,35 @@
+@startsalt
+scale 1.5
+{
+  {+
+    <b>Registrar realización de prueba e incidencias</b>
+    ..
+    ID de Cita (Appointment ID):
+    "5001                                                  "
+    ..
+    Fecha y hora de ejecución (ISO):
+    "2026-12-01T10:50:00                                   "
+    ..
+    UID de Estudio DICOM:
+    "1.2.840.113619.2.55.3.604688119.868.1700000001.1      "
+    ..
+    [X] Se han producido incidencias durante la prueba
+    ..
+    Descripción de la incidencia (obligatoria si hay incidencias):
+    {#
+      "Artefacto por movimiento del paciente durante la adquisición."
+      .
+      .
+    }
+    ..
+    Notas técnicas (opcional):
+    {#
+      "Repetida serie axial con protocolo de baja dosis."
+      .
+      .
+    }
+    ..
+    { [Limpiar] | [Registrar ejecución] }
+  }
+}
+@endsalt

@@ -52,6 +52,26 @@ Este documento recoge el histórico de cobertura de pruebas y calidad del softwa
 > 📷 **Captura del informe JaCoCo:**
 > ![Reporte JaCoCo Iteración 05](img/test-coverage/cu-adm-10-servidor.png)
 
+### Iteración 08 · CU-MED-05 (Registrar realización de prueba e incidencias)
+
+* **Herramienta:** JaCoCo (`servidor/target/site/jacoco/jacoco.csv`)
+* **Pruebas:** 242 ejecutadas / 242 superadas (0 fallos, 0 errores)
+
+| Clase / Componente | % Líneas | % Ramas | % Instrucciones | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| `StudyExecutionController` | 100,0% (5/5) | — | 100,0% (18/18) | ✅ Superado |
+| `StudyExecutionServiceImpl` | 92,2% (71/77) | 76,0% (38/50) | 90,3% (280/310) | ✅ Superado |
+| `SimulatedRisStudyAdapter` | 100,0% (9/9) | — | 100,0% (39/39) | ✅ Superado |
+| `StudyExecution` | 100,0% (25/25) | — | 100,0% (67/67) | ✅ Superado |
+| `StudyExecutionAuthInterceptor` | 85,7% (18/21) | 61,1% (11/18) | 85,7% (84/98) | ✅ Superado |
+| `StudyExecutionWebConfig` | 100,0% (7/7) | — | 100,0% (24/24) | ✅ Superado |
+| `StudyExecutionRequestDTO` | 100,0% (24/24) | — | 100,0% (56/56) | ✅ Superado |
+| `StudyExecutionResponseDTO` | 50,0% (22/44) | — | 59,4% (63/106) | ⚠️ Setters DTO |
+| **Total Módulo Servidor** | **95,4% (1725/1809)** | **85,6% (334/390)** | **95,9% (6452/6727)** | **✅ Superado** |
+
+> 📷 **Captura del informe JaCoCo:**
+> ![Reporte JaCoCo Iteración 08](img/test-coverage/cu-med-05-servidor.png)
+
 ---
 
 ## 🌐 Módulo Cliente Web (`cliente-web`)
