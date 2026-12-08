@@ -47,7 +47,7 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | **`It 04` · [[CU-SYS-03]]** | Gestionar roles y permisos | Sub-equipo 1 *(Óscar A. y Rodrigo J.)* | 8,6 h | **7,27 h** | -1,33 h | #21 | ✅ Cerrado |
 | **`It 05` · [[CU-ADM-10]]** | Buscar y consultar pacientes | *(Óscar A.)* *(D-039)* | 6,7 h | **4,70 h** | -2 h | #50 | ✅ Cerrado |
 | **`It 06` · [[CU-MED-01]]** | Solicitar/prescribir prueba | *(Rodrigo J.)* *(D-039)* | 9,4 h | **6,85 h** |-2,55 h| #71 | ✅ Cerrado |
-| **Subtotal Ronda 2** | | | **24,7 h** | **18,82 h** | -5,88 h | |✅ Cerrado|
+| **Subtotal Ronda 2** | | | **24,7 h** | **18,82 h** | -5,88 h | |✅ Cerrado |
 
 ---
 
@@ -57,8 +57,8 @@ Para garantizar la trazabilidad sin sobrecargar la documentación:
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`It 07` · [[CU-ADM-04]]** | Asignar cita diagnóstica | *(Miguel Ángel L.)* *(D-039)* | 5,9 h | **2,9 h** | -3 h | #59 | ✅ Cerrado |
 | **`It 08` · [[CU-MED-05]]** | Registrar realización en sala | *(Óscar A.)* *(D-039)* | 8,6 h | **2,15 h** | -6,45 h | #63 | ✅ Cerrado |
-| **`It 09` · [[CU-MED-07]]** | Consultar imágenes DICOM | *(Miguel Ángel L.)* *(D-039)* | 9,1 h | **2,25 h** | ⏳ En progreso | #67 | ⏳ Pendiente |
-| **Subtotal Ronda 3** | | | **23,6 h** | **7,3 h** | — | | |
+| **`It 09` · [[CU-MED-07]]** | Consultar imágenes DICOM | *(Miguel Ángel L.)* *(D-039)* | 9,1 h | **2,55 h** | -6,55 h | #67 | ✅ Cerrado |
+| **Subtotal Ronda 3** | | | **23,6 h** | **7,6 h** | -16 h | |✅ Cerrado |
 
 ---
 
