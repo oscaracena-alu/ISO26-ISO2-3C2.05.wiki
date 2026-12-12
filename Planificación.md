@@ -185,6 +185,9 @@ El ciclo de entregas continuas e integraciones sobre la rama `develop` se estruc
 | **`v0.15.0-rc`** | R15 (Construcción) | **07/01/2027** | **Release Candidate:** telemetría, seguridad perimetral, auditorías y portal de satisfacción (Día 34). |
 | **`v1.0.0`** | ItN (Transición) | **12/01/2027** | **Producto Final de Producción:** sistema integrado, suite de pruebas validada y empaquetado Maven. |
 
+> [!NOTE]
+> **Nota sobre la previsión de versiones (referencia histórica vs. entregas reales):** En la tabla anterior se mantuvo la numeración prevista inicialmente asociada al número de ronda (`v0.1.0-alpha` en R01, `v0.3.0-alpha` en R03, `v0.6.0-beta` en R06, `v0.10.0-beta` en R10, `v0.15.0-rc` en R15). En la ejecución real del proyecto, las *releases* del `pom.xml` raíz siguen una secuencia continua (`v0.1.0-alpha` el 03/12/2026 según `D-041` y **`v0.2.0`** el 12/12/2026 para la **Línea Base de la Arquitectura**, en lugar de `v0.3.0-alpha`). El registro oficial de versiones y fechas publicadas puede consultarse en [[Gestión de Configuración]].
+
 ---
 
 ## 🛠️ 7. Ajustes Operativos y Mitigación de Retrasos (Acuerdo `D-039`)
@@ -224,6 +227,6 @@ En esta tabla se registra la evolución real de cada iteración frente a la plan
 | **It 06** | [[CU-MED-01]] · Solicitar/prescribir prueba | 24/11/2026 | 16/11/2026 | 04/12/2026 | `servidor` `0.6.0-SNAPSHOT`<br>`cliente-web` `0.6.0-SNAPSHOT`<br>`cliente-desktop` `0.5.0-SNAPSHOT` | sin release |
 | **It 07** | [[CU-ADM-04]] · Asignar cita diagnóstica | 24/11/2026 | 17/11/2026 | 05/12/2026 | `servidor` `0.7.0-SNAPSHOT`<br>`cliente-web` `0.7.0-SNAPSHOT`<br>`cliente-desktop` `0.6.0-SNAPSHOT` | sin release |
 | **It 08** | [[CU-MED-05]] · Registrar realización en sala | 24/11/2026 | 17/11/2026 | 07/12/2026 | `servidor` `0.8.0-SNAPSHOT`<br>`cliente-web` `0.8.0-SNAPSHOT`<br>`cliente-desktop` `0.7.0-SNAPSHOT` | sin release |
-| **It 09** | [[CU-MED-07]] · Consultar imágenes DICOM | 24/11/2026 | 17/11/2026 | *(en curso)* | *(pendiente)* | sin release |
+| **It 09** | [[CU-MED-07]] · Consultar imágenes DICOM | 24/11/2026 | 17/11/2026 | 08/12/2026 | `servidor` `0.9.0-SNAPSHOT`<br>`cliente-web` `0.9.0-SNAPSHOT`<br>`cliente-desktop` `0.8.0-SNAPSHOT` | release `v0.2.0` *(12/12/2026)* |
 
-> **Nota sobre la progresión de versiones:** Al ejecutarse varias iteraciones en paralelo, el orden real de cierre en `develop` fue `It 01` (14/11) → `It 04` (19/11) → `It 03` (26/11) → `It 02` e `It 05` (30/11) → `It 06` (04/12) → `It 07` (05/12) → `It 08` (07/12). Por ello las versiones crecen de forma monótona en orden cronológico de fusión (salvo el reajuste inicial de `servidor` de `1.0.0-SNAPSHOT` a `0.x.0-SNAPSHOT` para seguir SemVer pre-`1.0.0`, documentado en [[Fe de erratas]]).
+> **Nota sobre la progresión de versiones:** Al ejecutarse varias iteraciones en paralelo, el orden real de cierre en `develop` fue `It 01` (14/11) → `It 04` (19/11) → `It 03` (26/11) → `It 02` e `It 05` (30/11) → `It 06` (04/12) → `It 07` (05/12) → `It 08` (07/12) → `It 09` (08/12). Por ello las versiones crecen de forma monótona en orden cronológico de fusión (salvo el reajuste inicial de `servidor` de `1.0.0-SNAPSHOT` a `0.x.0-SNAPSHOT` para seguir SemVer pre-`1.0.0`, documentado en [[Fe de erratas]]).

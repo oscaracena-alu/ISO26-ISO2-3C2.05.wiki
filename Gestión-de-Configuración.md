@@ -9,6 +9,7 @@ En esta página se mantiene el registro oficial de las **versiones de cada módu
 | Release | Fecha | pom raíz | servidor | cliente-web | cliente-desktop | Notas |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | [`v0.1.0-alpha`](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/releases/tag/v0.1.0-alpha) | 03/12/2026 | `0.1.0-alpha` | `0.5.0` | `0.5.0` | `0.4.0` | Primera release intermedia (`D-041`). Incluye `CU-COM-01`, `CU-ADM-01`, `CU-SYS-02`, `CU-SYS-03` (`servidor`, `cliente-web`) y `CU-ADM-10`. |
+| [`v0.2.0`](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/releases/tag/v0.2.0) | 12/12/2026 | `0.2.0` | `0.9.0` | `0.9.0` | `0.8.0` | Consolidación de la **Línea Base de la Arquitectura** (cierre de la Fase de Elaboración). Incorpora `CU-MED-01`, `CU-ADM-04`, `CU-MED-05` y `CU-MED-07`. |
 
 ---
 
