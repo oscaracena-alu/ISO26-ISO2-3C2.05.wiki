@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{carlito.sty}{
+    \usepackage{carlito}
+}{
+    \usepackage{lmodern}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+\renewcommand{\contentsname}{Índice General}
+\renewcommand{\tablename}{Tabla}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\begin{document}
+
+% =========================================================================
+% PORTADA GENERAL
+% =========================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\Large \textbf{Universidad de Castilla-La Mancha}}\\[0.3cm]
+    {\large Escuela Superior de Informática · Grado en Ingeniería Informática}\\[1.8cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{Trabajo de Teoría 2: Diseño de Casos de Prueba y Verificación}}\\[0.35cm]
+    {\large Memoria Conjunta de Resolución de los Problemas P1, P2 y P3}\\[0.4cm]
+    \rule{\linewidth}{1.2pt}\\[1.4cm]
+
+    {\large \textbf{Asignatura:}} Ingeniería del Software II (Curso 2026/2027)\\[0.3cm]
+    {\large \textbf{Grupo de Prácticas:}} \texttt{C2.05}\\[1.6cm]
+
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \textbf{Componentes del Grupo y Usuarios de GitHub:}\\[0.4cm]
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Integrante} & \textbf{Usuario de GitHub} \\
+            \midrule
+            Óscar Aceña Herrera & \texttt{@oscaracena-alu} \\
+            Rodrigo Juanes Díaz-Carralero & \texttt{@Rodrigo-Juanes} \\
+            Gabriel Martín García-Aranda & \texttt{@GabrielM67} \\
+            Miguel Ángel León Mata & \texttt{@Miguel-Angel-14} \\
+            Pedro Molero Arenas & \texttt{@pedro-molero} \\
+            Rubén León Castellanos & \texttt{@Ruben179} \\
+            Javier Prieto Jaime & \texttt{@JaviP19} \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    {\small 12 de diciembre de 2026}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+% INTRODUCCIÓN GLOBAL, REPOSITORIOS, REPARTO E IA
+% =========================================================================
+\section*{Introducción Global, Repositorios y Organización}
+\addcontentsline{toc}{section}{Introducción Global, Repositorios y Organización}
+
+El presente documento reúne en una única memoria los tres apartados correspondientes a los tres problemas del \textbf{Segundo Ejercicio de Teoría} de Ingeniería del Software II:
+\begin{enumerate}[itemsep=2pt]
+    \item \textbf{Apartado 1 (Problema 1):} Cálculo del coste de estancia en aparcamiento.
+    \item \textbf{Apartado 2 (Problema 2):} Determinación de tipología de becas universitarias.
+    \item \textbf{Apartado 3 (Problema 3):} Recomendaciones de riego en invernaderos.
+\end{enumerate}
+
+\subsection*{Repositorios GitHub y Wikis}
+Cada problema dispone de su propio repositorio público en GitHub (con acceso para el profesorado de prácticas) y su wiki asociada, además de estar enlazados desde la wiki del proyecto principal:
+\begin{itemize}[itemsep=3pt]
+    \item \textbf{Problema 1:} \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P1} \\
+    Wiki: \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P1/wiki}
+    \item \textbf{Problema 2:} \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2} \\
+    Wiki: \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P2/wiki}
+    \item \textbf{Problema 3:} \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3} \\
+    Wiki: \url{https://github.com/oscaracena-alu/ISO2-2026-GrupoC2.05-Testing-P3/wiki}
+    \item \textbf{Hub Central (Proyecto Prácticas):} \url{https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/wiki/Parte-Testing}
+\end{itemize}
+
+\subsection*{Reparto Global de Tareas}
+Siguiendo el modelo de rotación colaborativa para que ningún sub-equipo pruebe su propio código:
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{Sub-equipo 1 (SE1):} Óscar Aceña Herrera (\texttt{@oscaracena-alu}) y Rodrigo Juanes Díaz-Carralero (\texttt{@Rodrigo-Juanes}).
+    \item \textbf{Sub-equipo 2 (SE2):} Gabriel Martín García-Aranda (\texttt{@GabrielM67}) y Miguel Ángel León Mata (\texttt{@Miguel-Angel-14}).
+    \item \textbf{Sub-equipo 3 (SE3):} Pedro Molero Arenas (\texttt{@pedro-molero}), Rubén León Castellanos (\texttt{@Ruben179}) y Javier Prieto Jaime (\texttt{@JaviP19}).
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lXXX}
+        \toprule
+        \textbf{Problema} & \textbf{Paso 1: Programa (Maven)} & \textbf{Paso 2: Casos de Prueba (Teoría)} & \textbf{Paso 3: JUnit y JaCoCo} \\
+        \midrule
+        \textbf{P1 · Aparcamiento} & Óscar Aceña, Rodrigo Juanes & Gabriel Martín, Miguel Ángel León & Pedro Molero, Rubén León, Javier Prieto \\
+        \midrule
+        \textbf{P2 · Becas} & Gabriel Martín, Miguel Ángel León & Pedro Molero, Rubén León, Javier Prieto & Óscar Aceña, Rodrigo Juanes \\
+        \midrule
+        \textbf{P3 · Riego} & Pedro Molero, Rubén León, Javier Prieto & Óscar Aceña, Rodrigo Juanes & Gabriel Martín, Miguel Ángel León \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Matriz global de reparto de tareas entre sub-equipos.}
+\end{table}
+
+\subsection*{Resumen del Uso de Inteligencia Artificial}
+En los tres problemas se trabajó bajo un enfoque supervisado (\textit{Man-in-the-Loop}):
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Modelos y herramientas:} \textbf{Antigravity (Gemini 4 Hydrogen)} en el entorno de desarrollo (SE1) y asistentes \textbf{Claude} y \textbf{ChatGPT} (SE2 y SE3). Todos se ejecutaron como servicios en la nube, sin cuantización local.
+    \item \textbf{Forma de uso:} Antes de generar código o texto se validó siempre la propuesta previa frente al enunciado y suposiciones; tras ajustar los criterios, la IA asistió en implementación, diseño de tablas/PICT, pruebas JUnit y redacción en \LaTeX{}, validando el equipo el resultado final y la cobertura. El detalle específico por fase figura al final de cada apartado.
+\end{itemize}
+
+\clearpage
+
+\newcommand{\separadorProblema}[2]{%
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{#1: #2}
+    \vspace*{\fill}
+    \begin{center}
+        {\Large \textbf{\textcolor{blue!60!black}{#1}}}\\[0.5cm]
+        \rule{0.75\linewidth}{1pt}\\[0.6cm]
+        {\Huge \textbf{#2}}\\[0.5cm]
+        \rule{0.75\linewidth}{1pt}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+}
+
+% =========================================================================
+% APARTADOS 1, 2 Y 3 (PDFs INCRUSTADOS)
+% =========================================================================
+\separadorProblema{Apartado 1 · P1}{Cálculo del Coste de Estancia en Aparcamiento}
+\includepdf[pages=3-]{../../ISO2-2026-GrupoC2.05-Testing-P1/documents/ISO2-2026-GrupoC2.05-Testing-P1.pdf}
+
+\separadorProblema{Apartado 2 · P2}{Determinación de Tipología de Becas Universitarias}
+\includepdf[pages=3-]{../../ISO2-2026-GrupoC2.05-Testing-P2/documents/ISO2-2026-GrupoC2.05-Testing-P2.pdf}
+
+\separadorProblema{Apartado 3 · P3}{Recomendaciones de Riego en Invernaderos}
+\includepdf[pages=3-]{../../ISO2-2026-GrupoC2.05-Testing-P3/documents/ISO2-2026-GrupoC2.05-Testing-P3.pdf}
+
+\end{document}
