@@ -54,8 +54,8 @@ Este apartado está dedicado a la reflexión individual sobre nuestro paso por e
 ---
 
 ### Rodrigo Juanes Díaz-Carralero
-* **Nota individual estimada:** **[X,X / 10]**
-* **Reflexión y aprendizaje:** *✍️ [Escribe aquí tu texto de autoevaluación y experiencia personal...]*
+* **Nota individual estimada:** **[7,5 / 10]**
+* **Reflexión y aprendizaje:** Con esta práctica he aprendido bastante sobre el uso de Git, la gestión de ramas con GitFlow y el uso de Maven para la gestión de proyectos y pruebas. Creo que he mejorado sobre todo en la importancia de planificar y revisar bien el sistema antes de empezar a programar, ya que estructurar el proyecto desde el primer momento hace que las fases posteriores sean mucho más ordenadas, algo que no tenía muy presente hasta ahora, al igual que los principios SOLID y las buenas prácticas de programación a la hora de escribir código, aspectos que son muy importantes para desarrollar software de calidad. Ahora veo mucho más claro el funcionamiento y la utilidad de las ramas ya que al principio me costaba entender su funcionamiento, pero con el avance del trabajo he comprobado que son clave para aislar cambios y evitar romper funcionalidades que ya estaban operativas. Además, el desarrollo de la práctica me ha parecido especialmente interesante y enriquecedor para mi formación, ya que estoy seguro de que en el futuro tendré dinámicas de trabajo como estas y creo que esta práctica a servido de primer contacto para ello. Más allá de las evaluaciones y las notas, creo que me llevo una base muy importante, que además, puedo empezar a aplicar para cualquier proyecto que desarrolle de aquí en adelante.
 
 ---
 
