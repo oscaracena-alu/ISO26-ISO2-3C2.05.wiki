@@ -84,8 +84,8 @@ Este apartado está dedicado a la reflexión individual sobre nuestro paso por e
 ---
 
 ### Rubén León Castellanos
-* **Nota individual estimada:** **[X,X / 10]**
-* **Reflexión y aprendizaje:** *✍️ [Escribe aquí tu texto de autoevaluación y experiencia personal...]*
+* **Nota individual estimada:** **[7,0 / 10]**
+* **Reflexión y aprendizaje:** Trabajar en este proyecto me ha ayudado a dar un salto real en cómo enfoco la Ingeniería del Software más allá de que el código "simplemente funcione".  Al principio veía más lejana la necesidad de mantener cierta disciplina documental o de separar estrictamente capas y responsabilidades; ahora entiendo mucho mejor la trazabilidad de requisitos y casos de uso, el flujo con ramas, commits y Pull Requests o la medición de cobertura con JaCoCo evitan problemas cuando el sistema crece y varias personas tocan el mismo repositorio. También he aprendido a ser más realista con la planificación: uno de los aspectos que más cuesta asumir es que, al compaginar el proyecto con el resto de la carga del curso, no siempre se llega a completar todo el alcance previsto en los plazos ideales, y que detectar a tiempo esos desajustes forma parte madura de gestionar un proyecto. He visto el valor de apoyarse en la IA con criterio apoyándonos en el contexto y las especificaciones del proyecto y revisando siempre cada cambio, y me llevo una idea clara de la utilidad de estas prácticas para mi futuro profesional como Ingeniero de Software.
 
 ---
 
