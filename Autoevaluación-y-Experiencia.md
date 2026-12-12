@@ -95,15 +95,15 @@ Valoración global del equipo sobre el desarrollo de la asignatura y las prácti
 
 * **Valoración general:** *[Opinión conjunta sobre el enfoque práctico, la metodología PUD y el uso de herramientas reales de ingeniería].*
 * **Aspectos positivos (lo que más nos ha gustado):**
-  * *Flujo real con GitHub y gestión de ramas*
-  * *Libertad en decisiones técnicas y uso de tecnologías*
-  * *Libertad en el uso de la IA como acompañante del proyecto para mejorar la practica de la Igeniería del Software (AI4SE)*
+  * Flujo real con GitHub y gestión de ramas.
+  * Libertad en decisiones técnicas y uso de tecnologías.
+  * Libertad en el uso de la IA como acompañante del proyecto para mejorar la practica de la Igeniería del Software (AI4SE).
   * *[Punto positivo 4]*
 * **Aspectos negativos (lo que menos nos ha gustado):**
-  * *Demasiada carga de trabajo respecto al tiempo disponible*
+  * Demasiada carga de trabajo respecto al tiempo disponible.
   * *[Punto negativo 2]*
 * **Propuestas de mejora (qué cambiaríamos):**
-  * *Acortar la funcionalidad del sistema para que sea más abordable de forma que se aprendan mejor los conocimientos que se pretenden adquirir con la práctica*
+  * Acortar la funcionalidad del sistema para que sea más abordable de forma que se aprendan mejor los conocimientos que se pretenden adquirir con la práctica.
   * *[Propuesta 2]*
 
 ---
