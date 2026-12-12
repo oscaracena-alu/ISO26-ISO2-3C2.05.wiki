@@ -8,31 +8,31 @@ Este espacio está dedicado a la reflexión individual sobre nuestro paso por el
 
 En este apartado se documenta la evolución del proyecto, destacando los hitos clave, los obstáculos técnicos o metodológicos encontrados (uso de GitHub, configuración de Maven, gestión del tiempo) y los motivos que llevaron a replanificar el desarrollo inicial.
 
-* **Hitos y evolución:** *[Describir brevemente las fases principales del desarrollo, desde la definición inicial de requisitos y arquitectura hasta las distintas releases].*
-* **Problemas y ajustes en la planificación:** *[Explicar las desviaciones de tiempo detectadas, por qué resultó inviable la planificación original y cómo se abordó la replanificación manteniendo el histórico].*
-* **Aspectos técnicos (GitHub y Maven):** *[Detallar la curva de aprendizaje con Maven, resolución de conflictos en ramas/PRs, organización de Issues/Sub-issues y uso de la Wiki o `DECISIONS.md`].*
+* **Hitos y evolución:** El proyecto arrancó con la **Fase de Inicio** (delimitación de requisitos, estructura Maven multimódulo, `DECISIONS.md`, catálogo de 45 casos de uso y Wiki). En la **Fase de Elaboración** se ejecutó la rebanada vertical de los 9 casos de uso críticos: primero se publicó la release intermedia [`v0.1.0-alpha`](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/releases/tag/v0.1.0-alpha) (03/12/2026) y posteriormente se consolidó la **Línea Base de la Arquitectura** con la release [`v0.2.0`](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/releases/tag/v0.2.0) (12/12/2026), dando paso al inicio de la **Fase de Construcción** (con casos de uso como `CU-ADM-05`).
+* **Problemas y ajustes en la planificación:** Al compatibilizar el proyecto con la carga lectiva del cuatrimestre, la planificación inicial resultó demasiado optimista y la división horizontal por capas dentro de los sub-equipos generó bloqueos al cerrar iteraciones. Para mitigarlo sin ocultar las desviaciones, se aprobaron las decisiones `D-039` (cada miembro aborda los tres módulos de un mismo caso de uso), `D-041` (emisión de una release intermedia), `D-042` (replanificación global conservando el histórico inicial como referencia) y `D-043` (tabla de seguimiento real en la Wiki).
+* **Aspectos técnicos (GitHub y Maven):** La curva de aprendizaje se centró en la coordinación de un proyecto Maven multimódulo (`servidor`, `cliente-web`, `cliente-desktop`), el cumplimiento del umbral de cobertura ≥ 80 % (JaCoCo y `node --test`), la aplicación estricta de **Git Flow** (ramas `feature/*`, `release/*`, `chore/*`, Pull Requests revisados, resolución de conflictos en `pom.xml` entre `main` y `develop`, SemVer y etiquetado) y el mantenimiento continuo de la trazabilidad mediante `issues/`, `DECISIONS.md` y la Wiki.
 
 ---
 
 ## 2. 🤝 Autoevaluación como Grupo
 
-### Calificación grupal estimada: **[X,X / 10]**
+### Calificación grupal estimada: **8,0 / 10**
 
 ### Justificación de la nota
-*[Explicar el grado de cumplimiento de los objetivos, la cohesión del equipo, el seguimiento del Proceso Unificado de Desarrollo (PUD), la calidad de la documentación y el resultado final entregado].*
+Consideramos que el trabajo realizado merece un **8,0 / 10**. El punto más fuerte del equipo ha sido la aplicación rigurosa de las prácticas de ingeniería del software: metodología PUD/RADIT con trazabilidad completa (`RF → CU → Issue → PR → Release`), arquitectura multimódulo en Maven, automatización de pruebas y cobertura ≥ 80 % con JaCoCo y `node --test`, flujo Git Flow con revisión de Pull Requests, versionado SemVer y una documentación viva y honesta (`DECISIONS.md`, actas, planificación real vs. prevista y manual de usuario). Además, se ha completado de extremo a extremo la **Línea Base de la Arquitectura** (los 9 casos de uso críticos en `v0.2.0`). Como aspecto que impide situar la nota más arriba en este momento, somos conscientes de que el alcance funcional de la Fase de Construcción (el resto de los 45 CUs) sigue en desarrollo respecto a la previsión inicial.
 
 ### Ejemplo de trazabilidad completa (Requisito → Release)
 Para respaldar nuestra evaluación, se muestra la traza completa de uno de los requisitos funcionales implementados:
 
 | Artefacto / Fase | Identificador / Enlace | Descripción |
 | :--- | :--- | :--- |
-| **Requisito Funcional** | `RF-XX` | *[Nombre y breve descripción del requisito]* |
-| **Caso de Uso** | `CU-XX` | *[Nombre del Caso de Uso asociado]* |
-| **Issue / Sub-issues** | `#XX` (Server / Client) | *[Enlaces o referencias a los Issues de GitHub]* |
-| **Diseño / Arquitectura** | `DEC-XX` / Diagramas | *[Decisiones técnicas o diagramas UML vinculados]* |
-| **Implementación (PR / Commits)** | `PR #XX` | *[Rama o Pull Request donde se integró el código]* |
-| **Pruebas** | `Test-XX` | *[Verificación realizada y resultado]* |
-| **Release** | `vX.Y.Z` | *[Enlace o referencia a la release en la que se entregó]* |
+| **Requisito Funcional** | `RF-MED-07` | Consultar informes e imágenes de pacientes |
+| **Caso de Uso** | `CU-MED-07` | Consultar informes e imágenes DICOM (Elaboración · It 09) |
+| **Issue / Sub-issues** | `#67` (`servidor`, `cliente-web`, `cliente-desktop`) | Issue padre cerrado y sub-issues por módulo |
+| **Diseño / Arquitectura** | `D-045` / `[[CU-MED-07]]` | Integración PACS simulada, auditoría de accesos y diagramas UML |
+| **Implementación (PR / Commits)** | PRs `#236`, `#237`, `#238` | Integración en `develop` de los tres módulos |
+| **Pruebas** | `mvn clean verify` | JUnit 5, MockMvc, JaCoCo (`servidor` / `cliente-desktop`) y `node --test` (`cliente-web`) |
+| **Release** | [`v0.2.0`](https://github.com/oscaracena-alu/ISO26-ISO2-3C2.05/releases/tag/v0.2.0) | Consolidación de la Línea Base de la Arquitectura (12/12/2026) |
 
 ---
 
@@ -60,8 +60,8 @@ Este apartado está dedicado a la reflexión individual sobre nuestro paso por e
 ---
 
 ### Óscar Aceña Herrera
-* **Nota individual estimada:** **[X,X / 10]**
-* **Reflexión y aprendizaje:** *✍️ [Escribe aquí tu texto de autoevaluación y experiencia personal...]*
+* **Nota individual estimada:** **[8.0 / 10]**
+* **Reflexión y aprendizaje:** Cogí la asignatura con mucha ilusión y, aunque llevo muchos años programando, este cuatrimestre me ha servido para comprobar en la práctica la utilidad real de mantener buenos hábitos de ingeniería: cuidar la documentación, escribir pruebas automatizadas de forma sistemática, trabajar con ramas y Pull Requests en Git y coordinarse con varias personas dentro de un mismo equipo. La parte que más me ha desanimado ha sido comprobar que, por la carga real del curso, no hemos podido llegar a completar todo lo que habíamos planificado inicialmente. Aun así, me llevo una experiencia muy positiva al ver lo útil que puede ser la IA en un proyecto real cuando se trabaja con criterio: en nuestro caso, la clave no ha estado solo en los *prompts* puntuales, sino en mantener una buena documentación y especificaciones previas que la IA pudiera usar como contexto fiable.
 
 ---
 
@@ -93,18 +93,16 @@ Este apartado está dedicado a la reflexión individual sobre nuestro paso por e
 
 Valoración global del equipo sobre el desarrollo de la asignatura y las prácticas realizadas:
 
-* **Valoración general:** *[Opinión conjunta sobre el enfoque práctico, la metodología PUD y el uso de herramientas reales de ingeniería].*
+* **Valoración general:** Enfoque muy práctico y cercano a un entorno profesional real. Aunque la carga de trabajo ha sido exigente, trabajar con metodología PUD, Maven, pruebas automatizadas y Git Flow nos ha permitido entender el porqué de cada artefacto y no quedarnos solo en la teoría.
 * **Aspectos positivos (lo que más nos ha gustado):**
   * Flujo real con GitHub y gestión de ramas.
   * Libertad en decisiones técnicas y uso de tecnologías.
-  * Libertad en el uso de la IA como acompañante del proyecto para mejorar la practica de la Igeniería del Software (AI4SE).
-  * *[Punto positivo 4]*
+  * Libertad en el uso de la IA como acompañante del proyecto para mejorar la práctica de la Ingeniería del Software (AI4SE).
+  * Trazabilidad completa desde requisitos y decisiones hasta pruebas y releases publicadas.
 * **Aspectos negativos (lo que menos nos ha gustado):**
-  * Demasiada carga de trabajo respecto al tiempo disponible.
-  * *[Punto negativo 2]*
+  * Demasiada carga de trabajo respecto al tiempo disponible en el cuatrimestre.
 * **Propuestas de mejora (qué cambiaríamos):**
-  * Acortar la funcionalidad del sistema para que sea más abordable de forma que se aprendan mejor los conocimientos que se pretenden adquirir con la práctica.
-  * *[Propuesta 2]*
+  * Acortar el alcance funcional del sistema para que sea más abordable y permita profundizar mejor en la calidad, las pruebas y el proceso de ingeniería.
 
 ---
 
@@ -116,4 +114,4 @@ Recomendaciones prácticas basadas en nuestra experiencia para los equipos que c
 2. **Realismo en la planificación:** Estimar con margen y asumir desde el principio que habrá desviaciones. Documentar cada ajuste y decisión en `DECISIONS.md` desde la primera reunión ahorra mucho trabajo posterior.
 3. **Priorizar la Línea Base de la Arquitectura:** Centrarse en cerrar bien los casos de uso críticos y sus dependencias antes de abarcar funcionalidades secundarias.
 4. **Mantener la Wiki y la trazabilidad al día:** Actualizar las actas, diagramas y enlaces de forma continua tras cada sesión en lugar de dejarlo para el final de la iteración.
-5. **[Añadir otro consejo específico de vuestro equipo]:** *[Descripción del consejo].*
+5. **Cuidar el cierre completo de cada release:** Seguir todos los pasos de Git Flow al publicar una versión (merge a `main`, tag/release, vuelta a `develop` y actualización de `-SNAPSHOT`) evita conflictos y desajustes en los `pom.xml`.
