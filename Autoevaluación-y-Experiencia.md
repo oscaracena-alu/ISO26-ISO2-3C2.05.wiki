@@ -48,8 +48,10 @@ Este apartado está dedicado a la reflexión individual sobre nuestro paso por e
 > * ¿Cuál es tu valoración sobre la utilidad real de las prácticas para tu formación?
 
 ### Gabriel Martín García-Aranda
-* **Nota individual estimada:** **[X,X / 10]**
-* **Reflexión y aprendizaje:** *✍️ [Escribe aquí tu texto de autoevaluación y experiencia personal...]*
+* **Nota individual estimada:** **[7,0 / 10]**
+* **Reflexión y aprendizaje:** Creo que esta asignatura y este proyecto nos han servido para recibir una educación básica sobre la ingeniería de proyectos software que era necesario que adquiriésemos en algún momento de nuestra vida como ingenieros. Personalmente, agradezco mucho el haber sido introducido a estos conceptos y solo desearía que hubieran sido parte de nuestra educación antes. Vamos, ¡que no puede ser que no nos enseñen cosas tan básicas como trabajar con Github y gestionar versiones hasta tercero de carrera!
+Creo que realizar el proyecto de forma práctica nos ha servido en esta asignatura mucho más que en otras. Saco en claro la importancia de una buena etapa de requisitos y diseño en un proyecto por encima de ponerse a implementar sin más. Solo desearía haber podido seguir la planificación más de cerca para poder tener toda la experiencia que se pretendía.
+Creo que, a pesar del buen trabajo de mis compañeros, hemos tenido unos problemas incompatibles con un entorno de trabajo real pero lo más importante es aprender y tomar la experiencia de esta práctica y adaptarse en futuros proyectos.
 
 ---
 
