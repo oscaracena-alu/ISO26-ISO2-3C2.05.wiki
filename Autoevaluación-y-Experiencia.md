@@ -80,8 +80,8 @@ Creo que, a pesar del buen trabajo de mis compañeros, hemos tenido unos problem
 ---
 
 ### Pedro Molero Arenas
-* **Nota individual estimada:** **[X,X / 10]**
-* **Reflexión y aprendizaje:** *✍️ [Escribe aquí tu texto de autoevaluación y experiencia personal...]*
+* **Nota individual estimada:** **[7 / 10]**
+* **Reflexión y aprendizaje:** Este proyecto ha sido mi primera experiencia trabajando en un equipo grande sobre un mismo repositorio, y creo que es justo ahí donde más he crecido como Ingeniero de Software. Al principio veía la metodología como un trámite que retrasaba el momento de programar, pero con el paso de las iteraciones he entendido que es precisamente lo que permite que siete personas avancen en paralelo sin pisarse. También me ha resultado muy útil la decisión de que cada miembro abordase los tres módulos (`servidor`, `cliente-web` y `cliente-desktop`) de un mismo caso de uso, ya que me obligó a entender el sistema de extremo a extremo en lugar de quedarme solo en una capa. Como autocrítica, me llevo la lección de lo difícil que es estimar bien el esfuerzo real de cada tarea cuando se compagina con el resto de asignaturas, en próximos proyectos intentaré dividir el trabajo en entregas más pequeñas y revisar el avance con más frecuencia para detectar antes las desviaciones. En conjunto, valoro mucho estas prácticas porque se parecen bastante más a un entorno profesional que cualquier otra asignatura que haya cursado hasta ahora.
 
 ---
 
